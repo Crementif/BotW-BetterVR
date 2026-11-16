@@ -107,6 +107,8 @@ add_library(BetterVR STATIC
     rendering/renderer.h
     rendering/world_guide.cpp
     rendering/world_guide.h
+    rendering/window_view.cpp
+    rendering/window_view.h
     rendering/openxr.cpp
     rendering/openxr.h
     rendering/rumble.h

@@ -4,6 +4,7 @@
 #include "game/game.h"
 #include "cemu/host_window.h"
 #include "rendering/imgui_menus.h"
+#include "rendering/window_view.h"
 #include "instance.h"
 #include "utils/vulkan_utils.h"
 #include "utils/mod_settings.h"
@@ -514,27 +515,30 @@ void RND_Renderer::ImGuiOverlay::Render(long frameIdx, bool renderBackground, bo
     ImVec2 windowSize = ImGui::GetIO().DisplaySize;
     ImDrawList* backgroundDrawList = ImGui::GetBackgroundDrawList();
 
+    // the 16:9 part of the framebuffer that stays visible in Cemu's window
+    const ImVec4 framebufferUiRegion = CalculateCenteredAspectRegion(ImVec2((float)m_outputRes.width, (float)m_outputRes.height));
+    const ImVec2 fbScale = ImGui::GetIO().DisplayFramebufferScale;
+    const ImVec2 windowViewPos = ImVec2(framebufferUiRegion.x / fbScale.x, framebufferUiRegion.y / fbScale.y);
+    const ImVec2 windowViewEnd = ImVec2(windowViewPos.x + framebufferUiRegion.z / fbScale.x, windowViewPos.y + framebufferUiRegion.w / fbScale.y);
+
     auto renderHUDBackground = [&](bool withAlpha, bool centerTo16x9) {
-        ImVec2 hudPos = ImVec2(0, 0);
-        ImVec2 hudSize = windowSize;
-
-        if (centerTo16x9) {
-            ImVec2 framebufferRes = ImVec2((float)m_outputRes.width, (float)m_outputRes.height);
-            ImVec4 framebufferUiRegion = CalculateCenteredAspectRegion(framebufferRes);
-            ImVec2 fbScale = ImGui::GetIO().DisplayFramebufferScale;
-
-            hudPos = ImVec2(framebufferUiRegion.x / fbScale.x, framebufferUiRegion.y / fbScale.y);
-            hudSize = ImVec2(framebufferUiRegion.z / fbScale.x, framebufferUiRegion.w / fbScale.y);
-        }
-
-        backgroundDrawList->AddImage((ImTextureID)(withAlpha ? frame.hudFramebufferDS : frame.hudWithoutAlphaFramebufferDS), hudPos, ImVec2(hudPos.x + hudSize.x, hudPos.y + hudSize.y));
-    };
-
-    auto renderMainBackground = [&]() {
-        backgroundDrawList->AddImage((ImTextureID)frame.mainFramebufferDS, ImVec2(0, 0), windowSize);
+        const ImVec2 hudPos = centerTo16x9 ? windowViewPos : ImVec2(0, 0);
+        const ImVec2 hudEnd = centerTo16x9 ? windowViewEnd : windowSize;
+        backgroundDrawList->AddImage((ImTextureID)(withAlpha ? frame.hudFramebufferDS : frame.hudWithoutAlphaFramebufferDS), hudPos, hudEnd);
     };
 
     const bool useBlackBars = game.blackBars;
+    auto renderMainBackground = [&]() {
+        const std::optional<WindowView::CornerUvs> uvs = useBlackBars || game.flatCamera ? std::nullopt : WindowView::Update(frameIdx);
+        if (!uvs.has_value()) {
+            backgroundDrawList->AddImage((ImTextureID)frame.mainFramebufferDS, ImVec2(0, 0), windowSize);
+            return;
+        }
+        const ImVec2 corners[4] = { windowViewPos, ImVec2(windowViewEnd.x, windowViewPos.y), windowViewEnd, ImVec2(windowViewPos.x, windowViewEnd.y) };
+        auto uv = [&](int i) { return ImVec2((*uvs)[i].x, (*uvs)[i].y); };
+        backgroundDrawList->AddImageQuad((ImTextureID)frame.mainFramebufferDS, corners[0], corners[1], corners[2], corners[3], uv(0), uv(1), uv(2), uv(3));
+    };
+
     if (renderBackground || useBlackBars) {
         bool shouldRender3DBackground = VRManager::instance().XR->GetRenderer()->IsRendering3D(frameIdx) || useBlackBars;
         bool shouldRenderHUDWithAlpha = shouldRender3DBackground && !useBlackBars;

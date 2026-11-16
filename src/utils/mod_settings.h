@@ -552,6 +552,8 @@ struct ModSettings {
     FloatSetting hudDistance{ "HudDistance", 1.85f, 0.5f, 2.5f };
     FloatSetting hudSize{ "HudSize", 0.85f, 0.4f, 1.75f };
     FloatSetting bowArcOpacity{ "BowArcTransparency", 0.7f, 0.0f, 1.0f };
+    // degrees across, past the widest the image allows means as wide as it goes
+    FloatSetting windowFov{ "WindowFov", 180.0f, 30.0f, 180.0f };
 
     BoolSetting enableDebuggerTools{ "EnableDebugOverlay", false };
     BoolSetting showDebugConsole{ "ShowDebugConsole", false, &Log::SetConsoleVisible };

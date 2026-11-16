@@ -10,6 +10,7 @@
 #include "instance.h"
 #include "rendering/renderer.h"
 #include "rendering/openxr.h"
+#include "rendering/window_view.h"
 #include "utils/profiler.h"
 #include "utils/mod_settings.h"
 #include "utils/update_check.h"
@@ -1264,6 +1265,14 @@ void RND_Renderer::ImGuiOverlay::DrawDisplayPage(bool* changed) {
 
     if (BeginCard("##Window", "Cemu's Window")) {
         DrawRecordingModeSetting();
+        if (const float widestFov = WindowView::GetWidestFov(); Game::GetPresentation().recordingOutputMode != 0 && widestFov > 50.0f) {
+            DrawSetting(ICON_MS_ZOOM_OUT_MAP, "Field Of View", "Narrower stretches people less.", [&]() {
+                DrawFloatSlider(settings.windowFov, 50.0f, widestFov, 0.0f, [&](float fov) { return fmt::format("{:.0f}\xC2\xB0", std::min(fov, widestFov)); }, changed);
+                if (settings.windowFov >= widestFov - 0.5f) {
+                    settings.windowFov.Reset();
+                }
+            });
+        }
         EndCard();
     }
 }
