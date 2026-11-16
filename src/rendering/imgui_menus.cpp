@@ -1273,6 +1273,9 @@ void RND_Renderer::ImGuiOverlay::DrawDisplayPage(bool* changed) {
                 }
             });
         }
+        DrawSetting(ICON_MS_CENTER_FOCUS_STRONG, "Steady Camera", "Smooths out head shake, zooms in a little.", [&]() {
+            DrawToggle(settings.steadyWindow, changed);
+        });
         EndCard();
     }
 }

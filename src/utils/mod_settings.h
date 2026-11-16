@@ -554,6 +554,7 @@ struct ModSettings {
     FloatSetting bowArcOpacity{ "BowArcTransparency", 0.7f, 0.0f, 1.0f };
     // degrees across, past the widest the image allows means as wide as it goes
     FloatSetting windowFov{ "WindowFov", 180.0f, 30.0f, 180.0f };
+    BoolSetting steadyWindow{ "SteadyWindow", false };
 
     BoolSetting enableDebuggerTools{ "EnableDebugOverlay", false };
     BoolSetting showDebugConsole{ "ShowDebugConsole", false, &Log::SetConsoleVisible };

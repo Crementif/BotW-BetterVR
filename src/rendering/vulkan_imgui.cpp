@@ -529,14 +529,10 @@ void RND_Renderer::ImGuiOverlay::Render(long frameIdx, bool renderBackground, bo
 
     const bool useBlackBars = game.blackBars;
     auto renderMainBackground = [&]() {
-        const std::optional<WindowView::CornerUvs> uvs = useBlackBars || game.flatCamera ? std::nullopt : WindowView::Update(frameIdx);
-        if (!uvs.has_value()) {
+        const bool worldFrozen = !game.inGame;
+        if (useBlackBars || game.flatCamera || !WindowView::Draw(backgroundDrawList, (ImTextureID)frame.mainFramebufferDS, windowViewPos, windowViewEnd, frameIdx, worldFrozen)) {
             backgroundDrawList->AddImage((ImTextureID)frame.mainFramebufferDS, ImVec2(0, 0), windowSize);
-            return;
         }
-        const ImVec2 corners[4] = { windowViewPos, ImVec2(windowViewEnd.x, windowViewPos.y), windowViewEnd, ImVec2(windowViewPos.x, windowViewEnd.y) };
-        auto uv = [&](int i) { return ImVec2((*uvs)[i].x, (*uvs)[i].y); };
-        backgroundDrawList->AddImageQuad((ImTextureID)frame.mainFramebufferDS, corners[0], corners[1], corners[2], corners[3], uv(0), uv(1), uv(2), uv(3));
     };
 
     if (renderBackground || useBlackBars) {

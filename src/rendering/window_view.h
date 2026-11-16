@@ -2,9 +2,7 @@
 
 // the 16:9 part of the eye image that Cemu's window shows
 namespace WindowView {
-    // top left, top right, bottom right, bottom left
-    using CornerUvs = std::array<glm::fvec2, 4>;
-
     float GetWidestFov();
-    std::optional<CornerUvs> Update(long frameIdx);
+    // false when the whole image should be shown instead
+    bool Draw(ImDrawList* drawList, ImTextureID image, ImVec2 pos, ImVec2 end, long frameIdx, bool worldFrozen);
 }
