@@ -88,6 +88,24 @@ ba import.gx2.GX2QueryBegin
 
 0x038B29BC = bla idAnalyzerQueryBegin ; gfx::IDAnalyzer
 
+; the pixel under the rune crosshair holds a pointer into the targeted actor, which the game reads two frames later
+; if the readback lands late the game reads an older pointer to an actor that might already be deleted, crashing magnesis and stasis
+pickRuneTarget:
+stwu r1, -0x10(r1)
+mflr r0
+stw r0, 0x14(r1)
+bl requestFullSync
+lis r12, 0x038B
+ori r12, r12, 0x1F30
+mtctr r12
+bctrl
+lwz r0, 0x14(r1)
+mtlr r0
+addi r1, r1, 0x10
+blr
+
+0x0340309C = bla pickRuneTarget ; gfx::IDAnalyzer copying the pixel under the crosshair
+
 ; Cemu reports a GPU occlusion query that hasn't finished as having 0 samples, which would hide objects.
 ; A CPU query reports that it isn't ready yet instead, which the game handles. Also fixes distant NPCs stuttering
 ; in OpenGL with "Full sync at GX2DrawDone()" turned off.
