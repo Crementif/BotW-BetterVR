@@ -262,6 +262,14 @@ Game::Presentation Game::GetPresentation() {
     return s_presentation.load(std::memory_order_relaxed);
 }
 
+// MoviePlayer::sInstance, +0x16 is set once it draws its first frame
+constexpr uint32_t MoviePlayerInstanceAddress = 0x1047B418;
+
+static bool IsMoviePlaying() {
+    const uint32_t moviePlayer = Guest::Get<uint32_t>(MoviePlayerInstanceAddress).getLE();
+    return moviePlayer != 0 && Guest::Get<uint8_t>(moviePlayer + 0x16).getLE() != 0;
+}
+
 static void PublishPresentation() {
     Game::Presentation presentation = {};
     presentation.inGame = GameState::IsInGame();
@@ -270,6 +278,7 @@ static void PublishPresentation() {
     presentation.fadeVisible = Screens::IsAnyFadeVisible();
     presentation.flatCamera = GameState::UseFlatCameraPresentation();
     presentation.blackBars = GameState::UseBlackBarsDuringEvents();
+    presentation.moviePlaying = IsMoviePlaying();
     presentation.loadingScreenVisible = Screens::IsLoadingVisible();
     presentation.loadingBackdropVisible = Screens::IsLoadingVisible() || Screens::IsVisible(ScreenId::FadeStatus_00);
     presentation.aimingItemHeld = Weapons::IsAimingItemHeld();

@@ -27,6 +27,7 @@ namespace Game {
         bool fadeVisible;
         bool flatCamera;
         bool blackBars;
+        bool moviePlaying;
         bool loadingScreenVisible;
         // the loading screens with a full-view white backdrop, FadeStatus_00 is the one shown while a save loads
         bool loadingBackdropVisible;

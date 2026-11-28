@@ -987,6 +987,15 @@ std::vector<XrCompositionLayerQuad> RND_Renderer::Layer2D::FinishRendering(long 
         s_hudQuad = HudQuad{ ToGLM(layerPose.position), ToGLM(layerPose.orientation), glm::fvec2(width * LAYER_SIZE, height * LAYER_SIZE) };
     }
 
+    // movies and their subtitles only fill the middle 16:9 of the frame
+    const int32_t swapchainWidth = (int32_t)this->m_swapchain->GetWidth();
+    const int32_t swapchainHeight = (int32_t)this->m_swapchain->GetHeight();
+    XrRect2Di imageRect = { { 0, 0 }, { swapchainWidth, swapchainHeight } };
+    if (game.blackBars && game.moviePlaying) {
+        const int32_t movieHeight = std::min(swapchainHeight, (int32_t)((float)swapchainWidth / RenderUtils::WindowAspectRatio));
+        imageRect = { { 0, (swapchainHeight - movieHeight) / 2 }, { swapchainWidth, movieHeight } };
+    }
+
     std::vector<XrCompositionLayerQuad> layers;
 
     // clang-format off
@@ -997,13 +1006,7 @@ std::vector<XrCompositionLayerQuad> RND_Renderer::Layer2D::FinishRendering(long 
         .eyeVisibility = XR_EYE_VISIBILITY_BOTH,
         .subImage = {
             .swapchain = this->m_swapchain->GetHandle(),
-            .imageRect = {
-                .offset = { 0, 0 },
-                .extent = {
-                    .width = (int32_t)this->m_swapchain->GetWidth(),
-                    .height = (int32_t)this->m_swapchain->GetHeight()
-                }
-            }
+            .imageRect = imageRect
         },
         .pose = layerPose,
         .size = { width * LAYER_SIZE, height * LAYER_SIZE }
