@@ -453,6 +453,27 @@ static bool TryGetBowEntityWorldForward(glm::vec3& outForward) {
     return true;
 }
 
+// the bow's own axis sits a few degrees off the arrow
+static bool TryGetNockedArrowWorldForward(glm::vec3& outForward) {
+    if (!GameState::IsFirstPerson() || !Weapons::IsArrowNockedInRightHand())
+        return false;
+    const uint32_t arrowPtr = Weapons::GetHeldActor(OpenXR::EyeSide::RIGHT);
+    if (arrowPtr == 0)
+        return false;
+    const uint32_t gsysModelPtr = Guest::Get<uint32_t>(arrowPtr + 0x330).getLE();
+    if (gsysModelPtr == 0)
+        return false;
+
+    BEMatrix34 rootMtx = {};
+    Guest::Read(gsysModelPtr + 0x34, &rootMtx);
+    const glm::vec3 forward = glm::vec3(rootMtx.getLEMatrix()[2]);
+    if (!HasFiniteDirection(forward))
+        return false;
+
+    outForward = glm::normalize(forward);
+    return true;
+}
+
 static bool TryReadLiveBowState(LiveBowState& outState) {
     outState = {};
 
@@ -671,7 +692,7 @@ static bool TryBuildFallbackLaunchPose(const LiveBowState& liveState, bool hasTa
 
     auto tryFinalizePose = [&](const glm::vec3& fallbackForward, BowVisualizationDirectionSource fallbackSource) -> bool {
         glm::vec3 bowEntityForward = glm::vec3(0.0f);
-        if (TryGetBowEntityWorldForward(bowEntityForward)) {
+        if (TryGetNockedArrowWorldForward(bowEntityForward) || TryGetBowEntityWorldForward(bowEntityForward)) {
             outPose.direction = bowEntityForward;
             outPose.directionSource = BowVisualizationDirectionSource::BowEntityForward;
             outPose.targetPos = outPose.origin + glm::normalize(bowEntityForward) * kPreviewAimDistance;
