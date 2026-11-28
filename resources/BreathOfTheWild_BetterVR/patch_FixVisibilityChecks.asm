@@ -56,3 +56,6 @@ blr
 
 0x03190118 = li r0, 1
 0x0319011C = ba custom_checkIfCameraCanSeePos
+
+; pick each model's mesh by its distance from the head instead of its view depth
+0x039F5E70 = ba import.coreinit.hook_MeshDetailDepth

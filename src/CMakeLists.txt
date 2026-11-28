@@ -62,6 +62,8 @@ add_library(BetterVR STATIC
     game/botw/camera/camera.cpp
     game/botw/camera/stereo_view.h
     game/botw/camera/stereo_view.cpp
+    game/botw/camera/mesh_detail.h
+    game/botw/camera/mesh_detail.cpp
     game/botw/player/player.h
     game/botw/player/player.cpp
     game/botw/player/flurry_rush.h

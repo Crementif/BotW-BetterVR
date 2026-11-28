@@ -16,9 +16,30 @@ static std::atomic<float> s_flatCameraFovYRadians = glm::radians(90.0f);
 static std::mutex s_gameCameraMutex;
 static std::optional<glm::mat4> s_gameCameraWorld;
 
+static std::array<std::atomic<float>, 3> s_eyeCentre = {};
+static std::atomic_bool s_hasEyeCentre = false;
+
 std::optional<glm::mat4> StereoView::GetGameCameraWorld() {
     std::scoped_lock lock(s_gameCameraMutex);
     return s_gameCameraWorld;
+}
+
+std::optional<glm::fvec3> StereoView::GetEyeCentre() {
+    if (!s_hasEyeCentre.load(std::memory_order_acquire)) {
+        return std::nullopt;
+    }
+    return glm::fvec3(s_eyeCentre[0].load(std::memory_order_relaxed), s_eyeCentre[1].load(std::memory_order_relaxed), s_eyeCentre[2].load(std::memory_order_relaxed));
+}
+
+static void SetEyeCentre(const glm::fvec3& centre) {
+    for (int i = 0; i < 3; i++) {
+        s_eyeCentre[i].store(centre[i], std::memory_order_relaxed);
+    }
+    s_hasEyeCentre.store(true, std::memory_order_release);
+}
+
+static void ClearEyeCentre() {
+    s_hasEyeCentre.store(false, std::memory_order_release);
 }
 
 uint32_t StereoView::GetSharedMemoryAddress() {
@@ -232,6 +253,7 @@ static void hook_GetRenderCamera(PPCInterpreter_t* hCPU) {
     uint32_t cameraOut = hCPU->gpr[12];
 
     if (GameState::UseBlackBarsDuringEvents()) {
+        ClearEyeCentre();
         PublishBackgroundEyeViews(std::nullopt);
         return;
     }
@@ -240,6 +262,7 @@ static void hook_GetRenderCamera(PPCInterpreter_t* hCPU) {
     Guest::Read(cameraIn, &camera);
 
     if (GameState::UseFlatCameraPresentation()) {
+        ClearEyeCentre();
         Camera::SetReferenceMtx(glm::inverse(glm::mat4(camera.mtx.getLEMatrix())));
         UpdateSharedMemory([&](VRSharedMemory& sharedMem) {
             sharedMem.leftView = camera.mtx;
@@ -264,6 +287,7 @@ static void hook_GetRenderCamera(PPCInterpreter_t* hCPU) {
     auto [newPos, newRot] = Camera::BuildMiddlePose(views, gameplayPos, gameplayRot);
 
     SetCameraWorld(camera, glm::translate(glm::identity<glm::fmat4>(), newPos) * glm::mat4_cast(newRot));
+    SetEyeCentre(newPos);
 
     Guest::Write(cameraOut, &camera);
     hCPU->gpr[3] = cameraOut;

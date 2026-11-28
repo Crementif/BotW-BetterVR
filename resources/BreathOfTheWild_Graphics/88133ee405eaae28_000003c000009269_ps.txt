@@ -64,6 +64,26 @@ else if( v == 0xFFFFFFFF )
 return floatBitsToInt(clamp(intBitsToFloat(v), 0.0, 1.0));
 }
 float mul_nonIEEE(float a, float b){ if( a == 0.0 || b == 0.0 ) return 0.0; return a*b; }
+
+// The cascades are fitted to the headset's wide view by depth, so a pixel near the edge of the view can lie outside the
+// cascade its depth picks. Such a pixel moves to the next cascade that holds it, and past the last one to the world shadow.
+const int VR_LAST_CASCADE = 2;
+const float VR_CASCADE_EDGE = 0.02;
+
+vec2 vrCascadeUV(int cascade, vec3 viewPos)
+{
+    int row = 42 + cascade * 4;
+    vec4 pos = vec4(viewPos, 1.0);
+    return vec2(dot(uf_blockPS1[row], pos), dot(uf_blockPS1[row + 1], pos)) / dot(uf_blockPS1[row + 3], pos);
+}
+
+float vrCascadeCoverage(int cascade, vec3 viewPos)
+{
+    vec2 uv = vrCascadeUV(cascade, viewPos);
+    vec2 edge = min(uv, 1.0 - uv);
+    return clamp(min(edge.x, edge.y) / VR_CASCADE_EDGE, 0.0, 1.0);
+}
+
 void main()
 {
 ivec4 R0i = ivec4(0);
@@ -418,6 +438,24 @@ R17i.x = floatBitsToInt((mul_nonIEEE(intBitsToFloat(R127i.x),intBitsToFloat(PV0i
 PV1i.x = R17i.x;
 R12i.y = floatBitsToInt((mul_nonIEEE(intBitsToFloat(R127i.y),intBitsToFloat(PV0i.x)) + intBitsToFloat(R8i.y)));
 R12i.z = floatBitsToInt((mul_nonIEEE(intBitsToFloat(R127i.z),intBitsToFloat(PV0i.x)) + intBitsToFloat(backupReg0i)));
+vec3 vrViewPos = vec3(intBitsToFloat(R17i.x), intBitsToFloat(R12i.y), intBitsToFloat(R12i.z));
+int vrCascade = R3i.w;
+while (vrCascade < VR_LAST_CASCADE && vrCascadeCoverage(vrCascade, vrViewPos) < 1.0) {
+    vrCascade++;
+}
+if (vrCascade != R3i.w) {
+    R3i.w = vrCascade;
+    R6i = floatBitsToInt(uf_blockPS1[42 + vrCascade * 4]);
+    R0i = floatBitsToInt(uf_blockPS1[43 + vrCascade * 4]);
+    R5i = floatBitsToInt(uf_blockPS1[44 + vrCascade * 4]);
+    R4i = floatBitsToInt(uf_blockPS1[45 + vrCascade * 4]);
+    R1i.y = floatBitsToInt(float(vrCascade));
+    R8i.z = R1i.y;
+    R9i.z = R1i.y;
+    R10i.z = R1i.y;
+    R11i.z = R1i.y;
+}
+R14i.w = floatBitsToInt(min(intBitsToFloat(R14i.w), vrCascadeCoverage(vrCascade, vrViewPos)));
 // 6
 PV0i.x = floatBitsToInt(mul_nonIEEE(intBitsToFloat(PV1i.x), intBitsToFloat(R5i.x)));
 R127i.y = floatBitsToInt(mul_nonIEEE(intBitsToFloat(PV1i.x), intBitsToFloat(R6i.x)));
