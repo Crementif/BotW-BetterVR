@@ -665,6 +665,7 @@ blr                                      ; resume at 0x3A836F4; ends the tracker
 
 0x3A22ED4 = game_cubeMapIlluminantFace:
 0x39DFEA0 = game_drawDepthShadow:
+0x38B4D70 = game_lightAnalyzerDraw:
 
 ; The shadow cascades are rendered from the mono record camera and both eyes sample the same ones, so their casters
 ; draw once in a mono section. Hook points: 0x039A9E34 and 0x039A9F54 in drawOpa_drawOpaque, both bl drawDepthShadow.
@@ -726,6 +727,35 @@ addi r1, r1, 0x30
 mtlr r0
 blr
 
+; gfx::LightAnalyzer, metered once so both eyes share one exposure and character light threshold
+; hook point: 0x03403D68, original instruction: bl sub_38B4D70 (r3..r7)
+mono_lightAnalyzer:
+mflr r0
+stwu r1, -0x30(r1)
+stw r0, 0x34(r1)
+stw r3, 0x10(r1)
+stw r4, 0x14(r1)
+stw r5, 0x18(r1)
+stw r6, 0x1C(r1)
+stw r7, 0x20(r1)
+li r3, 1
+bl gpuWriteMonoSection
+lwz r3, 0x10(r1)
+lwz r4, 0x14(r1)
+lwz r5, 0x18(r1)
+lwz r6, 0x1C(r1)
+lwz r7, 0x20(r1)
+lis r12, game_lightAnalyzerDraw@ha
+addi r12, r12, game_lightAnalyzerDraw@l
+mtctr r12
+bctrl
+li r3, 0
+bl gpuWriteMonoSection
+lwz r0, 0x34(r1)
+addi r1, r1, 0x30
+mtlr r0
+blr
+
 ; Patches
 0x03AE9D34 = bla stereoCallDisplayList
 0x039A94BC = bla captureViewFrustumCulling
@@ -765,6 +795,7 @@ blr
 0x03A23238 = bla mono_cubeMapFace
 0x039A9E34 = bla mono_drawDepthShadow
 0x039A9F54 = bla mono_drawDepthShadow
+0x03403D68 = bla mono_lightAnalyzer
 
 ; =================================================================================
 ; agl::UniformLocation::setUniformNVN (0x3A788F8), every GX2Set*UniformReg write goes through it
