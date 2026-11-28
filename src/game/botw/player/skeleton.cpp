@@ -17,6 +17,8 @@ static bool s_skeletonParsed = false;
 static glm::vec3 s_restEyeOffset = glm::vec3(0.0f);
 static glm::vec3 s_manualBodyOffset = glm::vec3(0.0f, 0.0f, -0.075f);
 static constexpr glm::vec3 NeckToEyeOffset = glm::vec3(0.0f, 0.10f, -0.09f);
+static constexpr glm::vec3 ClimbBodyOffset = glm::vec3(0.0f, -0.06f, -0.12f);
+static constexpr float ClimbBodyOffsetHalfLifeSeconds = 0.15f;
 static constexpr float MaximumGameHandSeparationSq = 4.0f;
 static constexpr std::array<std::array<const char*, 5>, 2> GameAnimArmChainBoneNames = { { { "Clavicle_L", "Arm_1_L", "Arm_2_L", "Wrist_L", "Weapon_L" },
                                                                                           { "Clavicle_R", "Arm_1_R", "Arm_2_R", "Wrist_R", "Weapon_R" } } };
@@ -443,6 +445,21 @@ static void hook_ShouldReposePlayer(PPCInterpreter_t* hCPU) {
         hCPU->gpr[3] = 1;
 }
 
+// the climbing pose brings the chest and collar up against the camera, so the body moves down and back while climbing
+static glm::vec3 UpdateClimbBodyOffset() {
+    static glm::vec3 s_offset = glm::vec3(0.0f);
+    static uint64_t s_lastTimeNs = 0;
+
+    const glm::vec3 target = Player::IsClimbing() ? ClimbBodyOffset : glm::vec3(0.0f);
+
+    const uint64_t nowNs = GetTimeStamp();
+    const float dt = s_lastTimeNs == 0 ? 0.0f : (float)(nowNs - s_lastTimeNs) * 1.0e-9f;
+    s_lastTimeNs = nowNs;
+    const float blend = (dt <= 0.0f || dt > 0.5f) ? 1.0f : 1.0f - std::exp2(-dt / ClimbBodyOffsetHalfLifeSeconds);
+    s_offset = glm::mix(s_offset, target, blend);
+    return s_offset;
+}
+
 static void hook_ModifyBoneMatrix(PPCInterpreter_t* hCPU) {
     hCPU->instructionPointer = hCPU->sprNew.LR;
     const uint32_t modelUnitPtr = hCPU->gpr[7];
@@ -551,7 +568,7 @@ static void hook_ModifyBoneMatrix(PPCInterpreter_t* hCPU) {
         glm::fquat yawRot = s_passAnimatedHands ? RenderUtils::swingTwistY(glm::quat_cast(glm::mat3(animRootLocal))).second : ExtractPlayerBodyYaw(headsetModel);
 
         // position the root so that yawRot * s_restEyeOffset lands at the headset position
-        glm::vec3 targetPos = glm::vec3(headsetModel[3]) - (yawRot * s_restEyeOffset) + (yawRot * s_manualBodyOffset);
+        glm::vec3 targetPos = glm::vec3(headsetModel[3]) - (yawRot * s_restEyeOffset) + (yawRot * (s_manualBodyOffset + UpdateClimbBodyOffset()));
 
         // the eyes swing around the neck when tilting the head, so keep the body under the neck instead
         const glm::fquat headRot = glm::quat_cast(glm::mat3(headsetModel));
