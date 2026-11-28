@@ -29,6 +29,7 @@ static inline float deriveAspect(const float* projMtx, float fallback) {
 
 // the sky and clouds would use the combined frustum of both eyes (VFC[view]+0xC0), so they get the average instead
 
+extern "C" { extern uint32 sModelRenderContextPtr; }
 static float s_stereoProj[16];
 
 // replaces the bl to the sky/cloud uniform writers at 0x03403308 and 0x039D2034, r3 = VFC[view]+0xC0
@@ -46,18 +47,25 @@ extern "C" ATTR_KEEP const float* hook_getStereoProjection(const float* gameProj
 }
 
 // per core, other cores can be drawing cube map faces with the same sky function
-extern "C" { ATTR_KEEP uint32 s_inVisibleSkyDraw[3] = { 0, 0, 0 }; }
+extern "C" { ATTR_KEEP uint32 s_inVisibleSkyDraw[3] = { 0, 0, 0 }; ATTR_KEEP uint32 s_visibleSkyBackground[3] = { 0, 0, 0 }; }
 
 // marks the visible sky draw so it isn't mixed up with the cube map faces
 extern "C" ATTR_KEEP const float* hook_getVisibleSkyProjection(const float* gameProj) {
     uint32 core = _IMPORT_COREINIT_OSGetCoreId();
-    if (core < 3) s_inVisibleSkyDraw[core] = 1;
+    if (core < 3) {
+        s_inVisibleSkyDraw[core] = 1;
+        uint32 vfc = sModelRenderContextPtr != 0 ? readU32((void*)sModelRenderContextPtr, 0x0C) : 0;
+        s_visibleSkyBackground[core] = vfc != 0 && (uint32)gameProj == vfc + BACKGROUND_VIEW * 0x31C + 0xC0 && isBackgroundViewActive() ? 1u : 0u;
+    }
     return hook_getStereoProjection(gameProj);
 }
 
 extern "C" ATTR_KEEP void hook_endVisibleSkyDraw(void) {
     uint32 core = _IMPORT_COREINIT_OSGetCoreId();
-    if (core < 3) s_inVisibleSkyDraw[core] = 0;
+    if (core < 3) {
+        s_inVisibleSkyDraw[core] = 0;
+        s_visibleSkyBackground[core] = 0;
+    }
 }
 
 // cloud layers (sub_3A59CF4), a layer that doesn't match the camera stays the same for both eyes
@@ -237,9 +245,9 @@ struct PreviousViewSlots {
 };
 
 static PreviousViewSlots s_previousViewSlots[2];
+static PreviousViewSlots s_previousBackgroundViewSlots[2];
 
-static void writePreviousViewSlots(uint32 uniformBlock, uint32 eye, const float* viewMtx, const float* viewProjMtx, const float* projMtx, const float* invViewMtx) {
-    PreviousViewSlots* previous = &s_previousViewSlots[eye];
+static void writePreviousViewSlots(PreviousViewSlots* previous, uint32 uniformBlock, const float* viewMtx, const float* viewProjMtx, const float* projMtx, const float* invViewMtx) {
     if (previous->valid != 0) {
         writeUniformSlot(uniformBlock, 11, previous->view, 3);
         writeUniformSlot(uniformBlock, 12, previous->viewProj, 4);
@@ -255,6 +263,41 @@ static void writePreviousViewSlots(uint32 uniformBlock, uint32 eye, const float*
         previous->proj[i] = projMtx[i];
     }
     previous->valid = 1;
+}
+
+// inside divine beasts sub_33FF8CC draws the outside world as view 22 with Graphics+0xAF4, the game camera moved into the beast's frame
+
+static void recalcBackgroundView(uint32 shaderCtx, uint32 cullArraySize, uint32 cullArraySrc, bool left, const float* eyeProj, float fovy) {
+    uint32 graphics = readU32((void*)0x1046F428, 0);
+    if (graphics == 0 || readU32((void*)graphics, 0xAEC) == 0 || readU32((void*)graphics, 0xAF0) == 0) return;
+    if (gVRSharedMemory.backgroundViewsValid != 1) return;
+    if (BACKGROUND_VIEW >= cullArraySize || BACKGROUND_VIEW >= readU32((void*)shaderCtx, 0)) return;
+
+    uint32 vfc = cullArraySrc + BACKGROUND_VIEW * 0x31C;
+    float nearZ = readF32((void*)vfc, 0x140);
+    float farZ = readF32((void*)vfc, 0x144);
+    if (!(farZ > nearZ) || !(nearZ > 0.0f)) return;
+
+    float* viewMtx = left ? gVRSharedMemory.backgroundLeftView : gVRSharedMemory.backgroundRightView;
+    float projMtx[16];
+    for (uint32 i = 0; i < 16; i++) projMtx[i] = readF32((void*)vfc, 0xC0 + i * 4);
+    projMtx[0] = eyeProj[0];
+    projMtx[2] = eyeProj[2];
+    projMtx[5] = eyeProj[5];
+    projMtx[6] = eyeProj[6];
+
+    float stuff5 = deriveTanHalfFovY(projMtx, readF32((void*)vfc, 0x154));
+    float aspect = deriveAspect(projMtx, readF32((void*)vfc, 0x14C));
+
+    float invViewMtx[12];
+    gameMTXInverse(viewMtx, invViewMtx);
+
+    float viewProjMtx[16];
+    mulProjView(projMtx, viewMtx, viewProjMtx);
+
+    uint32 uniformBlock = readU32((void*)shaderCtx, 4) + BACKGROUND_VIEW * 48 + 4;
+    writeAllSlots(uniformBlock, viewMtx, viewProjMtx, projMtx, invViewMtx, nearZ, farZ, fovy, aspect, stuff5);
+    writePreviousViewSlots(&s_previousBackgroundViewSlots[left ? 0 : 1], uniformBlock, viewMtx, viewProjMtx, projMtx, invViewMtx);
 }
 
 extern "C" ATTR_KEEP void hook_recalcGpuView(void* modelRenderContext, float eyeOffset) {
@@ -306,5 +349,7 @@ extern "C" ATTR_KEEP void hook_recalcGpuView(void* modelRenderContext, float eye
     mulProjView(projMtx, viewMtx, viewProjMtx);
 
     writeAllSlots(uniformBlock, viewMtx, viewProjMtx, projMtx, invViewMtx, nearZ, farZ, fovy, aspect, stuff5);
-    writePreviousViewSlots(uniformBlock, eyeOffset < 0.0f ? 0 : 1, viewMtx, viewProjMtx, projMtx, invViewMtx);
+    writePreviousViewSlots(&s_previousViewSlots[left ? 0 : 1], uniformBlock, viewMtx, viewProjMtx, projMtx, invViewMtx);
+
+    recalcBackgroundView(shaderCtx, cullArraySize, cullArraySrc, left, projMtx, fovy);
 }

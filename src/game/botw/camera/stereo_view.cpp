@@ -125,8 +125,105 @@ static void SetCameraWorld(BESeadLookAtCamera& camera, const glm::mat4& cameraWo
     const glm::mat4 view = glm::inverse(cameraWorld);
     camera.mtx.setLEMatrix(view);
     camera.pos = glm::vec3(cameraWorld[3]);
-    camera.at = glm::vec3(cameraWorld[3]) - glm::vec3(view[2]);
-    camera.up = glm::vec3(view[1]);
+    camera.at = glm::vec3(cameraWorld[3]) - glm::vec3(cameraWorld[2]);
+    camera.up = glm::vec3(cameraWorld[1]);
+}
+
+static glm::mat4 GetLookAtCameraWorld(const BESeadLookAtCamera& camera) {
+    return glm::inverse(glm::lookAtRH(camera.pos.getLE(), camera.at.getLE(), camera.up.getLE()));
+}
+
+static std::mutex s_backgroundCameraMutex;
+static std::optional<glm::mat4> s_backgroundFromGameCamera;
+
+// divine beasts draw the outside world (view 22) with a copy of the game camera moved into the beast's frame
+static void hook_CaptureBackgroundCamera(PPCInterpreter_t* hCPU) {
+    hCPU->instructionPointer = hCPU->sprNew.LR;
+
+    BESeadLookAtCamera gameCamera = {};
+    BESeadLookAtCamera backgroundCamera = {};
+    Guest::Read(hCPU->gpr[3], &gameCamera);
+    Guest::Read(hCPU->gpr[4], &backgroundCamera);
+
+    glm::mat4 backgroundFromGameCamera = GetLookAtCameraWorld(backgroundCamera) * glm::inverse(GetLookAtCameraWorld(gameCamera));
+
+    // the at points are too coarse this far from the origin, postCalc's frame still holds the beast's yaw rotation and position
+    const uint32_t postCalcStack = hCPU->gpr[1] + 0x10;
+    glm::mat4 beastTransform = glm::identity<glm::mat4>();
+    for (int row = 0; row < 3; row++) {
+        const glm::fvec3 rotationRow = Guest::Get<BEVec3>(postCalcStack + 0xA4 + row * 0xC).getLE();
+        for (int column = 0; column < 3; column++) {
+            beastTransform[column][row] = rotationRow[column];
+        }
+    }
+    beastTransform[3] = glm::vec4(Guest::Get<BEVec3>(postCalcStack + 0x38).getLE(), 1.0f);
+    const glm::vec3 predictedPos = glm::vec3(beastTransform * glm::vec4(gameCamera.pos.getLE(), 1.0f));
+    if (IsAllFinite(beastTransform) && glm::distance(predictedPos, backgroundCamera.pos.getLE()) < 0.01f) {
+        backgroundFromGameCamera = beastTransform;
+    }
+    if (!IsAllFinite(backgroundFromGameCamera)) {
+        return;
+    }
+
+    std::scoped_lock lock(s_backgroundCameraMutex);
+    s_backgroundFromGameCamera = backgroundFromGameCamera;
+}
+
+// the outside world's culling and light direction are derived from the render camera at the moment the game reads it
+static void hook_BackgroundCameraForRender(PPCInterpreter_t* hCPU) {
+    hCPU->instructionPointer = hCPU->sprNew.LR;
+
+    const uint32_t backgroundCameraAddress = hCPU->gpr[3];
+    const uint32_t renderCameraAddress = hCPU->gpr[4];
+    if (backgroundCameraAddress == 0 || renderCameraAddress == 0) {
+        return;
+    }
+
+    std::optional<glm::mat4> backgroundFromGameCamera;
+    {
+        std::scoped_lock lock(s_backgroundCameraMutex);
+        backgroundFromGameCamera = s_backgroundFromGameCamera;
+    }
+    if (!backgroundFromGameCamera.has_value()) {
+        return;
+    }
+
+    BESeadCamera renderCamera = {};
+    Guest::Read(renderCameraAddress, &renderCamera);
+    const glm::mat4 backgroundView = glm::mat4(renderCamera.mtx.getLEMatrix()) * glm::inverse(backgroundFromGameCamera.value());
+    if (!IsAllFinite(backgroundView)) {
+        return;
+    }
+
+    BEMatrix34 backgroundMtx = {};
+    backgroundMtx.setLEMatrix(glm::mat4x3(backgroundView));
+    Guest::Write(backgroundCameraAddress, &backgroundMtx);
+}
+
+static void PublishBackgroundEyeViews(const std::optional<std::array<glm::mat4, 2>>& eyeWorlds) {
+    const uint32_t sharedAddress = StereoView::GetSharedMemoryAddress();
+    if (sharedAddress == 0) {
+        return;
+    }
+
+    std::optional<glm::mat4> backgroundFromGameCamera;
+    {
+        std::scoped_lock lock(s_backgroundCameraMutex);
+        backgroundFromGameCamera = s_backgroundFromGameCamera;
+    }
+
+    if (!eyeWorlds.has_value() || !backgroundFromGameCamera.has_value()) {
+        Guest::Set(sharedAddress + offsetof(VRSharedMemoryRoot, backgroundViewsValid), 0u);
+        return;
+    }
+
+    BEMatrix34 leftView = {};
+    BEMatrix34 rightView = {};
+    leftView.setLEMatrix(glm::mat4x3(glm::inverse(backgroundFromGameCamera.value() * (*eyeWorlds)[(size_t)EyeSide::LEFT])));
+    rightView.setLEMatrix(glm::mat4x3(glm::inverse(backgroundFromGameCamera.value() * (*eyeWorlds)[(size_t)EyeSide::RIGHT])));
+    Guest::Write(sharedAddress + offsetof(VRSharedMemoryRoot, backgroundLeftView), &leftView);
+    Guest::Write(sharedAddress + offsetof(VRSharedMemoryRoot, backgroundRightView), &rightView);
+    Guest::Set(sharedAddress + offsetof(VRSharedMemoryRoot, backgroundViewsValid), 1u);
 }
 
 static void hook_GetRenderCamera(PPCInterpreter_t* hCPU) {
@@ -135,6 +232,7 @@ static void hook_GetRenderCamera(PPCInterpreter_t* hCPU) {
     uint32_t cameraOut = hCPU->gpr[12];
 
     if (GameState::UseBlackBarsDuringEvents()) {
+        PublishBackgroundEyeViews(std::nullopt);
         return;
     }
 
@@ -147,6 +245,7 @@ static void hook_GetRenderCamera(PPCInterpreter_t* hCPU) {
             sharedMem.leftView = camera.mtx;
             sharedMem.rightView = camera.mtx;
         });
+        PublishBackgroundEyeViews(std::nullopt);
         return;
     }
 
@@ -172,16 +271,19 @@ static void hook_GetRenderCamera(PPCInterpreter_t* hCPU) {
     // where each eye looks, or straight ahead without eye tracking
     const std::optional<glm::fvec3> gaze = Tracking::EyeGaze();
     std::optional<std::array<std::array<float, 2>, 2>> focus;
+    std::optional<std::array<glm::mat4, 2>> eyeWorlds;
     UpdateSharedMemory([&](VRSharedMemory& sharedMem) {
         if (!views.has_value()) {
             return;
         }
 
         focus.emplace();
+        eyeWorlds.emplace();
         for (EyeSide side : { EyeSide::LEFT, EyeSide::RIGHT }) {
             auto [eyePos, eyeRot] = Camera::BuildEyePose(views, gameplayPos, gameplayRot, side);
             SharedEyeView eye = GetSharedEyeView(sharedMem, side);
-            eye.view.setLEMatrix(glm::mat4x3(glm::inverse(glm::translate(glm::identity<glm::fmat4>(), eyePos) * glm::mat4_cast(eyeRot))));
+            (*eyeWorlds)[(size_t)side] = glm::translate(glm::identity<glm::fmat4>(), eyePos) * glm::mat4_cast(eyeRot);
+            eye.view.setLEMatrix(glm::mat4x3(glm::inverse((*eyeWorlds)[(size_t)side])));
 
             auto eyeFovOpt = TryGetRenderFOV(views, side);
             if (!eyeFovOpt.has_value()) {
@@ -203,6 +305,7 @@ static void hook_GetRenderCamera(PPCInterpreter_t* hCPU) {
             eye.tanHalfFovY = 0.5f * (tanf(eyeFovOpt->angleUp) - tanf(eyeFovOpt->angleDown));
         }
     });
+    PublishBackgroundEyeViews(eyeWorlds);
     if (focus.has_value()) {
         CemuHost::SetFoveationCentres((*focus)[(size_t)EyeSide::LEFT].data(), (*focus)[(size_t)EyeSide::RIGHT].data());
     }
@@ -256,6 +359,31 @@ static void hook_GetRenderProjection(PPCInterpreter_t* hCPU) {
         DebugDraw::instance().UpdateEyeProjection(side, glm::transpose(debugDeviceMatrix));
     }
 
+    Guest::Write(projectionOut, &perspectiveProjection);
+    hCPU->gpr[3] = projectionOut;
+}
+
+// the deferred passes read the outside world's depth with the main depth range
+static void hook_GetBackgroundProjection(PPCInterpreter_t* hCPU) {
+    hCPU->instructionPointer = hCPU->sprNew.LR;
+
+    uint32_t projectionIn = hCPU->gpr[3];
+    uint32_t projectionOut = hCPU->gpr[12];
+
+    if (GameState::UseBlackBarsDuringEvents() || GameState::UseMonoFrameBufferTemporarilyDuringMenusOrPictures()) {
+        return;
+    }
+
+    auto combinedFovOpt = TryGetCombinedFOV(Tracking::Views());
+    if (!combinedFovOpt.has_value()) {
+        return;
+    }
+
+    BESeadPerspectiveProjection perspectiveProjection = {};
+    Guest::Read(projectionIn, &perspectiveProjection);
+    perspectiveProjection.zFar = GetSettings().GetZFar();
+    perspectiveProjection.zNear = GetSettings().GetZNear();
+    ApplyProjectionFov(perspectiveProjection, combinedFovOpt.value());
     Guest::Write(projectionOut, &perspectiveProjection);
     hCPU->gpr[3] = projectionOut;
 }
@@ -373,8 +501,11 @@ static void hook_FixCameraSaveFilesAndInventory(PPCInterpreter_t* hCPU) {
 
 void StereoView::RegisterHooks() {
     CemuHost::RegisterHook("hook_RegisterVRSharedMemory", &hook_RegisterVRSharedMemory);
+    CemuHost::RegisterHook("hook_CaptureBackgroundCamera", &hook_CaptureBackgroundCamera);
+    CemuHost::RegisterHook("hook_BackgroundCameraForRender", &hook_BackgroundCameraForRender);
     CemuHost::RegisterHook("hook_GetRenderCamera", &hook_GetRenderCamera);
     CemuHost::RegisterHook("hook_GetRenderProjection", &hook_GetRenderProjection);
+    CemuHost::RegisterHook("hook_GetBackgroundProjection", &hook_GetBackgroundProjection);
     CemuHost::RegisterHook("hook_CheckIfCameraCanSeePos", &hook_CheckIfCameraCanSeePos);
     CemuHost::RegisterHook("hook_ModifyPixelUniformBlockData", &hook_ModifyPixelUniformBlockData);
     CemuHost::RegisterHook("hook_FixCameraSaveFilesAndInventory", &hook_FixCameraSaveFilesAndInventory);

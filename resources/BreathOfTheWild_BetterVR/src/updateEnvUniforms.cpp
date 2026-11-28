@@ -14,6 +14,7 @@ struct EnvViewEntry {
     uint32 rowOff;    // byte offset of the inverse-view rows inside that buffer
     float  m[12];
     uint32 valid;
+    uint32 background;
 };
 
 extern "C" { EnvViewEntry s_envViewBlocks[MAX_ENV_VIEW_BLOCKS]; extern uint32 sModelRenderContextPtr; }
@@ -72,6 +73,8 @@ extern "C" ATTR_KEEP void hook_captureEnvViewRows(uint32 uniformBlock, uint32 bu
     if (sModelRenderContextPtr == 0) return;
     uint32 vfc = readU32((void*)sModelRenderContextPtr, 0x0C);
     if (vfc == 0) return;
+    const uint32 background = isBackgroundViewActive() ? 1u : 0u;
+    if (background) vfc += BACKGROUND_VIEW * 0x31C;
     const float* recordView = (const float*)(vfc + 0x60);
     if (!isViewToWorld(recordView)) return;
     float recordInverse[12];
@@ -118,6 +121,7 @@ extern "C" ATTR_KEEP void hook_captureEnvViewRows(uint32 uniformBlock, uint32 bu
             prev->rowOff = rowOff;
             for (uint32 k = 0; k < 12; k++) prev->m[k] = src[k];
             prev->valid = 1;
+            prev->background = background;
             return;
         }
     }
@@ -129,6 +133,7 @@ extern "C" ATTR_KEEP void hook_captureEnvViewRows(uint32 uniformBlock, uint32 bu
     e->rowOff = rowOff;
     for (uint32 k = 0; k < 12; k++) e->m[k] = src[k];
     e->valid = 1;
+    e->background = background;
 }
 
 extern "C" ATTR_KEEP void envInvalidateBlock(uint32 uniformBlock) {
@@ -160,11 +165,16 @@ extern "C" ATTR_KEEP void recalcEnvViewUniforms(void* modelRenderContext, float 
     float invEye[12];
     gameMTXInverse(eyeView, invEye);
 
+    float invBackgroundEye[12];
+    const bool hasBackground = gVRSharedMemory.backgroundViewsValid == 1;
+    if (hasBackground) gameMTXInverse(eyeOffset < 0.0f ? gVRSharedMemory.backgroundLeftView : gVRSharedMemory.backgroundRightView, invBackgroundEye);
+
     for (uint32 i = 0; i < count; i++) {
         EnvViewEntry* e = &s_envViewBlocks[i];
         if (e->blockPtr == 0 || !e->valid) continue;
+        if (e->background && !hasBackground) continue;
         uint32 liveBuf = readU32((void*)e->blockPtr, 4);
         if (liveBuf == 0) continue;
-        gpuWriteWordsLE(liveBuf + e->rowOff, invEye, 12);
+        gpuWriteWordsLE(liveBuf + e->rowOff, e->background ? invBackgroundEye : invEye, 12);
     }
 }

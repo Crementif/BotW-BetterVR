@@ -31,6 +31,10 @@ struct VRGpuTimelineMemory {
 struct VRSharedMemoryRoot {
     VRSharedMemory shared;
     VRGpuTimelineMemory gpuTimeline;
+    // the eye views moved into a divine beast's outside world
+    BEType<uint32_t> backgroundViewsValid;
+    BEMatrix34 backgroundLeftView;
+    BEMatrix34 backgroundRightView;
 };
 #pragma pack(pop)
 

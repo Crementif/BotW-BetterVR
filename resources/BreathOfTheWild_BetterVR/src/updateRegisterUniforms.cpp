@@ -97,29 +97,31 @@ static bool bakedCurrentDisplayList(uint32* dlBase, uint32* dlSize) {
 
 static const uint32 s_bakedKindWords[BAKED_KIND_COUNT] = { 12, 16, 12, 16, 12 };
 static uint32 s_bakedViewSlots[BAKED_KIND_COUNT][2][16];
+// the sky and terrain inside divine beasts draw with the outside camera
+static uint32 s_bakedBackgroundSlots[BAKED_KIND_COUNT][2][16];
 // empty until the first fill
 static uint32 s_bakedViewSlotsFilled = 0;
 
-static void bakedEmitViewPacket(uint32 kind, uint32 registerOffset) {
+static void bakedEmitViewPacket(uint32 kind, uint32 registerOffset, bool background) {
     uint32 packet[5];
     packet[0] = pm4HeaderType3(IT_HLE_VIEW_ALU_CONST, 4);
     packet[1] = registerOffset;
     packet[2] = s_bakedKindWords[kind];
-    packet[3] = _IMPORT_COREINIT_OSEffectiveToPhysical((uint32)s_bakedViewSlots[kind][0]);
-    packet[4] = _IMPORT_COREINIT_OSEffectiveToPhysical((uint32)s_bakedViewSlots[kind][1]);
+    packet[3] = _IMPORT_COREINIT_OSEffectiveToPhysical((uint32)(background ? s_bakedBackgroundSlots[kind][0] : s_bakedViewSlots[kind][0]));
+    packet[4] = _IMPORT_COREINIT_OSEffectiveToPhysical((uint32)(background ? s_bakedBackgroundSlots[kind][1] : s_bakedViewSlots[kind][1]));
     _IMPORT_GX2_GX2CopyDisplayList(packet, sizeof(packet));
     g_bakedPatched++;
 }
 
-static void bakedFound(uint32 kind, uint32 dataAddr, uint32 uploadAddr, sint16 vsLoc, sint16 psLoc) {
+static void bakedFound(uint32 kind, uint32 dataAddr, uint32 uploadAddr, sint16 vsLoc, sint16 psLoc, bool background) {
     // only uploads recorded into a display list are replayed per eye
     uint32 dlBase = 0;
     uint32 dlSize = 0;
     if (s_bakedViewSlotsFilled == 0 || gVRSharedMemory.shared.dllActive != 1 || !bakedCurrentDisplayList(&dlBase, &dlSize)) return;
 
     uint32 wordOffset = (dataAddr - uploadAddr) >> 2;
-    if (vsLoc != -1) bakedEmitViewPacket(kind, ALU_CONST_VERTEX_BASE + (uint32)(sint32)vsLoc + wordOffset);
-    if (psLoc != -1) bakedEmitViewPacket(kind, (uint32)(sint32)psLoc + wordOffset);
+    if (vsLoc != -1) bakedEmitViewPacket(kind, ALU_CONST_VERTEX_BASE + (uint32)(sint32)vsLoc + wordOffset, background);
+    if (psLoc != -1) bakedEmitViewPacket(kind, (uint32)(sint32)psLoc + wordOffset, background);
     g_bakedCaptured++;
 }
 
@@ -213,7 +215,7 @@ static bool bakedLooksLikeInvMainProj(const float* rows, const float* proj) {
     return d5 < e5 * 0.01f;
 }
 
-extern "C" { extern uint32 s_inVisibleSkyDraw[3]; }
+extern "C" { extern uint32 s_inVisibleSkyDraw[3]; extern uint32 s_visibleSkyBackground[3]; }
 
 static inline bool bakedIsSkyDrawLR(uint32 callerLR) {
     return callerLR >= 0x033F6A08 && callerLR < 0x033F7A24;
@@ -225,15 +227,24 @@ static inline uint32 bakedMainVfc(void) {
     return readU32((void*)ctx, 0x0C);
 }
 
-static bool bakedCallSiteGateOpen(const BakedCallSite* site, uint32 dataAddr) {
+static bool bakedCallSiteGateOpen(const BakedCallSite* site, uint32 dataAddr, bool* background) {
+    *background = false;
     if (site->gate == BAKED_GATE_VISIBLE_SKY) {
         uint32 core = _IMPORT_COREINIT_OSGetCoreId();
-        return core < 3 && s_inVisibleSkyDraw[core] != 0;
+        if (core >= 3 || s_inVisibleSkyDraw[core] == 0) return false;
+        *background = s_visibleSkyBackground[core] != 0;
+        return true;
     }
     if (site->gate == BAKED_GATE_MAIN_VFC) {
         uint32 vfc = bakedMainVfc();
         if (vfc == 0) return false;
-        return dataAddr == vfc + (site->kind == BAKED_KIND_PROJ44 ? 0xC0 : 0x60);
+        uint32 offset = site->kind == BAKED_KIND_PROJ44 ? 0xC0 : 0x60;
+        if (dataAddr == vfc + offset) return true;
+        if (dataAddr == vfc + BACKGROUND_VIEW * 0x31C + offset && isBackgroundViewActive()) {
+            *background = true;
+            return true;
+        }
+        return false;
     }
     return true;
 }
@@ -245,8 +256,9 @@ static void bakedRegScan(uint32 count, uint32 dataAddr, uint32 callerLR, sint16 
     for (uint32 i = 0; i < sizeof(s_bakedCallSites) / sizeof(s_bakedCallSites[0]); i++) {
         const BakedCallSite* site = &s_bakedCallSites[i];
         if (site->lr != callerLR) continue;
-        if (count == site->words && bakedCallSiteGateOpen(site, dataAddr)) {
-            bakedFound(site->kind, dataAddr, dataAddr, vsLoc, psLoc);
+        bool background = false;
+        if (count == site->words && bakedCallSiteGateOpen(site, dataAddr, &background)) {
+            bakedFound(site->kind, dataAddr, dataAddr, vsLoc, psLoc, background);
             return;
         }
         break;
@@ -277,7 +289,7 @@ static void bakedRegScan(uint32 count, uint32 dataAddr, uint32 callerLR, sint16 
             }
             if (all) {
                 bakedDiscover(callerLR, BAKED_KIND_VIEW34, r, count);
-                bakedFound(BAKED_KIND_VIEW34, (uint32)p, dataAddr, vsLoc, psLoc);
+                bakedFound(BAKED_KIND_VIEW34, (uint32)p, dataAddr, vsLoc, psLoc, false);
                 r += 2;
                 continue;
             }
@@ -292,26 +304,26 @@ static void bakedRegScan(uint32 count, uint32 dataAddr, uint32 callerLR, sint16 
             }
             if (all) {
                 bakedDiscover(callerLR, BAKED_KIND_PROJ44, r, count);
-                bakedFound(BAKED_KIND_PROJ44, (uint32)p, dataAddr, vsLoc, psLoc);
+                bakedFound(BAKED_KIND_PROJ44, (uint32)p, dataAddr, vsLoc, psLoc, false);
                 r += 3;
                 continue;
             }
         }
         if (rem >= 12 && bakedLooksLikeYawFrame((const float*)p, vfc)) {
             bakedDiscover(callerLR, BAKED_KIND_YAWVIEW34, r, count);
-            bakedFound(BAKED_KIND_YAWVIEW34, (uint32)p, dataAddr, vsLoc, psLoc);
+            bakedFound(BAKED_KIND_YAWVIEW34, (uint32)p, dataAddr, vsLoc, psLoc, false);
             r += 2;
             continue;
         }
         if (rem >= 12 && bakedLooksLikeInvMainView((const float*)p, vfc)) {
             bakedDiscover(callerLR, BAKED_KIND_INVVIEW34, r, count);
-            bakedFound(BAKED_KIND_INVVIEW34, (uint32)p, dataAddr, vsLoc, psLoc);
+            bakedFound(BAKED_KIND_INVVIEW34, (uint32)p, dataAddr, vsLoc, psLoc, false);
             r += 2;
             continue;
         }
         if (rem >= 16 && bakedLooksLikeInvMainProj((const float*)p, (const float*)(vfc + 0xC0))) {
             bakedDiscover(callerLR, BAKED_KIND_INVPROJ44, r, count);
-            bakedFound(BAKED_KIND_INVPROJ44, (uint32)p, dataAddr, vsLoc, psLoc);
+            bakedFound(BAKED_KIND_INVPROJ44, (uint32)p, dataAddr, vsLoc, psLoc, false);
             r += 3;
             continue;
         }
@@ -344,6 +356,28 @@ static bool bakedBuildEyeValues(const float* view, const float* proj, float out[
     return true;
 }
 
+// the outside camera keeps its own depth range, only the eye's frustum is taken
+static void bakedFillBackgroundSlots(const VRSharedMemory* sm, float mainValues[2][BAKED_KIND_COUNT][16]) {
+    uint32 vfc = bakedMainVfc();
+    bool valid = gVRSharedMemory.backgroundViewsValid == 1 && vfc != 0;
+    float values[2][BAKED_KIND_COUNT][16];
+    for (uint32 eye = 0; eye < 2 && valid; eye++) {
+        const float* eyeProj = eye == 0 ? sm->leftProj : sm->rightProj;
+        float proj[16];
+        for (uint32 i = 0; i < 16; i++) proj[i] = readF32((void*)(vfc + BACKGROUND_VIEW * 0x31C), 0xC0 + i * 4);
+        proj[0] = eyeProj[0];
+        proj[2] = eyeProj[2];
+        proj[5] = eyeProj[5];
+        proj[6] = eyeProj[6];
+        valid = bakedBuildEyeValues(eye == 0 ? gVRSharedMemory.backgroundLeftView : gVRSharedMemory.backgroundRightView, proj, values[eye]);
+    }
+    for (uint32 eye = 0; eye < 2; eye++) {
+        for (uint32 kind = 0; kind < BAKED_KIND_COUNT; kind++) {
+            gpuWriteWordsBE((uint32)s_bakedBackgroundSlots[kind][eye], valid ? values[eye][kind] : mainValues[eye][kind], s_bakedKindWords[kind]);
+        }
+    }
+}
+
 // both eyes' slots are filled by the left prologue
 static void bakedFillViewSlots(const VRSharedMemory* sm) {
     float values[2][BAKED_KIND_COUNT][16];
@@ -353,6 +387,7 @@ static void bakedFillViewSlots(const VRSharedMemory* sm) {
             gpuWriteWordsBE((uint32)s_bakedViewSlots[kind][eye], values[eye][kind], s_bakedKindWords[kind]);
         }
     }
+    bakedFillBackgroundSlots(sm, values);
     s_bakedViewSlotsFilled = 1;
 }
 

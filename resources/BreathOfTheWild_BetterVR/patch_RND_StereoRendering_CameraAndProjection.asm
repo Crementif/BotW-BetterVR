@@ -180,3 +180,109 @@ addi r1, r1, 0x20
 blr
 
 0x33DC1D8 = bla capture_dcbz_wrapper
+
+; =================================================================================
+; divine beasts draw the outside world with a copy of the game camera moved into the beast's frame
+; BackgroundCamera::postCalc, r28 = game camera, r30 = MainFieldDungeonStage, background camera at +0x128
+; =================================================================================
+
+captureBackgroundCamera:
+mflr r0
+stwu r1, -0x10(r1)
+stw r0, 0x14(r1)
+
+lis r12, 0x0318
+ori r12, r12, 0xFE7C
+mtctr r12
+bctrl ; updateProjectionOfMatrixUsingCamera
+
+mr r3, r28
+lwz r4, 0x128(r30)
+bla import.coreinit.hook_CaptureBackgroundCamera
+
+lwz r0, 0x14(r1)
+mtlr r0
+addi r1, r1, 0x10
+blr
+
+0x02C43450 = bla captureBackgroundCamera
+
+; replaces lwz r3, 0xAEC(r30) in the Graphics update that copies the background camera, r29 = Graphics+0xB90, render camera at +0x9C
+backgroundCameraForRender:
+lwz r3, 0xAEC(r30)
+cmpwi r3, 0
+beqlr
+lis r12, sMonoWithoutSession@ha
+lwz r12, sMonoWithoutSession@l(r12)
+cmpwi r12, 1
+beqlr
+
+mflr r0
+stwu r1, -0x10(r1)
+stw r0, 0x14(r1)
+lwz r4, 0x9C(r29)
+bla import.coreinit.hook_BackgroundCameraForRender
+lwz r3, 0xAEC(r30)
+lwz r0, 0x14(r1)
+mtlr r0
+addi r1, r1, 0x10
+blr
+
+0x033FF070 = bla backgroundCameraForRender
+
+; the outside world's culling frustum has to cover both eyes, like the main view's
+modifiedCopy_backgroundProjection:
+.byte 0,0,0,0
+.float 0,0,0,0
+.float 0,0,0,0
+.float 0,0,0,0
+.float 0,0,0,0
+.float 0,0,0,0
+.float 0,0,0,0
+.float 0,0,0,0
+.float 0,0,0,0
+.int 0
+.float 0
+.float 0
+.int 0x1027B54C
+.float 0.1
+.float 25000
+.float 0.8726647
+.float 0.4226183
+.float 0.9063078
+.float 0.4663077
+.float 1.7777778
+.float 0
+.float 0
+
+; replaces lwz r6, 0xAF0(r29) ahead of calcView(ctx, 22, ...), r4 and r5 are live
+backgroundProjectionForEyes:
+lwz r6, 0xAF0(r29)
+lis r12, sMonoWithoutSession@ha
+lwz r12, sMonoWithoutSession@l(r12)
+cmpwi r12, 1
+beqlr
+lis r11, seadPerspectiveProjection_vtbl@ha
+addi r11, r11, seadPerspectiveProjection_vtbl@l
+lwz r12, 0x90(r6)
+cmpw r12, r11
+bnelr
+
+mflr r0
+stwu r1, -0x20(r1)
+stw r0, 0x24(r1)
+stw r4, 0x10(r1)
+stw r5, 0x14(r1)
+mr r3, r6
+lis r12, modifiedCopy_backgroundProjection@ha
+addi r12, r12, modifiedCopy_backgroundProjection@l
+bla import.coreinit.hook_GetBackgroundProjection
+mr r6, r3
+lwz r4, 0x10(r1)
+lwz r5, 0x14(r1)
+lwz r0, 0x24(r1)
+mtlr r0
+addi r1, r1, 0x20
+blr
+
+0x03401078 = bla backgroundProjectionForEyes

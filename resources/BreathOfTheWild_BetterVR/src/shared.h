@@ -44,6 +44,10 @@ struct VRGpuTimelineMemory {
 struct VRSharedMemoryRoot {
     VRSharedMemory shared;
     VRGpuTimelineMemory gpuTimeline;
+    // the eye views moved into a divine beast's outside world
+    uint32 backgroundViewsValid;
+    float backgroundLeftView[12];
+    float backgroundRightView[12];
 };
 
 // has to match PackHostEvent in pack_shared_memory.h
@@ -85,6 +89,18 @@ extern uint32 sFrameCounter;
 #endif
 
 #define PROBE_INTERVAL 120
+
+// Graphics+9 is the view the env block and model passes 2..7 use while the mode byte at +0xC1A is 3, 6 or 7
+#define BACKGROUND_VIEW 22
+
+static inline bool isBackgroundViewActive(void) {
+    if (gVRSharedMemory.backgroundViewsValid != 1) return false;
+    uint32 graphics = *(uint32*)0x1046F428;
+    if (graphics == 0) return false;
+    uint8 mode = *(uint8*)(graphics + 0xC1A);
+    if (mode != 3 && mode != 6 && mode != 7) return false;
+    return *(uint8*)(graphics + 9) == BACKGROUND_VIEW;
+}
 
 static inline uint8* ptrAdd(void* p, uint32 offset) {
     return ((uint8*)p) + offset;
