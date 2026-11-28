@@ -21,6 +21,9 @@ static glm::fvec3 s_wsCameraPosition = glm::fvec3();
 static glm::fquat s_wsCameraRotation = glm::identity<glm::fquat>();
 static glm::fvec3 s_lastGameplayCameraTarget = glm::fvec3();
 static bool s_hasGameplayCameraTarget = false;
+static uint32_t s_gameplayActCameraPtr = 0;
+// the scope's yaw already has the head yaw in it
+static bool s_removeHeadYawOnAdopt = false;
 static bool s_isSwimming = false;
 static bool s_wasCrouching = false;
 static float s_crouchOffset = 0.0f;
@@ -428,6 +431,13 @@ static void hook_UpdateCameraForGameplay(PPCInterpreter_t* hCPU) {
         gameplayRotation = gameplayRotation * eventFacing;
         existingGameMtx = glm::mat4_cast(glm::inverse(eventFacing)) * existingGameMtx;
         s_baseYawDegrees = NormalizeDegrees(gameYawDegrees - s_eventHeadYawDegrees.value_or(0.0f));
+        if (std::exchange(s_removeHeadYawOnAdopt, false) && views.has_value() && !s_eventHeadYawDegrees.has_value()) {
+            const float headYawDegrees = YawDegreesFromRotation(glm::quat_cast(glm::fmat3(views->MiddlePose())));
+            const glm::fquat headFacing = glm::angleAxis(glm::radians(-headYawDegrees), glm::fvec3(0.0f, 1.0f, 0.0f));
+            gameplayRotation = gameplayRotation * headFacing;
+            existingGameMtx = glm::mat4_cast(glm::inverse(headFacing)) * existingGameMtx;
+            s_baseYawDegrees = NormalizeDegrees(s_baseYawDegrees - headYawDegrees);
+        }
         s_hasBaseYaw = true;
     }
     else {
@@ -478,6 +488,7 @@ static void hook_UpdateCameraForGameplay(PPCInterpreter_t* hCPU) {
     actCam.finalCamMtx.target = target;
     actCam.finalCamMtx.up = up;
     Guest::Write(actCamPtr, &actCam);
+    s_gameplayActCameraPtr = actCamPtr;
     s_framesSinceLastUpdate = 0;
 }
 
@@ -503,6 +514,27 @@ static void hook_AdjustGameplayCameraPivot(PPCInterpreter_t* hCPU) {
 
     BEVec3 pivot(s_lastGameplayCameraTarget.x, s_lastGameplayCameraTarget.y, s_lastGameplayCameraTarget.z);
     Guest::Write(pivotPtr, &pivot);
+}
+
+static bool s_seededAimingCamera = false;
+
+// CameraAiming (0x02B91D70) and CameraFinder (0x02BCECA4) start from the game's look-at
+static void hook_SeedAimingCameraFromView(PPCInterpreter_t* hCPU) {
+    hCPU->instructionPointer = hCPU->sprNew.LR;
+    hCPU->gpr[3] = hCPU->gpr[31] + 0x10; // original instruction: addi r3, r31, 0x10
+
+    // IsFirstPerson() already reads false once the scope flag is up
+    if (GetSettings().GetCameraMode() != CameraMode::FIRST_PERSON || Events::IsActive() || s_gameplayActCameraPtr == 0 || Camera::GetFramesSinceLastUpdate() > 4) {
+        return;
+    }
+
+    ActCamera actCam = {};
+    Guest::Read(s_gameplayActCameraPtr, &actCam);
+    actCam.origCamMtx.pos = actCam.finalCamMtx.pos;
+    actCam.origCamMtx.target = actCam.finalCamMtx.target;
+    actCam.origCamMtx.up = actCam.finalCamMtx.up;
+    Guest::Write(s_gameplayActCameraPtr + offsetof(ActCamera, origCamMtx), &actCam.origCamMtx);
+    s_seededAimingCamera = true;
 }
 
 // only the VR controller's stick is withheld from the game, so this is in practice the rotation a
@@ -699,6 +731,9 @@ static void hook_ReplaceCameraMode(PPCInterpreter_t* hCPU) {
         if (isFlatCameraMode) {
             StereoView::ResetFlatCameraFov();
         }
+        else {
+            s_removeHeadYawOnAdopt = std::exchange(s_seededAimingCamera, false);
+        }
         Log::print<INFO>("Flat camera mode {} (scope={}, CameraFinder={})", isFlatCameraMode ? "started" : "ended", GameState::IsScopeModeActive(), GameState::IsCameraFinderModeActive());
         s_wasFlatCameraMode = isFlatCameraMode;
     }
@@ -746,6 +781,7 @@ static void hook_OverwriteFloatParam(PPCInterpreter_t* hCPU) {
 
 void Camera::RegisterHooks() {
     CemuHost::RegisterHook("hook_UpdateCameraForGameplay", &hook_UpdateCameraForGameplay);
+    CemuHost::RegisterHook("hook_SeedAimingCameraFromView", &hook_SeedAimingCameraFromView);
     CemuHost::RegisterHook("hook_AdjustGameplayCameraPivot", &hook_AdjustGameplayCameraPivot);
     CemuHost::RegisterHook("hook_AddGameCameraStickYaw", &hook_AddGameCameraStickYaw);
     CemuHost::RegisterHook("hook_CaptureClimbWallSurface", &hook_CaptureClimbWallSurface);

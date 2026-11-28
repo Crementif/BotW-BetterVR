@@ -259,3 +259,7 @@ blr
 0x02D69E04 = ba import.coreinit.hook_FixLadder
 
 0x02D07CE8 = ba import.coreinit.hook_StoreLadderState
+
+; start the scope and camera rune from the head's view
+0x02B91DE8 = bla import.coreinit.hook_SeedAimingCameraFromView
+0x02BCECBC = bla import.coreinit.hook_SeedAimingCameraFromView
