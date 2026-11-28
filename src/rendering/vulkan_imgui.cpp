@@ -548,7 +548,11 @@ void RND_Renderer::ImGuiOverlay::Render(long frameIdx, bool renderBackground, bo
         }
     }
     else {
-        renderHUDBackground(VRManager::instance().XR->GetRenderer()->IsRendering3D(frameIdx), false);
+        const bool hudWithAlpha = VRManager::instance().XR->GetRenderer()->IsRendering3D(frameIdx);
+        if (!hudWithAlpha) {
+            frame.hudOpaque = true;
+        }
+        renderHUDBackground(hudWithAlpha, false);
         // the game fade behind the HUD samples its corner, so this dims the loading screen's full-view backdrop too
         if (game.loadingBackdropVisible) {
             constexpr float LoadingScreenHudDimming = 0.55f;

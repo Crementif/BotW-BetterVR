@@ -51,6 +51,7 @@ public:
         bool isMonoCapture = false;
         // the game skipped its clear to copy the composed scene out, so the HUD was drawn over the whole picture
         bool hudHoldsScene = false;
+        bool hudOpaque = false;
         bool isCorrupted = false;
         std::array<VkImage, 2> acceptedColorImages = { VK_NULL_HANDLE, VK_NULL_HANDLE };
         std::array<VkImage, 2> acceptedDepthImages = { VK_NULL_HANDLE, VK_NULL_HANDLE };
@@ -104,6 +105,7 @@ public:
             issueFlags = CaptureIssue_None;
             isMonoCapture = false;
             hudHoldsScene = false;
+            hudOpaque = false;
             isCorrupted = false;
             acceptedColorImages[0] = VK_NULL_HANDLE;
             acceptedColorImages[1] = VK_NULL_HANDLE;

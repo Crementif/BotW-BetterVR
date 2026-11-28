@@ -324,7 +324,7 @@ void RND_Renderer::EndFrame() {
         const bool useBlackBars = game.blackBars;
         const bool isPauseMenu = game.pauseMenuOpen;
 
-        if (m_layer3D != nullptr) {
+        if (m_layer3D != nullptr && !game.loadingBackdropVisible) {
             if (hudFrame.Is3DComplete() && !hudFrame.isCorrupted && hudViews.has_value() && !isPauseMenu && !useBlackBars && !isFlatCameraMode) {
                 presented3DFrameIdx = hudFrameIdx;
                 presented3DViews = &hudViews.value();
@@ -404,8 +404,14 @@ void RND_Renderer::EndFrame() {
             }
         }
 
-        for (auto& layer : layer2DQuads) {
-            compositionLayers.emplace_back(reinterpret_cast<XrCompositionLayerBaseHeader*>(&layer));
+        // this HUD was drawn opaque for a 2D-only frame
+        if (shouldRender3D && hudFrame.hudOpaque) {
+            m_presented2DLastFrame = false;
+        }
+        else {
+            for (auto& layer : layer2DQuads) {
+                compositionLayers.emplace_back(reinterpret_cast<XrCompositionLayerBaseHeader*>(&layer));
+            }
         }
 
         std::scoped_lock lock(m_frameLatchMutex);

@@ -88,7 +88,11 @@ static void Skip3DColor(const Capture::FrameState& state, VkCommandBuffer comman
         Release(commandBuffer, surface, std::nullopt);
         return;
     }
-    Release(commandBuffer, surface, ClearValue(!renderer->IsRendering3D(state.frameIdx)));
+    const bool opaque = !renderer->IsRendering3D(state.frameIdx);
+    if (opaque && state.frameIdx >= 0) {
+        renderer->GetFrame(state.frameIdx).hudOpaque = true;
+    }
+    Release(commandBuffer, surface, ClearValue(opaque));
 }
 
 void Capture::On3DColor(const FrameState& state, VkCommandBuffer commandBuffer, const Surface& surface, const Surface* rightSurface) {
