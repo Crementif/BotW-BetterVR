@@ -178,6 +178,24 @@ static float ConsumeGameStickYawDelta() {
     return std::exchange(s_pendingGameStickYawDelta, 0.0f);
 }
 
+static std::optional<float> s_lastRideYawDegrees;
+
+static float ConsumeRideYawDelta() {
+    if (!GameState::IsFirstPerson() || !Player::IsRiding() || Player::GetMtxAddress() == 0) {
+        s_lastRideYawDegrees.reset();
+        return 0.0f;
+    }
+
+    const glm::mat4x3 actorMtx = Guest::Get<BEMatrix34>(Player::GetMtxAddress()).getLEMatrix();
+    const float rideYawDegrees = glm::degrees(std::atan2(actorMtx[2].x, actorMtx[2].z));
+    if (!std::isfinite(rideYawDegrees)) {
+        return 0.0f;
+    }
+    const float delta = s_lastRideYawDegrees.has_value() ? NormalizeDegrees(rideYawDegrees - s_lastRideYawDegrees.value()) : 0.0f;
+    s_lastRideYawDegrees = rideYawDegrees;
+    return delta;
+}
+
 static bool ApplyYawDeltaToComputedCameraPivot(PPCInterpreter_t* hCPU, float yawDeltaDegrees) {
     if (yawDeltaDegrees == 0.0f || hCPU->gpr[4] == 0 || hCPU->gpr[5] == 0) {
         return false;
@@ -420,6 +438,7 @@ static void hook_UpdateCameraForGameplay(PPCInterpreter_t* hCPU) {
 
     const float gameYawDegrees = YawDegreesFromRotation(gameplayRotation);
     const float gameStickYawDelta = ConsumeGameStickYawDelta();
+    const float rideYawDelta = ConsumeRideYawDelta();
     if (!IsEventTurningCamera()) {
         s_eventHeadYawDegrees.reset();
     }
@@ -442,7 +461,7 @@ static void hook_UpdateCameraForGameplay(PPCInterpreter_t* hCPU) {
     }
     else {
         // follow the turn the game already applied instead of correcting it away
-        s_baseYawDegrees = NormalizeDegrees(s_baseYawDegrees + gameStickYawDelta - ConsumePendingCameraYawDelta());
+        s_baseYawDegrees = NormalizeDegrees(s_baseYawDegrees + gameStickYawDelta + rideYawDelta - ConsumePendingCameraYawDelta());
         gameplayRotation = glm::angleAxis(glm::radians(s_baseYawDegrees), glm::fvec3(0.0f, 1.0f, 0.0f));
     }
     s_pendingGameYawCorrection = NormalizeDegrees(gameYawDegrees - s_baseYawDegrees);
