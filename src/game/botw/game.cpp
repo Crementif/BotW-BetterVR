@@ -12,6 +12,7 @@
 #include "game/botw/player/player.h"
 #include "game/botw/player/roomscale.h"
 #include "game/botw/player/skeleton.h"
+#include "game/botw/player/flurry_rush.h"
 #include "game/botw/player/weapon.h"
 
 static constexpr std::array kTitles = {
@@ -48,6 +49,7 @@ void Game::RegisterHooks() {
     Player::RegisterHooks();
     Skeleton::RegisterHooks();
     Weapons::RegisterHooks();
+    FlurryRush::RegisterHooks();
     Bow::RegisterHooks();
     Magnesis::RegisterHooks();
     Roomscale::RegisterHooks();
@@ -62,6 +64,10 @@ glm::mat4 Game::GetTrackingOrigin() {
 
 float Game::GetComfortFadeAmount() {
     return Camera::GetSnapTurnFadeAmount();
+}
+
+Game::Vignette Game::GetVignette() {
+    return FlurryRush::GetVignette();
 }
 
 void Game::QueueWorldOverlays(long presentedFrameIdx) {

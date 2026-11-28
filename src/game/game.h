@@ -45,6 +45,11 @@ namespace Game {
     glm::mat4 GetTrackingOrigin();
     // blacks out the view while a snap turn happens
     float GetComfortFadeAmount();
+    struct Vignette {
+        float amount;
+        glm::fvec3 color;
+    };
+    Vignette GetVignette();
     void QueueWorldOverlays(long presentedFrameIdx);
     void DrawDebugWindows();
 

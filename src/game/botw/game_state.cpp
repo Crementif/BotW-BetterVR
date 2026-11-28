@@ -5,6 +5,7 @@
 #include "game/botw/camera/camera.h"
 #include "game/botw/player/bow.h"
 #include "game/botw/player/player.h"
+#include "game/botw/player/flurry_rush.h"
 #include "game/botw/player/weapon.h"
 #include "instance.h"
 
@@ -330,6 +331,7 @@ static void hook_UpdateSettings(PPCInterpreter_t* hCPU) {
     Camera::OnGameFrame();
     Player::OnGameFrame();
     Weapons::OnGameFrame();
+    FlurryRush::OnGameFrame();
     Bow::OnGameFrame();
     LogScreenChanges();
     PublishPresentation();

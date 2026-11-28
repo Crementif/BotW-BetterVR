@@ -23,6 +23,14 @@ layout(push_constant) uniform PresentSettings {
     float customFadeColorB;
     float isFadeActive;
     float srgbEncode;
+    float vignetteAmount;
+    float vignetteColorR;
+    float vignetteColorG;
+    float vignetteColorB;
+    float eyeTanLeft;
+    float eyeTanRight;
+    float eyeTanUp;
+    float eyeTanDown;
 } settings;
 
 vec3 EncodeSrgb(vec3 color) {
@@ -53,6 +61,17 @@ void main() {
     vec3 finalFadeColor = gameFade >= customFade ? gameFadeColor : customFadeCol;
 
     vec3 color = mix(colorTexture.rgb, finalFadeColor, finalFade);
+    float vignette = clamp(settings.vignetteAmount, 0.0, 1.0);
+    if (vignette > 0.0) {
+        vec2 eyeTan = vec2(mix(settings.eyeTanLeft, settings.eyeTanRight, vUv.x), mix(settings.eyeTanUp, settings.eyeTanDown, vUv.y));
+        float angle = atan(length(eyeTan));
+        float inner = mix(radians(50.0), radians(18.0), vignette);
+        float edge = smoothstep(inner, inner + radians(28.0), angle);
+        vec3 vignetteColor = vec3(settings.vignetteColorR, settings.vignetteColorG, settings.vignetteColorB);
+        float luma = dot(color, vec3(0.2126, 0.7152, 0.0722));
+        color = mix(color, vec3(luma), edge * vignette * 0.6);
+        color = mix(color, vignetteColor, edge * mix(0.35, 0.9, vignette));
+    }
     outColor = vec4(settings.srgbEncode > 0.5 ? EncodeSrgb(color) : color, colorTexture.a);
     gl_FragDepth = depthTexture;
 }

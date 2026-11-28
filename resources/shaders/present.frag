@@ -21,6 +21,14 @@ layout(push_constant) uniform PresentSettings {
     float customFadeColorB;
     float isFadeActive;
     float srgbEncode;
+    float vignetteAmount;
+    float vignetteColorR;
+    float vignetteColorG;
+    float vignetteColorB;
+    float eyeTanLeft;
+    float eyeTanRight;
+    float eyeTanUp;
+    float eyeTanDown;
 } settings;
 
 vec3 EncodeSrgb(vec3 color) {

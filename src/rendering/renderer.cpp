@@ -285,6 +285,8 @@ void RND_Renderer::EndFrame() {
     m_isFadeActive.store(isFadeVisible, std::memory_order_relaxed);
     SetCustomFadeColor(glm::fvec3(0.0f));
     SetCustomFadeAmount(Game::GetComfortFadeAmount());
+    const Game::Vignette vignette = Game::GetVignette();
+    SetVignette({ vignette.amount, vignette.color });
 
     bool reusedStable3D = false;
     long presented3DFrameIdx = -1;
@@ -716,6 +718,7 @@ void RND_Renderer::Layer3D::RecordRender(RND_VkBackend::CommandContext<false>* c
         views[side].fov,
         VRManager::instance().XR->GetRenderer()->m_widenedRenderAspectRatio
     ));
+    m_presentPipelines[side]->SetEyeFov(views[side].fov);
 
     context->WaitFor(color.sync.get(), color.sync->GetWaitValue());
     context->WaitFor(depth.sync.get(), depth.sync->GetWaitValue());

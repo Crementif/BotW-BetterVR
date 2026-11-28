@@ -72,6 +72,7 @@ public:
         void BindAttachment(uint32_t attachmentIdx, VkImageView srcView);
         void BindSettings(float screenWidth, float screenHeight, const RenderUtils::UvTransform& uvTransform = {});
         void SetUvTransform(const RenderUtils::UvTransform& uvTransform) { m_uvTransform = uvTransform; }
+        void SetEyeFov(const XrFovf& fov) { m_eyeFov = fov; }
         void Render(VkCommandBuffer commandBuffer, const RenderTarget& target);
 
     private:
@@ -85,6 +86,7 @@ public:
         float m_renderWidth = 0.0f;
         float m_renderHeight = 0.0f;
         RenderUtils::UvTransform m_uvTransform = {};
+        XrFovf m_eyeFov = {};
 
         VkShaderModule m_vertexShader = VK_NULL_HANDLE;
         VkShaderModule m_fragmentShader = VK_NULL_HANDLE;

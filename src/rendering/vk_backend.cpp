@@ -521,6 +521,14 @@ presentSettings RND_VkBackend::PresentPipeline<depth>::BuildSettings(const Rende
         .customFadeColorB = 0.0f,
         .isFadeActive = 0.0f,
         .srgbEncode = target.srgbEncodeInShader ? 1.0f : 0.0f,
+        .vignetteAmount = 0.0f,
+        .vignetteColorR = 0.0f,
+        .vignetteColorG = 0.0f,
+        .vignetteColorB = 0.0f,
+        .eyeTanLeft = std::tan(m_eyeFov.angleLeft),
+        .eyeTanRight = std::tan(m_eyeFov.angleRight),
+        .eyeTanUp = std::tan(m_eyeFov.angleUp),
+        .eyeTanDown = std::tan(m_eyeFov.angleDown),
     };
 
     if constexpr (depth) {
@@ -530,6 +538,11 @@ presentSettings RND_VkBackend::PresentPipeline<depth>::BuildSettings(const Rende
         settings.customFadeColorG = fade.color.y;
         settings.customFadeColorB = fade.color.z;
         settings.isFadeActive = m_renderer != nullptr && m_renderer->IsFadeActive() ? 1.0f : 0.0f;
+        const RND_Renderer::Vignette vignette = m_renderer != nullptr ? m_renderer->GetVignette() : RND_Renderer::Vignette{};
+        settings.vignetteAmount = vignette.amount;
+        settings.vignetteColorR = vignette.color.x;
+        settings.vignetteColorG = vignette.color.y;
+        settings.vignetteColorB = vignette.color.z;
     }
 
     return settings;

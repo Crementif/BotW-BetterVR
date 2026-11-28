@@ -16,6 +16,14 @@ struct presentSettings {
     float customFadeColorB;
     float isFadeActive;
     float srgbEncode;
+    float vignetteAmount;
+    float vignetteColorR;
+    float vignetteColorG;
+    float vignetteColorB;
+    float eyeTanLeft;
+    float eyeTanRight;
+    float eyeTanUp;
+    float eyeTanDown;
 };
 
 // has to match the push constants in debug_draw.vert and debug_draw.frag
@@ -27,7 +35,7 @@ struct debugDrawLineSettings {
     float xrayAlphaScale;
 };
 
-static_assert(sizeof(presentSettings) == 56, "presentSettings no longer matches its push constant block");
+static_assert(sizeof(presentSettings) == 88, "presentSettings no longer matches its push constant block");
 static_assert(sizeof(debugDrawLineSettings) == 80, "debugDrawLineSettings no longer matches its push constant block");
 
 // has to match the push constants in world_guide.vert and world_guide.frag

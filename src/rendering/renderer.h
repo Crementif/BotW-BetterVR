@@ -357,6 +357,21 @@ public:
 
     bool IsFadeActive() const { return m_isFadeActive.load(std::memory_order_relaxed); }
 
+    struct Vignette {
+        float amount = 0.0f;
+        glm::fvec3 color = glm::fvec3(0.0f);
+    };
+
+    void SetVignette(const Vignette& vignette) {
+        std::scoped_lock lock(m_vignetteMutex);
+        m_vignette = { glm::clamp(vignette.amount, 0.0f, 1.0f), glm::clamp(vignette.color, glm::fvec3(0.0f), glm::fvec3(1.0f)) };
+    }
+
+    Vignette GetVignette() const {
+        std::scoped_lock lock(m_vignetteMutex);
+        return m_vignette;
+    }
+
 private:
     bool LatchFrameViewsLocked() const;
     long SelectNewestHudReadyFrame() const;
@@ -400,6 +415,8 @@ protected:
     std::atomic<float> m_customFadeColorR = 0.0f;
     std::atomic<float> m_customFadeColorG = 0.0f;
     std::atomic<float> m_customFadeColorB = 0.0f;
+    mutable std::mutex m_vignetteMutex;
+    Vignette m_vignette = {};
 
     // Full-frame timing derived from OpenXR timestamps (XrTime is in nanoseconds)
     XrTime m_lastPredictedDisplayTime = 0;
