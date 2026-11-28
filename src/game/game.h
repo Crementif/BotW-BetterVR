@@ -24,6 +24,7 @@ namespace Game {
         bool inGame;
         bool pauseMenuOpen;
         bool quickMenuOpen;
+        bool mapOpen;
         bool fadeVisible;
         bool flatCamera;
         bool blackBars;

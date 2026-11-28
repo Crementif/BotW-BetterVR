@@ -214,8 +214,23 @@ bool GameState::UseBlackBarsDuringEvents() {
     return GetSettings().UseBlackBarsForCutscenes();
 }
 
+static constexpr uint32_t Root38ActiveReasonsAddress = 0x105296BC;
+static constexpr uint32_t UiManagerInstanceAddress = 0x1046BDD8;
+
+// the slate's map, album and compendium tabs share one uiManager menu, AppMap_00 alone stays visible after use
+static bool IsSlateAppOpen() {
+    constexpr uint32_t UiManagerOpenMenuOffset = 0x40800;
+    constexpr uint32_t SlateAppMenu = 2;
+    constexpr uint32_t SlatePauseReason = 1 << 1;
+
+    if ((Guest::Get<uint32_t>(Root38ActiveReasonsAddress).getLE() & SlatePauseReason) == 0)
+        return false;
+    const uint32_t uiManager = Guest::Get<uint32_t>(UiManagerInstanceAddress).getLE();
+    return uiManager != 0 && Guest::Get<uint32_t>(uiManager + UiManagerOpenMenuOffset).getLE() == SlateAppMenu;
+}
+
 bool GameState::IsInGame() {
-    return Camera::GetFramesSinceLastUpdate() <= 4 && !Screens::HasInstance(ScreenId::PauseMenuInfo_00);
+    return Camera::GetFramesSinceLastUpdate() <= 4 && !Screens::HasInstance(ScreenId::PauseMenuInfo_00) && !IsSlateAppOpen();
 }
 
 bool GameState::IsShowingMenu() {
@@ -276,6 +291,7 @@ static void PublishPresentation() {
     presentation.inGame = GameState::IsInGame();
     presentation.pauseMenuOpen = Screens::HasInstance(ScreenId::PauseMenuInfo_00);
     presentation.quickMenuOpen = Screens::HasInstance(ScreenId::MainShortCut_00);
+    presentation.mapOpen = IsSlateAppOpen();
     presentation.fadeVisible = Screens::IsAnyFadeVisible();
     presentation.flatCamera = GameState::UseFlatCameraPresentation();
     presentation.blackBars = GameState::UseBlackBarsDuringEvents();
