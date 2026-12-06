@@ -217,16 +217,30 @@ bool GameState::UseBlackBarsDuringEvents() {
 static constexpr uint32_t Root38ActiveReasonsAddress = 0x105296BC;
 static constexpr uint32_t UiManagerInstanceAddress = 0x1046BDD8;
 
+// uiManager's open menu, 0 once it closes: 1 inventory, 2 slate apps, 3 quick menu, 4 the camera's save prompt
+static uint32_t GetOpenUiMenu() {
+    constexpr uint32_t UiManagerOpenMenuOffset = 0x40800;
+
+    const uint32_t uiManager = Guest::Get<uint32_t>(UiManagerInstanceAddress).getLE();
+    return uiManager != 0 ? Guest::Get<uint32_t>(uiManager + UiManagerOpenMenuOffset).getLE() : 0;
+}
+
 // the slate's map, album and compendium tabs share one uiManager menu, AppMap_00 alone stays visible after use
 static bool IsSlateAppOpen() {
-    constexpr uint32_t UiManagerOpenMenuOffset = 0x40800;
     constexpr uint32_t SlateAppMenu = 2;
     constexpr uint32_t SlatePauseReason = 1 << 1;
 
-    if ((Guest::Get<uint32_t>(Root38ActiveReasonsAddress).getLE() & SlatePauseReason) == 0)
-        return false;
-    const uint32_t uiManager = Guest::Get<uint32_t>(UiManagerInstanceAddress).getLE();
-    return uiManager != 0 && Guest::Get<uint32_t>(uiManager + UiManagerOpenMenuOffset).getLE() == SlateAppMenu;
+    return (Guest::Get<uint32_t>(Root38ActiveReasonsAddress).getLE() & SlatePauseReason) != 0 && GetOpenUiMenu() == SlateAppMenu;
+}
+
+// the game hides the world behind these menus, also when they're opened from the camera rune or scope
+static bool IsWorldHidingMenuOpen() {
+    const uint32_t menu = GetOpenUiMenu();
+    return menu >= 1 && menu <= 3;
+}
+
+bool GameState::IsGameMenuOpen() {
+    return GetOpenUiMenu() != 0;
 }
 
 bool GameState::IsInGame() {
@@ -262,12 +276,12 @@ bool GameState::IsFlatCameraModeActive() {
 }
 
 bool GameState::UseFlatCameraPresentation() {
-    return IsFlatCameraModeActive() && !Screens::IsAnyFadeVisible();
+    return IsFlatCameraModeActive() && !Screens::IsAnyFadeVisible() && !IsWorldHidingMenuOpen();
 }
 
 bool GameState::UseMonoFrameBufferTemporarilyDuringMenusOrPictures() {
     const RND_Renderer* renderer = VRManager::instance().XR->GetRenderer();
-    return !Screens::IsAnyFadeVisible() && (IsFlatCameraModeActive() || Screens::HasInstance(ScreenId::PauseMenuInfo_00) || (renderer != nullptr && renderer->IsGameCapturing3DFrameBuffer()));
+    return !Screens::IsAnyFadeVisible() && (UseFlatCameraPresentation() || Screens::HasInstance(ScreenId::PauseMenuInfo_00) || (renderer != nullptr && renderer->IsGameCapturing3DFrameBuffer()));
 }
 
 uint32_t GameState::GetRecordingOutputMode() {

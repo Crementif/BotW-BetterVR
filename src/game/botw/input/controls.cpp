@@ -92,6 +92,12 @@ static void UpdateControlButtons(const OpenXR::InputState& inputs, bool overlayO
         s_modMenuButton.Cancel();
         previousInGame = inputs.shared.in_game;
     }
+    // the camera rune stays in the menu controls, so a press held while its menu closes mustn't reopen one
+    static bool previousGameMenu = GameState::IsGameMenuOpen();
+    if (previousGameMenu != GameState::IsGameMenuOpen()) {
+        s_inventoryMapButton.Cancel();
+        previousGameMenu = !previousGameMenu;
+    }
     const bool gameplay = inputs.shared.in_game && !overlayOpen;
     s_inventoryMapButton.Update(!overlayOpen && inputs.shared.inventory_map.isActive, inputs.shared.inventory_map.currentState, time);
     s_modMenuButton.Update(inputs.shared.modMenu.isActive, inputs.shared.modMenu.currentState, time);
@@ -938,6 +944,26 @@ static void ProcessRightTriggerBindings(
     }
 }
 
+static void PressInventoryOrMap(uint32_t& buttonHold, ControlState& state) {
+    if (s_inventoryMapButton.lastEvent == ButtonState::Event::ShortPress) {
+        buttonHold |= VPAD_BUTTON_PLUS;
+        state.mapOpen = false;
+    }
+    if (s_inventoryMapButton.IsLongHeld()) {
+        buttonHold |= VPAD_BUTTON_MINUS;
+        state.mapOpen = true;
+    }
+}
+
+// the camera rune and scope take the menu controls but open menus like gameplay, where the map button opens the album
+static void PressInventoryOrMapInMenu(uint32_t& buttonHold, ControlState& state) {
+    if (GameState::IsFlatCameraModeActive() && !GameState::IsGameMenuOpen())
+        PressInventoryOrMap(buttonHold, state);
+    // only a press that started in the menu closes it
+    else if (s_inventoryMapButton.IsDown())
+        buttonHold |= state.mapOpen ? VPAD_BUTTON_MINUS : VPAD_BUTTON_PLUS;
+}
+
 // the Frame is a full gamepad, so third person puts its face buttons where the Wii U's are instead of going by the letters
 static bool UsesFrameGamepadLayout() {
     return Tracking::ActiveControllerType() == ControllerType::SteamFrame && GetSettings().GetCameraMode() == CameraMode::THIRD_PERSON;
@@ -952,8 +978,7 @@ static void ProcessFrameGamepadInput(uint32_t& buttonHold, OpenXR::InputState& i
     if (!state.inGame) {
         if (!state.preventInputs) {
             buttonHold |= ButtonIfHeld(inputs.inMenu.select, VPAD_BUTTON_B);
-            if (s_inventoryMapButton.IsDown())
-                buttonHold |= state.mapOpen ? VPAD_BUTTON_MINUS : VPAD_BUTTON_PLUS;
+            PressInventoryOrMapInMenu(buttonHold, state);
         }
         buttonHold |= ButtonIfHeld(inputs.inMenu.back, VPAD_BUTTON_A);
         buttonHold |= ButtonIfHeld(inputs.inMenu.hold, VPAD_BUTTON_Y);
@@ -969,14 +994,7 @@ static void ProcessFrameGamepadInput(uint32_t& buttonHold, OpenXR::InputState& i
         buttonHold |= ButtonIfHeld(inputs.inGame.jump_cancel, VPAD_BUTTON_Y);
         buttonHold |= ButtonIfHeld(inputs.inGame.thirdPersonJump, VPAD_BUTTON_X);
 
-        if (s_inventoryMapButton.lastEvent == ButtonState::Event::ShortPress) {
-            buttonHold |= VPAD_BUTTON_PLUS;
-            state.mapOpen = false;
-        }
-        if (s_inventoryMapButton.IsLongHeld()) {
-            buttonHold |= VPAD_BUTTON_MINUS;
-            state.mapOpen = true;
-        }
+        PressInventoryOrMap(buttonHold, state);
     }
     buttonHold |= ButtonIfHeld(inputs.inGame.useRune_dpadMenu, VPAD_BUTTON_L);
     buttonHold |= ButtonIfHeld(inputs.inGame.sprint, VPAD_BUTTON_R);
@@ -998,9 +1016,7 @@ static void ProcessMenuInput(
 
     if (!state.preventInputs) {
         buttonHold |= ButtonIfHeld(inputs.inMenu.back, VPAD_BUTTON_B);
-        // only a press that started in the menu closes it
-        if (s_inventoryMapButton.IsDown())
-            buttonHold |= state.mapOpen ? VPAD_BUTTON_MINUS : VPAD_BUTTON_PLUS;
+        PressInventoryOrMapInMenu(buttonHold, state);
     }
 
     buttonHold |= ButtonIfHeld(inputs.inMenu.select, VPAD_BUTTON_A);
@@ -1356,14 +1372,7 @@ static void ProcessGameplayInput(uint32_t& buttonHold, OpenXR::InputState& input
             buttonHold |= VPAD_BUTTON_STICK_R;
         }
 
-        if (s_inventoryMapButton.lastEvent == ButtonState::Event::ShortPress) {
-            buttonHold |= VPAD_BUTTON_PLUS;
-            state.mapOpen = false;
-        }
-        if (s_inventoryMapButton.IsLongHeld()) {
-            buttonHold |= VPAD_BUTTON_MINUS;
-            state.mapOpen = true;
-        }
+        PressInventoryOrMap(buttonHold, state);
     }
 
     if (s_crouchScopeButton.lastEvent == ButtonState::Event::ShortPress && Events::IsActive()) {

@@ -30,6 +30,7 @@ namespace GameState {
 
     bool IsInGame();
     bool IsShowingMenu();
+    bool IsGameMenuOpen();
     bool IsFirstPerson();
     bool IsThirdPerson();
     bool UseBlackBarsDuringEvents();
