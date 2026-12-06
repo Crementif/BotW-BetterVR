@@ -80,6 +80,14 @@ void CemuHost::RegisterHook(const char* name, HookFunction function) {
     HostModule::RegisterHLEFunction("coreinit", name, function);
 }
 
+void CemuHost::WriteLog(std::string_view text, bool timestamp) {
+    HostModule::WriteLog(text, timestamp);
+}
+
+void CemuHost::FlushLog() {
+    HostModule::FlushLog();
+}
+
 std::filesystem::path CemuHost::GetUserDataPath() {
     return HostModule::GetUserDataPath();
 }
@@ -232,7 +240,6 @@ public:
     }
 
     void OnBeforeConfigLoad(const std::filesystem::path& settingsFile) override {
-        Log::SetFilePath(HostModule::GetUserDataPath() / "BetterVR_log.txt");
 #if defined(_WIN32)
         KeepOlderBetterVRReleasesOut();
         RemoveOlderReleaseLaunchFiles();

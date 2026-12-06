@@ -89,7 +89,7 @@ Here's some steps to help you debug issues when the game fails to launch:
 
 If none of these steps helped, check the BotW support channel on the [Flat2VR Discord server](https://discord.com/invite/flat2vr) (recommended) or [make a GitHub issue](https://github.com/Crementif/BotW-BetterVR/issues). Me and other people will try to help you in our spare time.
 
-Please include your BetterVR version, operating system, CPU/GPU, headset, runtime, any extra mods and what went wrong. Attach `BetterVR_log.txt` and `log.txt` from the failed run; `File > Open Cemu folder` in BetterVR opens their location. Copy them before starting another session.
+Please include your BetterVR version, operating system, CPU/GPU, headset, runtime, any extra mods and what went wrong. Attach `BetterVR_log.txt` from the failed run, which is next to `BetterVR_Launcher.exe`. Copy it before starting another session.
 
 ### Controls
 

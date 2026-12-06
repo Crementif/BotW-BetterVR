@@ -171,7 +171,6 @@ VkResult VulkanDevice::CreateInstance(PFN_vkCreateInstance createInstanceFunc, c
     Log::print<INFO>("Created Vulkan instance (using Vulkan {}.{}.{}) successfully!", VK_API_VERSION_MAJOR(modifiedApplicationInfo.apiVersion), VK_API_VERSION_MINOR(modifiedApplicationInfo.apiVersion), VK_API_VERSION_PATCH(modifiedApplicationInfo.apiVersion));
     checkAssert(VK_VERSION_MINOR(modifiedApplicationInfo.apiVersion) != 0 || VK_VERSION_MAJOR(modifiedApplicationInfo.apiVersion) > 1, "Vulkan version needs to be v1.1 or higher!");
 
-    Log::OnInstanceCreated();
     return result;
 }
 

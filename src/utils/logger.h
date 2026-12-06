@@ -181,7 +181,6 @@ public:
     static constexpr size_t kLogTypeCount = (size_t)VERBOSE + 1;
 
     Log();
-    ~Log();
 
     template <LogType L>
     static inline bool consteval isLogTypeEnabled() {
@@ -242,12 +241,6 @@ public:
 
     static void printTimeElapsed(const char* message_prefix, uint64_t startTimeStamp);
     static void Flush();
-    // before the first message, BETTERVR_LOG_PATH still wins
-    static void SetFilePath(const std::filesystem::path& path);
-
-    // ref counted shutdown of the logger
-    static void OnInstanceCreated();
-    static void OnInstanceDestroyed();
 
 private:
     static void submit(LogType type, std::string_view message);
