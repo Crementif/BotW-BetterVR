@@ -585,6 +585,7 @@ struct ModSettings {
     EnumSetting<TurnMode> turnMode{ "TurnMode", TurnMode::SMOOTH_NORMAL };
     EnumSetting<SwingSensitivity> swingSensitivity{ "SwingSensitivity", SwingSensitivity::SWING_NORMAL };
     BoolSetting oneHitPerSwing{ "OneHitPerSwing", true };
+    UIntSetting parryWindowExtensionMs{ "ParryWindowExtensionMs", 75, 0, 100 };
     FloatSetting rumbleStrength{ "RumbleStrength", 1.0f, 0.0f, 1.0f };
 
     static std::span<ModSettingBase* const> GetOptions() {
@@ -649,6 +650,24 @@ struct ModSettings {
         return buffer;
     }
 };
+
+struct ComfortPreset {
+    TurnMode turnMode;
+    bool preventFalling;
+    EventMode cutscenes;
+    bool theatre;
+    bool stillCamera;
+    float bowArc;
+    bool oneHitPerSwing;
+    uint32_t parryWindowExtensionMs;
+
+    bool MatchesWithoutParry(const ModSettings& settings) const;
+    void Apply(ModSettings& settings) const;
+};
+
+inline constexpr ComfortPreset GentlePreset{ TurnMode::SNAP_45, true, EventMode::FOLLOW_DEFAULT_EVENT_SETTINGS, true, true, 0.7f, false, 100 };
+inline constexpr ComfortPreset BalancedPreset{ TurnMode::SMOOTH_NORMAL, true, EventMode::FOLLOW_DEFAULT_EVENT_SETTINGS, false, false, 0.7f, true, 75 };
+inline constexpr ComfortPreset ImmersivePreset{ TurnMode::SMOOTH_NORMAL, false, EventMode::FOLLOW_DEFAULT_EVENT_SETTINGS, false, false, ModSettings::BOW_ARC_DOT_ONLY, true, 25 };
 
 extern ModSettings& GetSettings();
 extern void InitSettings();

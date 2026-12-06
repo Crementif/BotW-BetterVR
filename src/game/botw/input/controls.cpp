@@ -1549,8 +1549,32 @@ static void hook_XRRumble_VPADStopMotor(PPCInterpreter_t* hCPU) {
     Haptics::StopGamePattern();
 }
 
+// the game's parry window is frames 0-4 of the GuardJust animation (about 130 ms), which is hard to hit with a shield push
+static std::optional<std::chrono::steady_clock::time_point> s_parryWindowEndAt;
+
+// r3 = whether the GuardJust parry event started (r5 = 0) or ended (r5 = 1) this frame, returns whether it ends now
+static void hook_DelayParryWindowEnd(PPCInterpreter_t* hCPU) {
+    hCPU->instructionPointer = hCPU->sprNew.LR;
+
+    const bool eventFired = hCPU->gpr[3] != 0;
+    if (hCPU->gpr[5] == 0) {
+        if (eventFired)
+            s_parryWindowEndAt.reset();
+        return;
+    }
+
+    const auto now = std::chrono::steady_clock::now();
+    if (eventFired && !s_parryWindowEndAt.has_value())
+        s_parryWindowEndAt = now + std::chrono::milliseconds(GetSettings().parryWindowExtensionMs.load());
+    const bool endsNow = s_parryWindowEndAt.has_value() && now >= s_parryWindowEndAt.value();
+    if (endsNow)
+        s_parryWindowEndAt.reset();
+    hCPU->gpr[3] = endsNow ? 1 : 0;
+}
+
 void Controls::RegisterHooks() {
     CemuHost::RegisterHook("hook_InjectXRInput", &hook_InjectXRInput);
     CemuHost::RegisterHook("hook_XRRumble_VPADControlMotor", &hook_XRRumble_VPADControlMotor);
     CemuHost::RegisterHook("hook_XRRumble_VPADStopMotor", &hook_XRRumble_VPADStopMotor);
+    CemuHost::RegisterHook("hook_DelayParryWindowEnd", &hook_DelayParryWindowEnd);
 }

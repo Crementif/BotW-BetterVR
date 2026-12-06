@@ -969,46 +969,30 @@ void RND_Renderer::ImGuiOverlay::DrawPlaystylePage(bool* changed) {
     }
 }
 
-struct ComfortPreset {
+struct ComfortPresetCard {
     const char* icon;
     const char* name;
     const char* subtitle;
-    TurnMode turnMode;
-    bool preventFalling;
-    EventMode cutscenes;
-    bool theatre;
-    bool stillCamera;
-    float bowArc;
-    bool oneHitPerSwing;
+    const ComfortPreset& preset;
 };
 
-static constexpr ComfortPreset kComfortPresets[] = {
-    { ICON_MS_ECO, "Gentle", "New to VR", TurnMode::SNAP_45, true, EventMode::FOLLOW_DEFAULT_EVENT_SETTINGS, true, true, 0.7f, false },
-    { ICON_MS_BALANCE, "Balanced", "Recommended", TurnMode::SMOOTH_NORMAL, true, EventMode::FOLLOW_DEFAULT_EVENT_SETTINGS, false, false, 0.7f, true },
-    { ICON_MS_LOCAL_FIRE_DEPARTMENT, "Immersive", "VR veterans", TurnMode::SMOOTH_NORMAL, false, EventMode::FOLLOW_DEFAULT_EVENT_SETTINGS, false, false, ModSettings::BOW_ARC_DOT_ONLY, true },
+static constexpr ComfortPresetCard kComfortPresets[] = {
+    { ICON_MS_ECO, "Gentle", "New to VR", GentlePreset },
+    { ICON_MS_BALANCE, "Balanced", "Recommended", BalancedPreset },
+    { ICON_MS_LOCAL_FIRE_DEPARTMENT, "Immersive", "VR veterans", ImmersivePreset },
 };
 
 static int FindComfortPreset(const ModSettings& settings) {
     for (int i = 0; i < (int)std::size(kComfortPresets); i++) {
-        const ComfortPreset& preset = kComfortPresets[i];
-        if (settings.turnMode == preset.turnMode && settings.preventFirstPersonRagdoll == preset.preventFalling && settings.cutsceneCameraMode == preset.cutscenes && settings.useBlackBarsForCutscenes == preset.theatre && settings.alwaysPreventFirstPersonCutsceneCameraMovement == preset.stillCamera && std::fabs(settings.bowArcOpacity - preset.bowArc) < 0.005f && settings.oneHitPerSwing == preset.oneHitPerSwing) {
+        const ComfortPreset& preset = kComfortPresets[i].preset;
+        if (settings.parryWindowExtensionMs == preset.parryWindowExtensionMs && preset.MatchesWithoutParry(settings)) {
             return i;
         }
     }
     return -1;
 }
 
-static void ApplyComfortPreset(ModSettings& settings, const ComfortPreset& preset) {
-    settings.turnMode = preset.turnMode;
-    settings.preventFirstPersonRagdoll = preset.preventFalling;
-    settings.cutsceneCameraMode = preset.cutscenes;
-    settings.useBlackBarsForCutscenes = preset.theatre;
-    settings.alwaysPreventFirstPersonCutsceneCameraMovement = preset.stillCamera;
-    settings.bowArcOpacity = preset.bowArc;
-    settings.oneHitPerSwing = preset.oneHitPerSwing;
-}
-
-static bool DrawPresetCard(const ComfortPreset& preset, bool selected, float width) {
+static bool DrawPresetCard(const ComfortPresetCard& preset, bool selected, float width) {
     ImGuiWindow* window = ImGui::GetCurrentWindow();
     const float height = 96.0f;
     const ImVec2 pos = ImGui::GetCursorScreenPos();
@@ -1070,7 +1054,7 @@ void RND_Renderer::ImGuiOverlay::DrawComfortPage(bool* changed) {
     DrawPageHeader(ICON_MS_SPA, "Comfort");
     ImGui::Dummy(ImVec2(0.0f, 4.0f));
 
-    const int activePreset = FindComfortPreset(settings);
+    int activePreset = FindComfortPreset(settings);
     const float spacing = 10.0f;
     const float cardWidth = (ImGui::GetContentRegionAvail().x - spacing * 2.0f) / 3.0f;
     for (int i = 0; i < (int)std::size(kComfortPresets); i++) {
@@ -1078,15 +1062,20 @@ void RND_Renderer::ImGuiOverlay::DrawComfortPage(bool* changed) {
             ImGui::SameLine(0.0f, spacing);
         }
         if (DrawPresetCard(kComfortPresets[i], i == activePreset, cardWidth)) {
-            ApplyComfortPreset(settings, kComfortPresets[i]);
+            kComfortPresets[i].preset.Apply(settings);
+            activePreset = i;
             *changed = true;
         }
     }
 
+    const uint32_t extraMs = settings.parryWindowExtensionMs;
     if (BeginCard("##PresetSummary", activePreset >= 0 ? "What This Preset Does" : "Your Own Mix")) {
         DrawSummaryRow(IsSnapTurning(settings.turnMode) ? ICON_MS_ROTATE_RIGHT : ICON_MS_360, DescribeTurnMode(settings.turnMode));
         DrawSummaryRow(settings.preventFirstPersonRagdoll ? ICON_MS_SHIELD : ICON_MS_FALLING, settings.preventFirstPersonRagdoll ? "Link never falls over" : "Link can fall over");
         DrawSummaryRow(settings.useBlackBarsForCutscenes ? ICON_MS_TV : ICON_MS_MOVIE, DescribeCutscenes(settings));
+        std::array<char, 32> parryText = {};
+        fmt::format_to_n(parryText.data(), parryText.size() - 1, "{} ms more time to parry", extraMs);
+        DrawSummaryRow(ICON_MS_SHIELD_PARRY, extraMs ? parryText.data() : "Original shield parry timing");
         DrawSummaryRow(ICON_MS_BOW_ARC, settings.IsBowArcDotOnly() ? "Show only the aiming dot" : settings.bowArcOpacity > 0.0f ? "Show arrow arc while aiming" : "No arrow arc or aiming dot");
         if (firstPerson) {
             DrawSummaryRow(ICON_MS_SWORDS, settings.oneHitPerSwing ? "Each swing hits once" : "A swing can hit again, for less damage");
@@ -1095,7 +1084,7 @@ void RND_Renderer::ImGuiOverlay::DrawComfortPage(bool* changed) {
     }
 
     if (DrawAdvancedHeader("##ComfortAdvanced")) {
-        if (BeginCard("##ComfortDetails", nullptr, false)) {
+        if (BeginCard("##ComfortDetails")) {
             if (firstPerson) {
                 static constexpr EnumChoice<TurnMode> turnChoices[] = {
                     { TurnMode::SMOOTH_SLOW, "Smooth, slow" },
@@ -1105,24 +1094,37 @@ void RND_Renderer::ImGuiOverlay::DrawComfortPage(bool* changed) {
                     { TurnMode::SNAP_45, "Snap 45 degrees" },
                     { TurnMode::SNAP_60, "Snap 60 degrees" },
                 };
-                DrawSetting(nullptr, "Turning", [&]() {
+                DrawSetting(IsSnapTurning(settings.turnMode) ? ICON_MS_ROTATE_RIGHT : ICON_MS_360, "Turning", [&]() {
                     DrawEnumCombo(settings.turnMode, turnChoices, changed);
                 });
-                DrawSetting(nullptr, "Prevent Ragdolling", [&]() {
+                DrawSetting(ICON_MS_SHIELD, "Prevent Ragdolling", [&]() {
                     DrawToggle(settings.preventFirstPersonRagdoll, changed);
                 });
                 static constexpr EnumChoice<EventMode> cutsceneChoices[] = { { EventMode::ALWAYS_FIRST_PERSON, "First" }, { EventMode::FOLLOW_DEFAULT_EVENT_SETTINGS, "Mixed" }, { EventMode::ALWAYS_THIRD_PERSON, "Third" } };
-                DrawSetting(nullptr, "Cutscene Camera", [&]() {
+                DrawSetting(ICON_MS_MOVIE, "Cutscene Camera", [&]() {
                     DrawEnumSegments(settings.cutsceneCameraMode, cutsceneChoices, changed);
                 });
-                DrawSetting(nullptr, "One Hit Per Swing", "Off lets a swing hit again, for less damage each time.", [&]() {
+                DrawSetting(ICON_MS_SWORDS, "One Hit Per Swing", "Off lets a swing hit again, for less damage each time.", [&]() {
                     DrawToggle(settings.oneHitPerSwing, changed);
                 });
             }
-            DrawSetting(nullptr, "2D Cutscene Screen", "For third-person cutscenes.", [&]() {
+            DrawSetting(ICON_MS_TV, "2D Cutscene Screen", "For third-person cutscenes.", [&]() {
                 DrawToggle(settings.useBlackBarsForCutscenes, changed);
             });
-            DrawSetting(nullptr, "Bow Aiming Arc", [&]() {
+            DrawSetting(ICON_MS_SHIELD_PARRY, "Shield Parry Window", "Extra time to land a parry. Set to 0 for BotW's timing.", [&]() {
+                auto& setting = settings.parryWindowExtensionMs;
+                ImGui::SetNextItemWidth(ImGui::GetContentRegionAvail().x - ResetButtonReserve());
+                float value = (float)extraMs;
+                if (DrawSteppedSlider(value, 0.0f, (float)setting.max, 25.0f, fmt::format("+{} ms", extraMs))) {
+                    setting = (uint32_t)value;
+                    *changed = true;
+                }
+                if (DrawResetButton(setting != setting.defaultValue)) {
+                    setting.Reset();
+                    *changed = true;
+                }
+            });
+            DrawSetting(ICON_MS_BOW_ARC, "Bow Aiming Arc", [&]() {
                 DrawBowArcSlider(settings.bowArcOpacity, changed);
             });
             EndCard();

@@ -16,6 +16,23 @@ ModSettings& GetSettings() {
     return g_settings;
 }
 
+bool ComfortPreset::MatchesWithoutParry(const ModSettings& settings) const {
+    return settings.turnMode == turnMode && settings.preventFirstPersonRagdoll == preventFalling && settings.cutsceneCameraMode == cutscenes &&
+           settings.useBlackBarsForCutscenes == theatre && settings.alwaysPreventFirstPersonCutsceneCameraMovement == stillCamera &&
+           std::fabs(settings.bowArcOpacity - bowArc) < 0.005f && settings.oneHitPerSwing == oneHitPerSwing;
+}
+
+void ComfortPreset::Apply(ModSettings& settings) const {
+    settings.turnMode = turnMode;
+    settings.preventFirstPersonRagdoll = preventFalling;
+    settings.cutsceneCameraMode = cutscenes;
+    settings.useBlackBarsForCutscenes = theatre;
+    settings.alwaysPreventFirstPersonCutsceneCameraMovement = stillCamera;
+    settings.bowArcOpacity = bowArc;
+    settings.oneHitPerSwing = oneHitPerSwing;
+    settings.parryWindowExtensionMs = parryWindowExtensionMs;
+}
+
 void Settings_LogSavedSettings() {
     Log::print<INFO>("VR Settings Saved:\n{}", GetSettings().ToString());
 }
@@ -28,32 +45,31 @@ static void* Settings_ReadOpen(ImGuiContext*, ImGuiSettingsHandler*, const char*
 
 static constexpr std::array kRetiredOptionKeys = { "PlayMode", "PerformanceOverlayFrequency" };
 
-static void Settings_ReadLine(ImGuiContext*, ImGuiSettingsHandler*, void* entry, const char* line) {
-    auto* s = (ModSettings*)entry;
+static ModSettingBase* Settings_ReadOption(ModSettings& settings, const char* line) {
     std::string_view lineView = line;
-    if (lineView.empty()) return;
+    if (lineView.empty()) return nullptr;
     // Remove leading whitespaces
     lineView.remove_prefix(std::min(lineView.find_first_not_of(" \t"), lineView.size()));
-    if (line[0] == '#' || line[0] == ';') return; //ignore comments
+    if (line[0] == '#' || line[0] == ';') return nullptr; //ignore comments
     size_t sepIndex = lineView.find_first_of('=');
     if (sepIndex == std::string_view::npos) { //invalid string
         Log::print<ERROR>("Failed to parse illegal option line \"{}\": Missing key-value separator \"=\"", line);
-        return;
+        return nullptr;
     }
     std::string_view nameView = lineView.substr(0, sepIndex);
     // Remove trailing whitespaces
     nameView.remove_suffix(std::min(nameView.size() - nameView.find_last_not_of(" \t") - 1, nameView.size()));
     if (nameView.empty()) {
         Log::print<ERROR>("Failed to parse option line \"{}\": missing option key", line);
-        return;
+        return nullptr;
     }
     for (const char* retiredKey : kRetiredOptionKeys) {
         if (IEquals(retiredKey, nameView)) {
             Log::print<INFO>("Ignoring retired option \"{}\", it will be removed from the settings file on the next save", nameView);
-            return;
+            return nullptr;
         }
     }
-    auto options = s->GetOptions();
+    auto options = settings.GetOptions();
     for (ModSettingBase* option : options) {
         if (IEquals(option->name, nameView)) {
             std::string_view valueView = lineView.substr(sepIndex + 1, lineView.size() - sepIndex - 1);
@@ -63,13 +79,18 @@ static void Settings_ReadLine(ImGuiContext*, ImGuiSettingsHandler*, void* entry,
             valueView.remove_suffix(std::min(valueView.size() - valueView.find_last_not_of(" \t") - 1, valueView.size()));
             if (valueView.empty()) {
                 Log::print<ERROR>("Failed to parse option line \"{}\": missing value", line);
-                return;
+                return nullptr;
             }
             option->Deserialize(valueView);
-            return;
+            return option;
         }
     }
     Log::print<ERROR>("Failed to parse option line \"{}\": Unknown option key \"{}\"", line, nameView);
+    return nullptr;
+}
+
+static void Settings_ReadLine(ImGuiContext*, ImGuiSettingsHandler*, void* entry, const char* line) {
+    Settings_ReadOption(*(ModSettings*)entry, line);
 }
 
 static void Settings_WriteAll(ImGuiContext* ctx, ImGuiSettingsHandler* handler, ImGuiTextBuffer* buf) {
@@ -91,7 +112,9 @@ static void Settings_ReadFinish(ImGuiContext* ctx, ImGuiSettingsHandler* handler
 
 void Settings_ReadFile(const std::filesystem::path& iniPath) {
     std::ifstream ini(iniPath);
+    ModSettings& settings = GetSettings();
     bool inSettings = false;
+    bool hasParryWindow = false;
     for (std::string line; std::getline(ini, line);) {
         if (!line.empty() && line.back() == '\r') {
             line.pop_back();
@@ -100,7 +123,18 @@ void Settings_ReadFile(const std::filesystem::path& iniPath) {
             inSettings = line == "[BetterVR][Settings]";
         }
         else if (inSettings) {
-            Settings_ReadLine(nullptr, nullptr, &GetSettings(), line.c_str());
+            if (Settings_ReadOption(settings, line.c_str()) == &settings.parryWindowExtensionMs)
+                hasParryWindow = true;
+        }
+    }
+
+    // Older files store the individual preset values without a preset name.
+    if (!hasParryWindow) {
+        for (const ComfortPreset* preset : { &GentlePreset, &BalancedPreset, &ImmersivePreset }) {
+            if (preset->MatchesWithoutParry(settings)) {
+                settings.parryWindowExtensionMs = preset->parryWindowExtensionMs;
+                break;
+            }
         }
     }
 }
