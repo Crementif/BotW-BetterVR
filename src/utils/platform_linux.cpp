@@ -31,6 +31,13 @@ std::filesystem::path Platform::GetExecutableDirectory() {
     return std::filesystem::read_symlink("/proc/self/exe", error).parent_path();
 }
 
+extern "C" const uint8_t bettervr_particle_shaders_begin[];
+extern "C" const uint8_t bettervr_particle_shaders_end[];
+
+std::span<const uint8_t> Platform::GetParticleShaderResource() {
+    return { bettervr_particle_shaders_begin, bettervr_particle_shaders_end };
+}
+
 bool Platform::OpenUrl(const char* url) {
     pid_t pid = 0;
     char* const argv[] = { (char*)"xdg-open", (char*)url, nullptr };

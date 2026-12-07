@@ -767,6 +767,19 @@ static void hook_ReplaceCameraMode(PPCInterpreter_t* hCPU) {
     s_appliesFirstPersonTurning = isSnapTurnCamera;
 }
 
+static void hook_FieldEnvEffectBaseYaw(PPCInterpreter_t* hCPU) {
+    hCPU->instructionPointer = hCPU->sprNew.LR;
+
+    if (GameState::UseBlackBarsDuringEvents() || GameState::UseFlatCameraPresentation() || Camera::GetFramesSinceLastUpdate() > 4) {
+        return;
+    }
+
+    const uint32_t mtxAddress = hCPU->gpr[3];
+    BEMatrix34 mtx = Guest::Get<BEMatrix34>(mtxAddress);
+    mtx.setRotLE(glm::quat_cast(glm::fmat3(Camera::GetReferenceMtx())));
+    Guest::Set(mtxAddress, mtx);
+}
+
 constexpr uint32_t orig_GetStaticParam_float_funcAddr = 0x030E9BE0;
 
 // hook for ksys::act::ai::ActionBase::getStaticParam<FLOAT> calls
@@ -811,4 +824,5 @@ void Camera::RegisterHooks() {
     CemuHost::RegisterHook("hook_SkipCameraCollision", &hook_SkipCameraCollision);
     CemuHost::RegisterHook("hook_ReplaceCameraMode", &hook_ReplaceCameraMode);
     CemuHost::RegisterHook("hook_OverwriteFloatParam", &hook_OverwriteFloatParam);
+    CemuHost::RegisterHook("hook_FieldEnvEffectBaseYaw", &hook_FieldEnvEffectBaseYaw);
 }

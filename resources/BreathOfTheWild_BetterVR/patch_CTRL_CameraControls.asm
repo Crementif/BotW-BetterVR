@@ -182,6 +182,35 @@ blr
 
 
 ; ==================================================================================
+; FieldEnvEffect (ambient fog and the like) spawns ahead of a yaw frame built from the camera actor, so it uses the body's yaw instead of the head's
+; r3 = handle, r4 = yaw frame
+
+setFieldEnvEffectMtx:
+mflr r0
+stwu r1, -0x20(r1)
+stw r0, 0x24(r1)
+stw r3, 0x18(r1)
+stw r4, 0x1C(r1)
+
+mr r3, r4
+bl import.coreinit.hook_FieldEnvEffectBaseYaw
+
+lwz r3, 0x18(r1)
+lwz r4, 0x1C(r1)
+lis r12, 0x0383
+ori r12, r12, 0xF49C
+mtctr r12
+bctrl ; ELink handle setMtx
+
+lwz r0, 0x24(r1)
+addi r1, r1, 0x20
+mtlr r0
+blr
+
+0x03786DEC = bla setFieldEnvEffectMtx
+
+
+; ==================================================================================
 ; Report the yaw delta both camera modes derive from the camera stick, so first-person's held yaw
 ; can follow it instead of correcting it away every frame.
 

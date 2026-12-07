@@ -280,6 +280,8 @@ stwu r1, -0x20(r1)
 stw r0, 0x24(r1)
 stw r3, 0x0C(r1)
 stw r4, 0x10(r1)
+bl import.coreinit.hook_SetParticleEyeCentre ; update the shared position before the block is byte-swapped
+lwz r3, 0x0C(r1)
 bl hook_captureParticleBuf               ; hook_captureParticleBuf(r3 = handle)
 lwz r3, 0x0C(r1)
 lwz r4, 0x10(r1)

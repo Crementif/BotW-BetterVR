@@ -3,6 +3,7 @@
 #include "game_state.h"
 #include "game/botw/camera/camera.h"
 #include "game/botw/camera/mesh_detail.h"
+#include "game/botw/camera/particle_shaders.h"
 #include "game/botw/camera/stereo_view.h"
 #include "game/botw/debug/debug_hooks.h"
 #include "game/botw/debug/weapon_attack_debugger.h"
@@ -46,6 +47,7 @@ const Game::Title* Game::FindTitle(uint64_t titleId) {
 void Game::RegisterHooks() {
     GameState::RegisterHooks();
     Camera::RegisterHooks();
+    ParticleShaders::RegisterHooks();
     StereoView::RegisterHooks();
     MeshDetail::RegisterHooks();
     Player::RegisterHooks();

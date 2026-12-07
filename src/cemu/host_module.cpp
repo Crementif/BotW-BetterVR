@@ -7,6 +7,7 @@
 #include "vulkan_loader.h"
 #include "game/game.h"
 #include "game/botw/pack_shared_memory.h"
+#include "game/botw/camera/particle_shaders.h"
 #include "bettervr_version.h"
 #include "utils/eye_resolution.h"
 #include "utils/mod_settings.h"
@@ -90,6 +91,11 @@ void CemuHost::FlushLog() {
 
 std::filesystem::path CemuHost::GetUserDataPath() {
     return HostModule::GetUserDataPath();
+}
+
+CemuHost::GuestMemoryArea CemuHost::GetGuestMemoryArea() {
+    const HostModule::GuestMemoryArea arena = HostModule::GetGuestMemoryArea();
+    return { arena.host, arena.guest, arena.size };
 }
 
 void CemuHost::AttachToNextSubmit(VkSemaphore wait, uint64_t waitValue, VkSemaphore signal, uint64_t signalValue) {
@@ -255,6 +261,7 @@ public:
     }
 
     void OnExit() override {
+        ParticleShaders::LogStatus();
         CemuSettings::ShareBack(m_settingsFile, m_settingsFile.parent_path() / "settings.xml");
     }
 

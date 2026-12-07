@@ -3,6 +3,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <filesystem>
+#include <span>
 #include <utility>
 
 #if defined(_WIN32)
@@ -19,6 +20,9 @@ namespace Platform {
     std::filesystem::path GetExecutableDirectory();
     // in the default browser, blocking until the system has taken the link
     bool OpenUrl(const char* url);
+
+    // compiled into the binary that links the mod, empty when missing
+    std::span<const uint8_t> GetParticleShaderResource();
 
     class SharedMemoryBlock {
     public:

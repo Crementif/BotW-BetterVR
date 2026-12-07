@@ -13,6 +13,20 @@ std::filesystem::path Platform::GetExecutableDirectory() {
     return std::filesystem::path(std::wstring_view(path, length)).parent_path();
 }
 
+std::span<const uint8_t> Platform::GetParticleShaderResource() {
+    HMODULE module = nullptr;
+    if (!GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT, (LPCWSTR)&Platform::GetParticleShaderResource, &module)) {
+        return {};
+    }
+    HRSRC resource = FindResourceW(module, L"BETTERVR_PARTICLE_SHADERS", MAKEINTRESOURCEW(10));
+    HGLOBAL loaded = resource ? LoadResource(module, resource) : nullptr;
+    const void* data = loaded ? LockResource(loaded) : nullptr;
+    if (!data) {
+        return {};
+    }
+    return { (const uint8_t*)data, (size_t)SizeofResource(module, resource) };
+}
+
 bool Platform::OpenUrl(const char* url) {
     const HRESULT comResult = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED | COINIT_DISABLE_OLE1DDE);
     const INT_PTR shellResult = (INT_PTR)ShellExecuteA(nullptr, "open", url, nullptr, nullptr, SW_SHOWNORMAL);

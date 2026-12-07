@@ -60,6 +60,8 @@ add_library(BetterVR STATIC
     game/botw/pack_shared_memory.h
     game/botw/camera/camera.h
     game/botw/camera/camera.cpp
+    game/botw/camera/particle_shaders.h
+    game/botw/camera/particle_shaders.cpp
     game/botw/camera/stereo_view.h
     game/botw/camera/stereo_view.cpp
     game/botw/camera/mesh_detail.h
@@ -123,10 +125,18 @@ add_library(BetterVR STATIC
     rendering/imgui_menus.cpp
     rendering/supporters_generated.h
 )
+set(BETTERVR_PARTICLE_SHADERS "${BETTERVR_ROOT}/resources/eft-shaders/particle_shaders.bin")
 if (WIN32)
     target_sources(BetterVR PRIVATE utils/platform_win32.cpp)
+    # a static library can't carry resources, so the .rc is compiled into the executable that links the mod
+    set(BETTERVR_RESOURCES_RC "${CMAKE_CURRENT_BINARY_DIR}/bettervr_resources.rc")
+    file(CONFIGURE OUTPUT "${BETTERVR_RESOURCES_RC}" CONTENT "BETTERVR_PARTICLE_SHADERS RCDATA \"${BETTERVR_PARTICLE_SHADERS}\"\n")
+    set_source_files_properties("${BETTERVR_RESOURCES_RC}" DIRECTORY "${Cemu_SOURCE_DIR}/src" PROPERTIES OBJECT_DEPENDS "${BETTERVR_PARTICLE_SHADERS}")
+    target_sources(BetterVR INTERFACE "${BETTERVR_RESOURCES_RC}")
 else ()
-    target_sources(BetterVR PRIVATE utils/platform_linux.cpp)
+    enable_language(ASM)
+    target_sources(BetterVR PRIVATE utils/platform_linux.cpp utils/embedded_resources_linux.S)
+    set_source_files_properties(utils/embedded_resources_linux.S PROPERTIES OBJECT_DEPENDS "${BETTERVR_PARTICLE_SHADERS}" COMPILE_DEFINITIONS "BETTERVR_PARTICLE_SHADERS_PATH=\"${BETTERVR_PARTICLE_SHADERS}\"")
 endif ()
 set_property(GLOBAL APPEND PROPERTY CEMU_HOST_MODULES BetterVR)
 
@@ -145,7 +155,7 @@ set_source_files_properties(cemu/host_module.cpp PROPERTIES INCLUDE_DIRECTORIES 
 if (NOT TARGET glm::glm)
     find_package(glm CONFIG REQUIRED)
 endif ()
-target_link_libraries(BetterVR PRIVATE BetterVR_ImPlot BetterVR_ImGuiVulkan OpenXR::openxr_loader glm::glm fmt::fmt pugixml::pugixml CURL::libcurl)
+target_link_libraries(BetterVR PRIVATE BetterVR_ImPlot BetterVR_ImGuiVulkan OpenXR::openxr_loader glm::glm fmt::fmt pugixml::pugixml CURL::libcurl zstd::zstd)
 # std::atomic of structs wider than 8 bytes calls into libatomic outside of MSVC
 if (NOT MSVC)
     target_link_libraries(BetterVR PRIVATE atomic)

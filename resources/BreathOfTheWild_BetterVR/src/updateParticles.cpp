@@ -117,6 +117,10 @@ extern "C" ATTR_KEEP void hook_captureParticleBuf(uint32 handle) {
     uint32 size = *(uint32*)(handle + 4);
     if (va == 0 || size != PARTICLE_BLOCK_SIZE) return;
 
+    // shadow map passes use ortho or light space projections, only the main camera's is (0, 0, -1, 0)
+    const float* projW = (const float*)(va + 0x70);
+    if (projW[0] != 0.0f || projW[1] != 0.0f || projW[2] != -1.0f || projW[3] != 0.0f) return;
+
     uint32 idx = atomicFetchAdd(&s_bufCount, 1);
     if (idx >= MAX_PARTICLE_BUFS) return;
 

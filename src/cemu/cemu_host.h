@@ -24,6 +24,12 @@ public:
     static std::filesystem::path GetUserDataPath();
     static void WriteLog(std::string_view text, bool timestamp);
     static void FlushLog();
+    struct GuestMemoryArea {
+        uint8_t* host;
+        uint32_t guest;
+        uint32_t size;
+    };
+    static GuestMemoryArea GetGuestMemoryArea();
     // only call this while handling a host event
     static void AttachToNextSubmit(VkSemaphore wait, uint64_t waitValue, VkSemaphore signal, uint64_t signalValue);
 

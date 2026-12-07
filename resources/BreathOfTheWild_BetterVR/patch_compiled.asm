@@ -3993,6 +3993,11 @@ _ab8a815a3d735ad3_LBB27_21:
 _ab8a815a3d735ad3_Lfunc_end27:
 
 	.align 4
+_ab8a815a3d735ad3_LCPI28_0:
+	.int	0x00000000
+_ab8a815a3d735ad3_LCPI28_1:
+	.int	0xbf800000
+	.align 4
 hook_captureParticleBuf:
 _ab8a815a3d735ad3_Lfunc_begin28:
 	cmplwi	r3, 0
@@ -4002,6 +4007,24 @@ _ab8a815a3d735ad3_Lfunc_begin28:
 	beqlr	cr0
 	lwz r3, 4(r3)
 	cmplwi	r3, 320
+	bnelr	cr0
+	lis r3, _ab8a815a3d735ad3_LCPI28_0@ha
+	lfs f1, 112(r4)
+	lfs f0, _ab8a815a3d735ad3_LCPI28_0@l(r3)
+	fcmpu cr0, f1, f0
+	bnelr	cr0
+	lfs f1, 116(r4)
+	fcmpu cr0, f1, f0
+	bnelr	cr0
+	lis r3, _ab8a815a3d735ad3_LCPI28_1@ha
+	lfs f0, 120(r4)
+	lfs f1, _ab8a815a3d735ad3_LCPI28_1@l(r3)
+	fcmpu cr0, f0, f1
+	bnelr	cr0
+	lis r3, _ab8a815a3d735ad3_LCPI28_0@ha
+	lfs f0, 124(r4)
+	lfs f1, _ab8a815a3d735ad3_LCPI28_0@l(r3)
+	fcmpu cr0, f0, f1
 	bnelr	cr0
 	lis r3, _ab8a815a3d735ad3_ZL10s_bufCount@ha
 	addi r5, r3, _ab8a815a3d735ad3_ZL10s_bufCount@l
@@ -4021,11 +4044,11 @@ _ab8a815a3d735ad3_Ltmp8:
 	addi r4, r4, 64
 	li r5, 16
 	mtctr r5
-_ab8a815a3d735ad3_LBB28_5:
+_ab8a815a3d735ad3_LBB28_9:
 	lwz r5, 0(r4)
 	addi r4, r4, 4
 	stwu r5, 4(r3)
-	bdnz _ab8a815a3d735ad3_LBB28_5
+	bdnz _ab8a815a3d735ad3_LBB28_9
 	blr
 _ab8a815a3d735ad3_Lfunc_end28:
 
