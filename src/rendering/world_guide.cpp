@@ -2,6 +2,7 @@
 
 #include "world_guide.h"
 #include "instance.h"
+#include "utils/mod_settings.h"
 #include "shaders_spirv.h"
 #include "font_roboto.h"
 #include "font_material_symbols.h"
@@ -507,11 +508,71 @@ void WorldGuide::UpdateProximity(float dt) {
 
 bool WorldGuide::Prepare(const std::array<XrView, 2>& views) {
     m_vertexCount = 0;
-    const Game::Guide guide = Game::GetGuide();
     const auto now = std::chrono::steady_clock::now();
     const float dt = glm::clamp(std::chrono::duration<float>(now - m_lastPrepare).count(), 0.0f, 0.1f);
     m_lastPrepare = now;
 
+    m_vertices.clear();
+    AddGuide(views, now, dt);
+    AddArrowCount(HeadPositionOf(views), dt);
+    if (m_vertices.empty())
+        return false;
+
+    const uint32_t frameContextIndex = m_backend->GetFrameContextIndex();
+    RND_VkBackend::HostBuffer& vertexBuffer = m_vertexBuffers[frameContextIndex];
+    const uint32_t requiredBytes = (uint32_t)(m_vertices.size() * sizeof(Vertex));
+    if (requiredBytes > vertexBuffer.capacity) {
+        if (vertexBuffer.buffer != VK_NULL_HANDLE) {
+            m_backend->WaitForSubmittedWork();
+            m_backend->DestroyHostBuffer(vertexBuffer);
+        }
+        vertexBuffer = m_backend->CreateHostBuffer(std::max(requiredBytes, std::max(vertexBuffer.capacity * 2, 65536u)), VK_BUFFER_USAGE_VERTEX_BUFFER_BIT);
+    }
+    if (vertexBuffer.mapped == nullptr)
+        return false;
+    memcpy(vertexBuffer.mapped, m_vertices.data(), requiredBytes);
+    m_vertexCount = (uint32_t)m_vertices.size();
+    return true;
+}
+
+void WorldGuide::AddArrowCount(const glm::fvec3& headPos, float dt) {
+    const Game::ArrowCount arrowCount = Game::GetArrowCount();
+    const bool shown = arrowCount.shown && arrowCount.countShown;
+    if (shown)
+        m_arrowCount = arrowCount;
+    m_arrowAlpha += ((shown ? arrowCount.alpha : 0.0f) - m_arrowAlpha) * (1.0f - std::exp(-dt * 14.0f));
+    const float alpha = m_arrowAlpha * GetSettings().arrowCounterOpacity;
+    if (alpha < 0.01f)
+        return;
+
+    const OpenXR::InputState input = VRManager::instance().XR->m_input.load();
+    const XrSpaceLocation& bowHand = input.shared.poseLocation[OpenXR::EyeSide::LEFT];
+    if ((bowHand.locationFlags & XR_SPACE_LOCATION_POSITION_VALID_BIT) == 0)
+        return;
+
+    const glm::fvec3 handPos = ToGLM(bowHand.pose.position);
+    const float distance = glm::distance(handPos, headPos);
+    if (distance < 0.1f)
+        return;
+
+    std::array<char, 16> text = {};
+    fmt::format_to_n(text.data(), text.size() - 1, "{}", m_arrowCount.count);
+
+    // Keep the digits about one degree tall and grow the number away from the grip.
+    const Billboard frame = FacingHead(handPos, headPos);
+    const float digitHeight = distance * glm::radians(1.05f);
+    const float textScale = digitHeight / m_capHeight;
+    constexpr float GripClearance = 0.085f;
+    const float left = -GripClearance - MeasureText(text.data(), textScale);
+    const glm::fvec2 baseline(left, -0.045f - digitHeight * 0.5f);
+
+    const uint32_t color = m_arrowCount.outOfArrows ? Rgba(255, 115, 95, alpha) : Rgba(255, 250, 230, alpha);
+    AddText(frame, baseline, text.data(), textScale, Rgba(12, 14, 18, 0.85f * alpha), 0.18f);
+    AddText(frame, baseline, text.data(), textScale, color, 0.04f);
+}
+
+void WorldGuide::AddGuide(const std::array<XrView, 2>& views, std::chrono::steady_clock::time_point now, float dt) {
+    const Game::Guide guide = Game::GetGuide();
     bool snap = false;
     if (guide.generation != m_generation) {
         m_generation = guide.generation;
@@ -532,7 +593,7 @@ bool WorldGuide::Prepare(const std::array<XrView, 2>& views) {
     const float elapsed = std::chrono::duration<float>(now - m_fadeStart).count();
     const float fade = glm::smoothstep(0.0f, 1.0f, m_visible ? elapsed / 0.35f : 1.0f - elapsed / 0.4f);
     if (fade <= 0.0f || m_guide.count == 0)
-        return false;
+        return;
 
     FollowHead(views, dt, snap);
     UpdateProximity(dt);
@@ -542,7 +603,6 @@ bool WorldGuide::Prepare(const std::array<XrView, 2>& views) {
     const float hintScale = HintHeight / GlyphPixels;
     const float iconScale = IconHeight / GlyphPixels;
 
-    m_vertices.clear();
     const std::array<glm::fvec2, Game::MaxGuideCards>& halfSizes = m_halfSizes;
 
     const float focus = glm::smoothstep(0.6f, 1.0f, *std::max_element(m_proximity.begin(), m_proximity.begin() + m_guide.count));
@@ -611,25 +671,6 @@ bool WorldGuide::Prepare(const std::array<XrView, 2>& views) {
             AddText(frame, glm::fvec2(-m_hintWidths[i] * 0.5f, rowY - m_capHeight * hintScale * 0.5f), card.hint, hintScale, Rgba(196, 210, 224, 0.85f * cardAlpha), 0.0f);
         }
     }
-
-    if (m_vertices.empty())
-        return false;
-
-    const uint32_t frameContextIndex = m_backend->GetFrameContextIndex();
-    RND_VkBackend::HostBuffer& vertexBuffer = m_vertexBuffers[frameContextIndex];
-    const uint32_t requiredBytes = (uint32_t)(m_vertices.size() * sizeof(Vertex));
-    if (requiredBytes > vertexBuffer.capacity) {
-        if (vertexBuffer.buffer != VK_NULL_HANDLE) {
-            m_backend->WaitForSubmittedWork();
-            m_backend->DestroyHostBuffer(vertexBuffer);
-        }
-        vertexBuffer = m_backend->CreateHostBuffer(std::max(requiredBytes, std::max(vertexBuffer.capacity * 2, 65536u)), VK_BUFFER_USAGE_VERTEX_BUFFER_BIT);
-    }
-    if (vertexBuffer.mapped == nullptr)
-        return false;
-    memcpy(vertexBuffer.mapped, m_vertices.data(), requiredBytes);
-    m_vertexCount = (uint32_t)m_vertices.size();
-    return true;
 }
 
 static WorldGuide::Billboard FacingHead(const glm::fvec3& center, const glm::fvec3& headPos) {

@@ -70,6 +70,16 @@ namespace Game {
     };
     Guide GetGuide();
 
+    struct ArrowCount {
+        bool shown;
+        float alpha;
+        int32_t count;
+        // bows that bring their own arrows hide the number
+        bool countShown;
+        bool outOfArrows;
+    };
+    ArrowCount GetArrowCount();
+
     bool IsCapturingMono();
     bool UsesBlackBars();
     uint32_t GetSharedMemoryAddress();

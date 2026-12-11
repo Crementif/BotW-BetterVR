@@ -48,6 +48,8 @@ private:
     void AddIcon(const Billboard& frame, glm::fvec2 center, const char* icon, float scale, uint32_t color);
     void AddRibbon(std::span<const glm::fvec3> points, std::span<const float> halfWidths, std::span<const uint32_t> colors, const glm::fvec3& headPos);
     void AddZone(const glm::fvec3& zone, float radius, const glm::fvec3& headPos, float alpha, float proximity);
+    void AddGuide(const std::array<XrView, 2>& views, std::chrono::steady_clock::time_point now, float dt);
+    void AddArrowCount(const glm::fvec3& headPos, float dt);
     void FollowHead(const std::array<XrView, 2>& views, float dt, bool snap);
     void UpdateProximity(float dt);
     glm::fvec3 BodyPoint(const glm::fvec3& offset) const;
@@ -86,4 +88,7 @@ private:
     float m_anchorYaw = 0.0f;
     bool m_turning = false;
     std::array<float, Game::MaxGuideCards> m_proximity = {};
+
+    Game::ArrowCount m_arrowCount = {};
+    float m_arrowAlpha = 0.0f;
 };

@@ -18,6 +18,7 @@ static std::atomic<Events::Settings> s_currentEventSettings = Events::Settings{}
 static std::unordered_map<std::string, Events::Settings> s_eventSettings;
 static std::atomic_uint32_t s_recordingOutputMode = 0;
 static std::atomic<Game::Presentation> s_presentation = Game::Presentation{};
+static std::atomic<Game::ArrowCount> s_arrowCount = Game::ArrowCount{};
 
 constexpr Events::Settings defaultFirstPersonSettings = {
     .firstPerson = true,
@@ -316,7 +317,66 @@ static bool IsMoviePlaying() {
     return moviePlayer != 0 && Guest::Get<uint8_t>(moviePlayer + 0x16).getLE() != 0;
 }
 
+// ScreenPaArrowPointer, the bow reticle part of MainScreen_00
+constexpr uint32_t MainScreenArrowReticleOffset = 0x1B7C;
+constexpr uint32_t ReticleStateOffset = 0x8C;
+constexpr uint32_t ReticleLayoutOffset = 0xC;
+constexpr uint32_t ReticleInvalidAnimatorOffset = 0xAC;
+constexpr uint32_t AnimatorFrameOffset = 0xC;
+constexpr uint32_t LayoutRootPaneOffset = 0xC;
+constexpr uint32_t PaneParentOffset = 0xC;
+constexpr uint32_t PaneFlagsOffset = 0x44;
+constexpr uint32_t PaneGlobalAlphaOffset = 0x46;
+// MainShortCut_00 hands the reticle its count, and hides it when the bow has its own arrows
+constexpr uint32_t ShortCutArrowCountOffset = 0x1C10;
+constexpr uint32_t ShortCutBowArrowNameOffset = 0x1C1C;
+
+static Game::ArrowCount ReadArrowCount() {
+    if (!Screens::IsVisible(ScreenId::MainScreen_00)) {
+        return {};
+    }
+    const uint32_t reticle = Guest::Get<uint32_t>(Screens::GetAddress(ScreenId::MainScreen_00) + MainScreenArrowReticleOffset).getLE();
+    if (reticle == 0) {
+        return {};
+    }
+    // the same states sub_2FBCA20 counts as a shown pointer
+    const uint32_t state = Guest::Get<uint32_t>(reticle + ReticleStateOffset).getLE();
+    if (state != 1 && state != 3 && state != 5 && state != 7) {
+        return {};
+    }
+    const uint32_t layout = Guest::Get<uint32_t>(reticle + ReticleLayoutOffset).getLE();
+    const uint32_t rootPane = layout != 0 ? Guest::Get<uint32_t>(layout + LayoutRootPaneOffset).getLE() : 0;
+    if (rootPane == 0) {
+        return {};
+    }
+    uint32_t pane = rootPane;
+    for (uint32_t depth = 0; pane != 0 && depth < 16; depth++) {
+        if ((Guest::Get<uint8_t>(pane + PaneFlagsOffset).getLE() & 1) == 0) {
+            return {};
+        }
+        pane = Guest::Get<uint32_t>(pane + PaneParentOffset).getLE();
+    }
+
+    Game::ArrowCount arrowCount = {};
+    arrowCount.shown = true;
+    arrowCount.alpha = (float)Guest::Get<uint8_t>(rootPane + PaneGlobalAlphaOffset).getLE() / 255.0f;
+    if (const uint32_t invalidAnimator = Guest::Get<uint32_t>(reticle + ReticleInvalidAnimatorOffset).getLE(); invalidAnimator != 0) {
+        arrowCount.outOfArrows = Guest::Get<float>(invalidAnimator + AnimatorFrameOffset).getLE() > 0.0f;
+    }
+    if (const uint32_t shortCut = Screens::GetAddress(ScreenId::MainShortCut_00); shortCut != 0) {
+        arrowCount.count = (int32_t)Guest::Get<uint32_t>(shortCut + ShortCutArrowCountOffset).getLE();
+        const uint32_t bowArrowName = Guest::Get<uint32_t>(shortCut + ShortCutBowArrowNameOffset).getLE();
+        arrowCount.countShown = bowArrowName != 0 && Guest::Get<uint8_t>(bowArrowName).getLE() == 0;
+    }
+    return arrowCount;
+}
+
+Game::ArrowCount Game::GetArrowCount() {
+    return s_arrowCount.load(std::memory_order_relaxed);
+}
+
 static void PublishPresentation() {
+    s_arrowCount.store(ReadArrowCount(), std::memory_order_relaxed);
     Game::Presentation presentation = {};
     presentation.inGame = GameState::IsInGame();
     presentation.pauseMenuOpen = Screens::HasInstance(ScreenId::PauseMenuInfo_00);

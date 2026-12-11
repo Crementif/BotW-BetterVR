@@ -54,3 +54,26 @@ blr
 
 ; sead::Projection::cameraPosToScreenPos, so name labels and markers line up with the floating HUD panel
 0x030C1134 = ba import.coreinit.hook_PlaceScreenMarker
+
+; the bow reticle (Pa_ArrowPointer_00) is hidden, the arrow count is drawn next to the bow hand instead
+hideArrowReticle:
+lbz r11, 0x44(r30)
+lwz r12, 0x80(r30) ; pane name
+lis r0, 0x5061
+ori r0, r0, 0x5F41 ; "Pa_A"
+cmpw r12, r0
+bnelr
+lwz r12, 0x84(r30)
+lis r0, 0x7272
+ori r0, r0, 0x6F77 ; "rrow"
+cmpw r12, r0
+bnelr
+lwz r12, 0x88(r30)
+lis r0, 0x506F
+ori r0, r0, 0x696E ; "Poin"
+cmpw r12, r0
+bnelr
+li r11, 0
+blr
+
+0x03C4AB24 = bla hideArrowReticle ; nw::lyt::Pane::Draw, clearing the visible bit skips the pane and its children

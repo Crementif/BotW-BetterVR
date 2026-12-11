@@ -1128,6 +1128,9 @@ void RND_Renderer::ImGuiOverlay::DrawComfortPage(bool* changed) {
             DrawSetting(ICON_MS_BOW_ARC, "Bow Aiming Arc", [&]() {
                 DrawBowArcSlider(settings.bowArcOpacity, changed);
             });
+            DrawSetting(ICON_MS_ARROW_COUNT, "Arrow Counter Opacity", "Set to 0% to hide the number next to your bow hand.", [&]() {
+                DrawPercentSlider(settings.arrowCounterOpacity, 0.0f, 100.0f, 10.0f, changed);
+            });
             EndCard();
         }
     }
