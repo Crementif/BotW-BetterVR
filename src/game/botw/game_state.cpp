@@ -243,8 +243,24 @@ bool GameState::IsGameMenuOpen() {
     return GetOpenUiMenu() != 0;
 }
 
+// a pause that starts in gameplay keeps counting as fresh, the camera only updates again the frame after it ends
+static std::atomic_uint32_t s_framesSinceGameplayPause = UINT32_MAX;
+
+static void TrackGameplayPause() {
+    const uint32_t frames = s_framesSinceGameplayPause.load(std::memory_order_relaxed);
+    if (Guest::Get<uint32_t>(Root38ActiveReasonsAddress).getLE() != 0) {
+        if (frames == 0 || Camera::GetFramesSinceLastUpdate() <= 4)
+            s_framesSinceGameplayPause.store(0, std::memory_order_relaxed);
+    }
+    else if (frames != UINT32_MAX) {
+        s_framesSinceGameplayPause.store(frames + 1, std::memory_order_relaxed);
+    }
+}
+
+// menus set the pause word on the frame they open, the camera only goes stale a few frames later
 bool GameState::IsInGame() {
-    return Camera::GetFramesSinceLastUpdate() <= 4 && !Screens::HasInstance(ScreenId::PauseMenuInfo_00) && !IsSlateAppOpen();
+    const uint32_t staleFrames = std::min(Camera::GetFramesSinceLastUpdate(), s_framesSinceGameplayPause.load(std::memory_order_relaxed));
+    return Guest::Get<uint32_t>(Root38ActiveReasonsAddress).getLE() == 0 && staleFrames <= 4 && !Screens::HasInstance(ScreenId::PauseMenuInfo_00) && !IsSlateAppOpen();
 }
 
 bool GameState::IsShowingMenu() {
@@ -364,6 +380,7 @@ static void hook_UpdateSettings(PPCInterpreter_t* hCPU) {
     FlurryRush::OnGameFrame();
     Bow::OnGameFrame();
     LogScreenChanges();
+    TrackGameplayPause();
     PublishPresentation();
 
     LoadEventSettingsTable(hCPU->gpr[6]);

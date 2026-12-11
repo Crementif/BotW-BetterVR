@@ -948,7 +948,8 @@ std::vector<XrCompositionLayerQuad> RND_Renderer::Layer2D::FinishRendering(long 
     const bool isBowAiming = game.aimingItemHeld && inputState.shared.in_game;
 
     // full screens like menus, the map, the scope and the title screen open level in front of you and stay there
-    const bool isScreenShown = !game.inGame || game.pauseMenuOpen || game.flatCamera || game.blackBars || ImGuiMenus::g_isOpen;
+    // the quick menu pauses the game but stays with the gameplay HUD
+    const bool isScreenShown = (!game.inGame && !game.quickMenuOpen) || game.pauseMenuOpen || game.flatCamera || game.blackBars || ImGuiMenus::g_isOpen;
 
     // the pause menu blanks briefly between tabs, so only unlock after it stays closed
     constexpr uint32_t GAZE_UNLOCK_FRAMES = 5;
