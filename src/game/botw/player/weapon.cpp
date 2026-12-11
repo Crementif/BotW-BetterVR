@@ -6,6 +6,8 @@
 #include "game/botw/game_state.h"
 #include "rendering/haptics.h"
 #include "rendering/tracking.h"
+#include "game/botw/input/controls.h"
+#include "hand_aim.h"
 
 // in game frames, hook_ChangeWeaponMtx rebinds held weapons every frame
 static constexpr uint32_t HeldWeaponStaleFrames = 6;
@@ -403,6 +405,73 @@ static void RegrowReleasedCarry() {
 // ModelBindInfo::mtx, the offset BindActor_CalcMaybe (0x031253F0) puts the item at from the bone matrix
 static constexpr uint32_t ModelBindInfoMtxOffset = 0x3C;
 
+struct SlotPeek {
+    float amount = 0.0f;
+    int64_t lastAt = 0;
+};
+static std::array<SlotPeek, (size_t)Controls::StowedItem::Count> s_peeks = {};
+static int64_t s_shieldOnBackAt = 0;
+
+static float EasePeek(Controls::StowedItem item) {
+    SlotPeek& peek = s_peeks[(size_t)item];
+    const bool reaching = Controls::IsReachingFor(item);
+    const int64_t now = DropRequestTime();
+    const float dt = peek.lastAt == 0 ? 0.0f : std::clamp((float)(now - peek.lastAt) * 1e-9f, 0.0f, 0.1f);
+    peek.lastAt = now;
+    peek.amount = std::clamp(peek.amount + (reaching ? dt : -dt) / 0.15f, 0.0f, 1.0f);
+    return peek.amount * peek.amount * (3.0f - 2.0f * peek.amount);
+}
+
+// stowed items move in the player's frame (+X left, +Y up, +Z forward), turning around their own origin
+static void PeekStowedItem(uint32_t boneMtxPtr, float amount, const glm::vec3& localOffset, const glm::vec3& localAxis, float degrees, float scale) {
+    if (amount <= 0.0f || Player::GetMtxAddress() == 0)
+        return;
+    const glm::mat4 player = glm::mat4(Guest::Get<BEMatrix34>(Player::GetMtxAddress()).getLEMatrix());
+    const glm::mat3 playerRot = glm::mat3(glm::normalize(glm::vec3(player[0])), glm::normalize(glm::vec3(player[1])), glm::normalize(glm::vec3(player[2])));
+    const glm::mat4 item = glm::mat4(Guest::Get<BEMatrix34>(boneMtxPtr).getLEMatrix());
+    const glm::vec3 origin = glm::vec3(item[3]);
+    const glm::mat4 turn = glm::rotate(glm::identity<glm::mat4>(), glm::radians(degrees * amount), playerRot * localAxis);
+    const glm::mat4 grow = glm::scale(glm::identity<glm::mat4>(), glm::vec3(1.0f + (scale - 1.0f) * amount));
+    const glm::mat4 moved = glm::translate(glm::identity<glm::mat4>(), origin + playerRot * (localOffset * amount)) * turn * grow * glm::translate(glm::identity<glm::mat4>(), -origin) * item;
+    Guest::Set(boneMtxPtr, BEMatrix34{ glm::mat4x3(moved) });
+}
+
+// the slate hangs behind the hip, this carries it on the side of the left hip inside the grab zone and pulls it toward a hand that comes near
+static void CarrySlate(uint32_t boneMtxPtr, uint32_t bindInfo) {
+    if (Player::GetMtxAddress() == 0 || bindInfo == 0)
+        return;
+    const glm::mat4 player = glm::mat4(Guest::Get<BEMatrix34>(Player::GetMtxAddress()).getLEMatrix());
+    const glm::mat3 playerRot = glm::mat3(glm::normalize(glm::vec3(player[0])), glm::normalize(glm::vec3(player[1])), glm::normalize(glm::vec3(player[2])));
+    const glm::mat4 bind = glm::mat4(Guest::Get<BEMatrix34>(bindInfo + ModelBindInfoMtxOffset).getLEMatrix());
+    const glm::mat4 item = glm::mat4(Guest::Get<BEMatrix34>(boneMtxPtr).getLEMatrix()) * bind;
+    const float hangHeight = glm::dot(glm::vec3(item[3]) - glm::vec3(player[3]), playerRot[1]);
+    const glm::vec3 rest = glm::vec3(player[3]) + playerRot * glm::vec3(0.16f, hangHeight + 0.10f, 0.04f);
+
+    float pull = 0.0f;
+    glm::vec3 target = rest;
+    if (!GameState::IsThirdPerson()) {
+        const OpenXR::InputState inputs = Tracking::Hands();
+        for (OpenXR::EyeSide side : { OpenXR::EyeSide::LEFT, OpenXR::EyeSide::RIGHT }) {
+            glm::vec3 handPos = {};
+            glm::vec3 handForward = {};
+            if (!HandAim::TryGetControllerWorldPose(inputs, side, false, handPos, handForward))
+                continue;
+            const float closeness = 1.0f - glm::smoothstep(0.10f, 0.32f, glm::distance(handPos, rest));
+            if (closeness > pull) {
+                pull = closeness;
+                target = handPos;
+            }
+        }
+    }
+    pull = std::max(pull, EasePeek(Controls::StowedItem::Slate));
+
+    const glm::mat3 itemRot = glm::mat3(item);
+    const glm::mat3 tilt = glm::mat3(glm::rotate(glm::identity<glm::mat4>(), glm::radians(-25.0f), playerRot[2]));
+    glm::mat4 carried = glm::mat4(tilt * itemRot * (1.0f + 0.4f * pull));
+    carried[3] = glm::vec4(glm::mix(rest, target, 0.6f * pull), 1.0f);
+    Guest::Set(boneMtxPtr, BEMatrix34{ glm::mat4x3(carried * glm::inverse(bind)) });
+}
+
 static void hook_ChangeWeaponMtx(PPCInterpreter_t* hCPU) {
     BetterVRProfiler::Scope profile(BetterVRProfiler::Section::WeaponHandHook);
     hCPU->instructionPointer = hCPU->sprNew.LR;
@@ -421,6 +490,28 @@ static void hook_ChangeWeaponMtx(PPCInterpreter_t* hCPU) {
         return;
     const char* boneName = Guest::CString(boneNamePtr);
     const bool left = strcmp(boneName, "Weapon_L") == 0;
+    // the bow tips forward over the left shoulder as a hand reaches for it, and gives way to the shield while a grip held there will open shields
+    if (strcmp(boneName, "Pod_A") == 0) {
+        if (!GameState::IsThirdPerson()) {
+            const WeaponType type = Guest::Get<WeaponType>(actor + offsetof(Weapon, type)).getLE();
+            const float shield = EasePeek(Controls::StowedItem::Shield);
+            if (type == WeaponType::Shield) {
+                s_shieldOnBackAt = DropRequestTime();
+                PeekStowedItem(hCPU->gpr[5], shield, glm::vec3(0.10f, 0.14f, 0.14f), glm::vec3(1.0f, 0.0f, 0.0f), 35.0f, 1.0f);
+            }
+            else if (type == WeaponType::Bow) {
+                const bool shieldOnBack = DropRequestTime() - s_shieldOnBackAt < 200'000'000;
+                PeekStowedItem(hCPU->gpr[5], EasePeek(Controls::StowedItem::Bow) * (shieldOnBack ? 1.0f - shield : 1.0f), glm::vec3(0.10f, 0.12f, 0.14f), glm::vec3(1.0f, 0.0f, 0.0f), 35.0f, 1.0f);
+            }
+        }
+        return;
+    }
+    if (strcmp(boneName, "Pod_C") == 0) {
+        const auto podName = Guest::Get<sead::FixedSafeString40>(actor + offsetof(ActorWiiU, name));
+        if (std::string_view(podName.data, strnlen(podName.data, sizeof(podName.data))) == "Item_Conductor")
+            CarrySlate(hCPU->gpr[5], hCPU->gpr[31]);
+        return;
+    }
     if (!left && strcmp(boneName, "Weapon_R") != 0)
         return;
     const uint32_t side = left ? 0 : 1;

@@ -5,6 +5,7 @@
 #include "cemu/cemu_host.h"
 #include "game/botw/game_state.h"
 #include "game/botw/camera/camera.h"
+#include "game/botw/interface/guide_images.h"
 #include "game/botw/player/player.h"
 #include "game/botw/player/skeleton.h"
 #include "game/botw/player/weapon.h"
@@ -19,7 +20,10 @@ static ButtonState s_crouchScopeButton;
 static ButtonState s_runButton;
 static ButtonState s_runeButton;
 static ButtonState s_menuHoldButton;
-static std::array<ButtonState, 2> s_grabButtons;
+// a bit longer than the other buttons, so a grip over a slot doesn't open its menu by accident
+static constexpr int64_t GrabLongPressTime = 320'000'000;
+static constexpr float GrabDownAt = 0.51f;
+static std::array<ButtonState, 2> s_grabButtons = { ButtonState(GrabLongPressTime), ButtonState(GrabLongPressTime) };
 static std::array<ButtonState, 4> s_dpadButtons;
 
 enum DpadDirection : size_t { DpadUp, DpadRight, DpadDown, DpadLeft };
@@ -64,6 +68,9 @@ struct ControlState {
     int rightHandEquipChangeFrames = 0;
     int leftHandEquipChangeFrames = 0;
     EquipType lastEquipTypeHeld = EquipType::None;
+    bool bowWasOut = false;
+    bool meleeBeforeBow = false;
+    std::chrono::steady_clock::time_point meleeSeenAt;
     bool hasSomethingInLeftHand = false;
     bool hasSomethingInRightHand = false;
     bool isThrowableObjectHeld = false;
@@ -106,7 +113,7 @@ static void UpdateControlButtons(const OpenXR::InputState& inputs, bool overlayO
     s_runeButton.Update(gameplay && inputs.inGame.useRune_dpadMenu.isActive, inputs.inGame.useRune_dpadMenu.currentState, time);
     s_menuHoldButton.Update(!inputs.shared.in_game && !overlayOpen && inputs.inMenu.hold.isActive, inputs.inMenu.hold.currentState, time);
     for (size_t side = 0; side < s_grabButtons.size(); ++side)
-        s_grabButtons[side].Update(gameplay && inputs.inGame.grab[side].isActive, inputs.inGame.grab[side].currentState > 0.51f, time);
+        s_grabButtons[side].Update(gameplay && inputs.inGame.grab[side].isActive, inputs.inGame.grab[side].currentState > GrabDownAt, time);
     // a held direction keeps the quick menu it opened, so these carry over into the menu
     for (size_t i = 0; i < s_dpadButtons.size(); ++i)
         s_dpadButtons[i].Update(!overlayOpen && inputs.shared.dpad[i].isActive, inputs.shared.dpad[i].currentState, time);
@@ -354,8 +361,15 @@ static bool EquipFromBodySlot(PullSlot slot, uint32_t& buttonHold, ControlState&
     return true;
 }
 
+// the bow is a quick swap, so putting it back brings out the sword and shield it replaced
 static void ToggleBodySlotEquip(PullSlot slot, uint32_t& buttonHold, ControlState& state) {
-    if (!EquipFromBodySlot(slot, buttonHold, state))
+    if (EquipFromBodySlot(slot, buttonHold, state))
+        return;
+    if (slot == PullSlot::LeftShoulder && state.meleeBeforeBow) {
+        buttonHold |= VPAD_BUTTON_Y;
+        state.lastEquipTypeHeld = EquipType::Melee;
+    }
+    else
         buttonHold |= VPAD_BUTTON_B;
 }
 
@@ -546,6 +560,114 @@ static void EquipWeaponOnDpadMenuExit(uint32_t& buttonHold, ControlState& state,
 
     state.wasDpadMenuOpen = false;
     state.lastDpadMenuOpen = EquipType::None;
+}
+
+static void TrackMeleeBeforeBow(ControlState& state, const std::chrono::steady_clock::time_point& now) {
+    constexpr std::chrono::milliseconds MeleeMemory{ 1500 };
+    if (state.rightHandEquipType == EquipType::Melee)
+        state.meleeSeenAt = now;
+    const bool bowOut = state.leftHandEquipType == EquipType::Bow;
+    if (bowOut && !state.bowWasOut)
+        state.meleeBeforeBow = now - state.meleeSeenAt < MeleeMemory;
+    state.bowWasOut = bowOut;
+}
+
+static std::array<std::atomic<bool>, (size_t)Controls::StowedItem::Count> s_reaching = {};
+
+static void UpdateSlotReach(const ControlState& state, const HandGestureState& leftGesture, const HandGestureState& rightGesture) {
+    using Controls::StowedItem;
+    const bool leftShoulder = IsHandOverLeftShoulderSlot(leftGesture) || IsHandOverLeftShoulderSlot(rightGesture);
+    const bool leftWaist = IsHandOverLeftWaistSlot(leftGesture) || IsHandOverLeftWaistSlot(rightGesture);
+    s_reaching[(size_t)StowedItem::Bow] = state.inGame && leftShoulder && state.leftHandEquipType != EquipType::Bow;
+    s_reaching[(size_t)StowedItem::Slate] = state.inGame && leftWaist && state.leftHandEquipType != EquipType::SheikahSlate;
+    // with a sword out, holding the grip at the left shoulder opens shields instead of the bow
+    const bool holdingLeftShoulder = (IsHandOverLeftShoulderSlot(leftGesture) && s_grabButtons[0].IsDown()) || (IsHandOverLeftShoulderSlot(rightGesture) && s_grabButtons[1].IsDown());
+    s_reaching[(size_t)StowedItem::Shield] = state.inGame && holdingLeftShoulder && state.rightHandEquipType == EquipType::Melee && !state.dpadMenuOpenRequested;
+}
+
+bool Controls::IsReachingFor(StowedItem item) {
+    return s_reaching[(size_t)item];
+}
+
+static std::mutex s_guideHoldsMutex;
+static Game::GuideLive s_guideLive = {};
+
+// what a long grip over the slot under the hand opens, matching OpenDpadMenuBodySlots and the drop slot
+static uint8_t GuideHoldImage(const OpenXR::InputState& inputs, const ControlState& state, size_t side, const HandGestureState& gesture) {
+    if (state.dpadMenuOpenRequested || state.rightHandEquipType == EquipType::MagnetGlove)
+        return GuideImages::None;
+    if (IsHandOverRightShoulderSlot(gesture))
+        return state.leftHandEquipType == EquipType::Bow ? GuideImages::EquippedArrow : GuideImages::EquippedWeapon;
+    if (IsHandOverLeftShoulderSlot(gesture))
+        return state.rightHandEquipType == EquipType::Melee ? GuideImages::EquippedShield : GuideImages::EquippedBow;
+    if (IsHandOverLeftWaistSlot(gesture))
+        return IsHandSettledAtWaist(inputs, side) ? GuideImages::Slate : GuideImages::None;
+    if (IsHandOverRightWaistSlot(gesture)) {
+        const EquipType held = side == 0 ? state.leftHandEquipType : state.rightHandEquipType;
+        return held != EquipType::None ? GuideImages::Throw : GuideImages::None;
+    }
+    return GuideImages::None;
+}
+
+static std::array<uint8_t, 2> StackedImages(uint8_t image) {
+    switch (image) {
+        case GuideImages::EquippedWeapon: return { GuideImages::StackedWeapon1, GuideImages::StackedWeapon2 };
+        case GuideImages::EquippedBow: return { GuideImages::StackedBow1, GuideImages::StackedBow2 };
+        case GuideImages::EquippedArrow: return { GuideImages::StackedArrow1, GuideImages::StackedArrow2 };
+        case GuideImages::EquippedShield: return { GuideImages::StackedShield1, GuideImages::StackedShield2 };
+        case GuideImages::Slate: return { GuideImages::Magnesis, GuideImages::Stasis };
+        default: return { GuideImages::None, GuideImages::None };
+    }
+}
+
+static uint8_t HeldImage(EquipType type) {
+    switch (type) {
+        case EquipType::Melee: return GuideImages::EquippedWeapon;
+        case EquipType::Bow: return GuideImages::EquippedBow;
+        case EquipType::Shield: return GuideImages::EquippedShield;
+        case EquipType::SheikahSlate: return GuideImages::Slate;
+        default: return GuideImages::None;
+    }
+}
+
+// runs before the hands handle their grips, which cancel the button once a long press opened something
+static void UpdateGuideHolds(const OpenXR::InputState& inputs, const ControlState& state, const HandGestureState& leftGesture, const HandGestureState& rightGesture, bool suppressGrabActions) {
+    const std::array<const HandGestureState*, 2> gestures = { &leftGesture, &rightGesture };
+    std::scoped_lock lock(s_guideHoldsMutex);
+    // squeezing the grip up to where it clicks fills the first bit of the ring
+    constexpr float SqueezeShare = 0.05f;
+    constexpr float SqueezeShownFrom = 0.15f;
+    for (size_t side = 0; side < gestures.size(); side++) {
+        const ButtonState& grab = s_grabButtons[side];
+        Game::GuideHold& hold = s_guideLive.holds[side];
+        const uint8_t image = suppressGrabActions ? (uint8_t)GuideImages::None : GuideHoldImage(inputs, state, side, *gestures[side]);
+        const float squeeze = inputs.inGame.grab[side].isActive ? inputs.inGame.grab[side].currentState : 0.0f;
+        const bool squeezing = !grab.IsDown() && !grab.IsBlocked() && squeeze > SqueezeShownFrom;
+        if (image != GuideImages::None && (grab.IsDown() || squeezing)) {
+            hold.active = !grab.IsLongHeld();
+            hold.progress = grab.IsDown() ? SqueezeShare + (1.0f - SqueezeShare) * grab.HoldProgress() : SqueezeShare * std::min(1.0f, squeeze / GrabDownAt);
+            hold.image = image;
+            hold.stack = StackedImages(image);
+            if (IsHandOverLeftShoulderSlot(*gestures[side]))
+                hold.skipped = image == GuideImages::EquippedShield ? GuideImages::EquippedBow : GuideImages::EquippedShield;
+            else if (IsHandOverRightShoulderSlot(*gestures[side]))
+                hold.skipped = image == GuideImages::EquippedArrow ? GuideImages::EquippedWeapon : GuideImages::EquippedArrow;
+            else
+                hold.skipped = GuideImages::None;
+            if (grab.lastEvent == ButtonState::Event::LongPress)
+                hold.completions++;
+        }
+        else
+            hold.active = false;
+    }
+    s_guideLive.held = { HeldImage(state.leftHandEquipType), HeldImage(state.rightHandEquipType) };
+    s_guideLive.bowDrawn = state.leftHandEquipType == EquipType::Bow;
+    s_guideLive.weaponInHand = state.rightHandEquipType == EquipType::Melee;
+}
+
+Game::GuideLive Controls::GetGuideLive() {
+    std::scoped_lock lock(s_guideHoldsMutex);
+    return s_guideLive;
 }
 
 // Input handling functions
@@ -752,7 +874,7 @@ static void ProcessRightHandInGameInput(
         }
         return;
     }
-    
+
     if (isCurrentGrabPressed) {
         if (EquipFromBodySlot(s_pullSlots[1], buttonHold, state))
             Haptics::Play(rightRumbleFall);
@@ -1095,13 +1217,16 @@ static Game::Guide BuildGuide(GuideContext context) {
     Game::Guide guide = {};
     auto& cards = guide.cards;
     if (context == GuideContext::OnFoot) {
-        cards[0] = { ICON_MS_BOW_ARC, "Bow", nullptr, place(0.40f * leftSide, 0.02f, 0.36f), place(0.17f * leftSide, -0.12f, -0.10f), 0.09f };
-        cards[1] = { ICON_MS_SWORDS, "Weapon", nullptr, place(-0.40f * leftSide, 0.02f, 0.36f), place(-0.17f * leftSide, -0.12f, -0.10f), 0.09f };
-        cards[2] = { ICON_MS_TABLET_ANDROID, "Runes", nullptr, place(0.36f * leftSide, -0.36f, 0.42f), place(0.24f * leftSide, -0.62f, -0.02f), 0.10f };
-        cards[3] = { ICON_MS_DOWNLOAD, "Drop", "Hold grip", place(-0.36f * leftSide, -0.36f, 0.42f), place(-0.24f * leftSide, -0.62f, -0.02f), 0.10f };
-        cards[4] = { ICON_MS_SPORTS, "Whistle", "Both grips", place(0.0f, -0.24f, 0.44f), place(0.0f, -0.10f, 0.09f), 0.06f };
-        cards[5] = { nullptr, nullptr, "Grip to equip, hold for menu", place(0.0f, 0.14f, 0.50f), {}, 0.0f };
-        guide.count = 6;
+        cards[0] = { ICON_MS_BOW_ARC, { GuideImages::EquippedBow }, "Bow", nullptr, place(0.40f * leftSide, 0.08f, 0.36f), place(0.17f * leftSide, -0.12f, -0.10f), 0.09f, -1, Game::GuideWhen::NoWeaponInHand, true, true };
+        cards[1] = { ICON_MS_SWORDS, { GuideImages::EquippedWeapon }, "Weapon", nullptr, place(-0.40f * leftSide, 0.08f, 0.36f), place(-0.17f * leftSide, -0.12f, -0.10f), 0.09f, -1, Game::GuideWhen::NoBowDrawn, true, true };
+        cards[2] = { ICON_MS_TABLET_ANDROID, { GuideImages::RemoteBomb, GuideImages::Magnesis, GuideImages::Stasis, GuideImages::Cryonis }, "Runes", nullptr, place(0.36f * leftSide, -0.36f, 0.42f), place(0.24f * leftSide, -0.62f, -0.02f), 0.10f };
+        cards[3] = { ICON_MS_DOWNLOAD, { GuideImages::Throw }, "Drop", "Hold grip", place(-0.36f * leftSide, -0.36f, 0.42f), place(-0.24f * leftSide, -0.62f, -0.02f), 0.10f };
+        cards[4] = { ICON_MS_SPORTS, { GuideImages::Whistle }, "Whistle", "Both grips", place(0.0f, -0.20f, 0.44f), place(0.0f, -0.10f, 0.09f), 0.06f };
+        cards[4].showZone = false;
+        cards[5] = { nullptr, {}, nullptr, "Grip to equip, hold for menu", place(0.0f, 0.14f, 0.50f), {}, 0.0f };
+        cards[6] = { ICON_MS_SHIELD, { GuideImages::EquippedShield }, "Shield", nullptr, place(0.40f * leftSide, -0.04f, 0.36f), place(0.17f * leftSide, -0.12f, -0.10f), 0.09f, -1, Game::GuideWhen::WeaponInHand, true, true };
+        cards[7] = { ICON_MS_BOW_ARC, { GuideImages::EquippedArrow }, "Arrows", nullptr, place(-0.40f * leftSide, -0.04f, 0.36f), place(-0.17f * leftSide, -0.12f, -0.10f), 0.09f, -1, Game::GuideWhen::BowDrawn, true, true };
+        guide.count = 8;
     }
     return guide;
 }
@@ -1418,6 +1543,9 @@ static void ProcessGameplayInput(uint32_t& buttonHold, OpenXR::InputState& input
     }
     
     const bool suppressGrabActionsForTwoHandGrip = Skeleton::IsTwoHandGripActive() || Skeleton::TwoHandGripConsumesGrabInput() || state.handThrowCarrying;
+    TrackMeleeBeforeBow(state, now);
+    UpdateSlotReach(state, leftGesture, rightGesture);
+    UpdateGuideHolds(inputs, state, leftGesture, rightGesture, suppressGrabActionsForTwoHandGrip);
     ProcessLeftHandInGameInput(buttonHold, inputs, state, leftGesture, rightStickSource, now, dt, suppressGrabActionsForTwoHandGrip);
     ProcessRightHandInGameInput(buttonHold, inputs, state, rightGesture, rightStickSource, now, suppressGrabActionsForTwoHandGrip);
     const bool bothGripInputsReleased = inputs.inGame.grab[OpenXR::EyeSide::LEFT].currentState <= Weapons::TwoHandGripButtonThreshold && inputs.inGame.grab[OpenXR::EyeSide::RIGHT].currentState <= Weapons::TwoHandGripButtonThreshold;

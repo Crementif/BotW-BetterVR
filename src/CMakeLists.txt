@@ -94,6 +94,8 @@ add_library(BetterVR STATIC
     game/botw/input/openxr_motion_bridge.h
     game/botw/interface/interface_hooks.h
     game/botw/interface/interface_hooks.cpp
+    game/botw/interface/guide_images.h
+    game/botw/interface/guide_images.cpp
     game/botw/debug/debug_hooks.h
     game/botw/debug/debug_hooks.cpp
     game/botw/debug/entity_debugger.h

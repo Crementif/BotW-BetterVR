@@ -2,6 +2,11 @@
 moduleMatches = 0x6267BFD0
 .origin = codecave
 
+
+
+
+
+
 	.align 4
 gpuWriteWordsLE:
 _ab8a815a3d735ad3_Lfunc_begin0:
@@ -435,38 +440,299 @@ _ab8a815a3d735ad3_LBB8_2:
 _ab8a815a3d735ad3_Lfunc_end8:
 
 	.align 4
-hook_emitCaptureEvents3D:
+vrLoadLayoutCommonArchive:
 _ab8a815a3d735ad3_Lfunc_begin9:
+	mflr r0
+	stwu r1, -128(r1)
+	stw r0, 132(r1)
+	stw r30, 120(r1)
+	mr	r30, r4
+	lis r4, 863
+	ori r4, r4, 35284
+	mtctr r4
+	mr	r4, r30
+	stw r17, 68(r1)
+	stw r18, 72(r1)
+	stw r19, 76(r1)
+	stw r20, 80(r1)
+	stw r21, 84(r1)
+	stw r22, 88(r1)
+	stw r23, 92(r1)
+	stw r24, 96(r1)
+	stw r25, 100(r1)
+	stw r26, 104(r1)
+	stw r27, 108(r1)
+	stw r28, 112(r1)
+	stw r29, 116(r1)
+	bctrl
+	lis r25, _ab8a815a3d735ad3_ZL15sGuideIconsSent@ha
+	lbz r3, _ab8a815a3d735ad3_ZL15sGuideIconsSent@l(r25)
+	cmplwi	r3, 0
+	bne	cr0, _ab8a815a3d735ad3_LBB9_32
+	lis r3, 4166
+	lis r4, 0
+	ori r29, r3, 51308
+	ori r3, r4, 59360
+	lwzx r3, r29, r3
+	cmplwi	r3, 0
+	beq	cr0, _ab8a815a3d735ad3_LBB9_21
+	lwz r3, 32(r3)
+	cmplwi	r3, 0
+	beq	cr0, _ab8a815a3d735ad3_LBB9_21
+	lwz r5, 4(r3)
+	cmplwi	r5, 0
+	beq	cr0, _ab8a815a3d735ad3_LBB9_21
+	cmplw	r5, r3
+	beq	cr0, _ab8a815a3d735ad3_LBB9_21
+	lis r4, _ab8a815a3d735ad3_L__ModuleStringPool@ha
+	addi r4, r4, _ab8a815a3d735ad3_L__ModuleStringPool@l
+	li r6, 7
+	addi r7, r4, 20
+	addi r8, r4, 19
+	addi r9, r4, 26
+_ab8a815a3d735ad3_LBB9_6:
+	lwz r4, 88(r5)
+	cmplwi	r4, 0
+	beq	cr0, _ab8a815a3d735ad3_LBB9_18
+	addi r11, r5, 24
+	cmplw	r11, r7
+	beq	cr0, _ab8a815a3d735ad3_LBB9_20
+	cmplwi	r11, 0
+	beq	cr0, _ab8a815a3d735ad3_LBB9_18
+	lbz r12, 24(r5)
+	li r10, 0
+	cmplwi	r12, 0
+	beq	cr0, _ab8a815a3d735ad3_LBB9_15
+	mr	r28, r8
+	mr	r27, r8
+	mtctr r6
+_ab8a815a3d735ad3_LBB9_11:
+	bdz _ab8a815a3d735ad3_LBB9_16
+	lbz r0, 1(r27)
+	clrlwi	r12, r12, 24
+	addi r27, r27, 1
+	cmplw	r12, r0
+	bne	cr0, _ab8a815a3d735ad3_LBB9_18
+	lbz r12, 1(r11)
+	addi r11, r11, 1
+	addi r28, r28, 1
+	cmplwi	r12, 0
+	bne	cr0, _ab8a815a3d735ad3_LBB9_11
+	addi r11, r28, 1
+	b _ab8a815a3d735ad3_LBB9_17
+_ab8a815a3d735ad3_LBB9_15:
+	mr	r11, r7
+	b _ab8a815a3d735ad3_LBB9_17
+_ab8a815a3d735ad3_LBB9_16:
+	mr	r11, r9
+	mr	r10, r12
+_ab8a815a3d735ad3_LBB9_17:
+	lbz r11, 0(r11)
+	clrlwi	r10, r10, 24
+	cmplw	r10, r11
+	beq	cr0, _ab8a815a3d735ad3_LBB9_20
+_ab8a815a3d735ad3_LBB9_18:
+	lwz r5, 4(r5)
+	cmplwi	r5, 0
+	beq	cr0, _ab8a815a3d735ad3_LBB9_21
+	cmplw	r5, r3
+	bne	cr0, _ab8a815a3d735ad3_LBB9_6
+	b _ab8a815a3d735ad3_LBB9_21
+_ab8a815a3d735ad3_LBB9_20:
+	lwz r5, 8(r4)
+	lis r3, _ab8a815a3d735ad3_L__ModuleStringPool@ha
+	addi r3, r3, _ab8a815a3d735ad3_L__ModuleStringPool@l
+	addi r3, r3, 27
+	bl import.coreinit.hook_GuideIconFile
+_ab8a815a3d735ad3_LBB9_21:
+	lwz r3, 0(r29)
+	cmplwi	r3, 0
+	beq	cr0, _ab8a815a3d735ad3_LBB9_31
+	lwz r29, 32(r3)
+	cmplwi	r29, 0
+	beq	cr0, _ab8a815a3d735ad3_LBB9_31
+	lis r3, 776
+	ori r21, r3, 59092
+	lis r4, _ab8a815a3d735ad3_ZL15kGuideIconFiles@ha
+	lis r5, 4134
+	addi r3, r21, -31296
+	li r24, 0
+	addi r23, r1, 19
+	li r22, 48
+	addi r28, r1, 20
+	addi r20, r4, _ab8a815a3d735ad3_ZL15kGuideIconFiles@l
+	ori r19, r5, 14608
+	addis r18, r3, 1
+	li r17, 0
+_ab8a815a3d735ad3_LBB9_24:
+	mr	r3, r23
+	mtctr r22
+_ab8a815a3d735ad3_LBB9_25:
+	stbu r24, 1(r3)
+	bdnz _ab8a815a3d735ad3_LBB9_25
+	slwi r3, r17, 2
+	lwzx r27, r20, r3
+	mtctr r18
+	mr	r3, r29
+	mr	r4, r28
+	stw r19, 24(r1)
+	stw r27, 20(r1)
+	stw r30, 36(r1)
+	bctrl
+	cmplwi	r3, 0
+	beq	cr0, _ab8a815a3d735ad3_LBB9_29
+	lwz r5, 56(r1)
+	mr	r26, r3
+	mr	r3, r27
+	mr	r4, r26
+	bl import.coreinit.hook_GuideIconFile
+	lwz r3, 64(r1)
+	cmplwi	r3, 0
+	beq	cr0, _ab8a815a3d735ad3_LBB9_30
+	mtctr r21
+	mr	r3, r26
+	bctrl
+	b _ab8a815a3d735ad3_LBB9_30
+_ab8a815a3d735ad3_LBB9_29:
+	mr	r3, r27
+	li r4, 0
+	li r5, 0
+	bl import.coreinit.hook_GuideIconFile
+_ab8a815a3d735ad3_LBB9_30:
+	addi r17, r17, 1
+	cmplwi	r17, 6
+	bne	cr0, _ab8a815a3d735ad3_LBB9_24
+_ab8a815a3d735ad3_LBB9_31:
+	li r3, 0
+	li r4, 0
+	li r5, 0
+	bl import.coreinit.hook_GuideIconFile
+_ab8a815a3d735ad3_LBB9_32:
+	li r3, 1
+	stb r3, _ab8a815a3d735ad3_ZL15sGuideIconsSent@l(r25)
+	lwz r30, 120(r1)
+	lwz r29, 116(r1)
+	lwz r28, 112(r1)
+	lwz r27, 108(r1)
+	lwz r26, 104(r1)
+	lwz r25, 100(r1)
+	lwz r24, 96(r1)
+	lwz r23, 92(r1)
+	lwz r22, 88(r1)
+	lwz r21, 84(r1)
+	lwz r20, 80(r1)
+	lwz r19, 76(r1)
+	lwz r18, 72(r1)
+	lwz r17, 68(r1)
+	lwz r0, 132(r1)
+	addi r1, r1, 128
+	mtlr r0
+	blr
+_ab8a815a3d735ad3_Lfunc_end9:
+
+	.align 4
+vrGuideIconsPostCalc:
+_ab8a815a3d735ad3_Lfunc_begin10:
+	mflr r0
+	stwu r1, -64(r1)
+	lis r4, 673
+	ori r4, r4, 28800
+	mtctr r4
+	stw r0, 68(r1)
+	bctrl
+	lis r3, _ab8a815a3d735ad3_ZL13sItemIconPath@ha
+	addi r3, r3, _ab8a815a3d735ad3_ZL13sItemIconPath@l
+	li r4, 128
+	bl import.coreinit.hook_GuideIconRequest
+	cmplwi	r3, 0
+	beq	cr0, _ab8a815a3d735ad3_LBB10_10
+	li r4, 48
+	addi r3, r1, 15
+	mtctr r4
+	li r4, 0
+_ab8a815a3d735ad3_LBB10_2:
+	stbu r4, 1(r3)
+	bdnz _ab8a815a3d735ad3_LBB10_2
+	lis r3, 4167
+	lwz r3, -14228(r3)
+	li r4, 0
+	cmplwi	r3, 0
+	beq	cr0, _ab8a815a3d735ad3_LBB10_6
+	lwz r3, 32(r3)
+	cmplwi	r3, 0
+	beq	cr0, _ab8a815a3d735ad3_LBB10_6
+	lis r4, _ab8a815a3d735ad3_ZL13sItemIconPath@ha
+	addi r4, r4, _ab8a815a3d735ad3_ZL13sItemIconPath@l
+	stw r4, 16(r1)
+	lis r4, 4134
+	ori r4, r4, 14608
+	stw r4, 20(r1)
+	lis r4, _ab8a815a3d735ad3_ZL15sItemIconBuffer@ha
+	addi r4, r4, _ab8a815a3d735ad3_ZL15sItemIconBuffer@l
+	stw r4, 24(r1)
+	lis r4, 0
+	ori r4, r4, 32768
+	stw r4, 28(r1)
+	li r4, 1
+	stb r4, 49(r1)
+	lis r4, 777
+	ori r5, r4, 27796
+	addi r4, r1, 16
+	mtctr r5
+	bctrl
+	mr	r4, r3
+_ab8a815a3d735ad3_LBB10_6:
+	lwz r3, 52(r1)
+	cmplwi	r4, 0
+	bc 12, eq, _ab8a815a3d735ad3_LBB10_8
+	ori r5, r3, 0
+	b _ab8a815a3d735ad3_LBB10_9
+_ab8a815a3d735ad3_LBB10_8:
+	li	r5, 0
+_ab8a815a3d735ad3_LBB10_9:
+	lis r3, _ab8a815a3d735ad3_ZL13sItemIconPath@ha
+	addi r3, r3, _ab8a815a3d735ad3_ZL13sItemIconPath@l
+	bl import.coreinit.hook_GuideIconFile
+_ab8a815a3d735ad3_LBB10_10:
+	lwz r0, 68(r1)
+	addi r1, r1, 64
+	mtlr r0
+	blr
+_ab8a815a3d735ad3_Lfunc_end10:
+
+	.align 4
+hook_emitCaptureEvents3D:
+_ab8a815a3d735ad3_Lfunc_begin11:
 	mflr r0
 	stwu r1, -32(r1)
 	cmplwi	r3, 0
 	stw r0, 36(r1)
 	stw r30, 24(r1)
-	beq	cr0, _ab8a815a3d735ad3_LBB9_9
+	beq	cr0, _ab8a815a3d735ad3_LBB11_9
 	lwz r5, 60(r3)
 	lwz r4, 28(r3)
 	cmplwi	r5, 0
 	cmplwi cr1, r4, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB9_3
+	beq	cr0, _ab8a815a3d735ad3_LBB11_3
 	lis r6, _ab8a815a3d735ad3_ZZ24hook_emitCaptureEvents3DE18sWorldRenderBuffer@ha
 	stw r3, _ab8a815a3d735ad3_ZZ24hook_emitCaptureEvents3DE18sWorldRenderBuffer@l(r6)
-	bne	cr1, _ab8a815a3d735ad3_LBB9_5
-	b _ab8a815a3d735ad3_LBB9_9
-_ab8a815a3d735ad3_LBB9_3:
-	beq	cr1, _ab8a815a3d735ad3_LBB9_9
+	bne	cr1, _ab8a815a3d735ad3_LBB11_5
+	b _ab8a815a3d735ad3_LBB11_9
+_ab8a815a3d735ad3_LBB11_3:
+	beq	cr1, _ab8a815a3d735ad3_LBB11_9
 	lis r6, _ab8a815a3d735ad3_ZZ24hook_emitCaptureEvents3DE18sWorldRenderBuffer@ha
 	lwz r6, _ab8a815a3d735ad3_ZZ24hook_emitCaptureEvents3DE18sWorldRenderBuffer@l(r6)
 	cmplw cr1, r6, r3
-	bne	cr1, _ab8a815a3d735ad3_LBB9_9
-_ab8a815a3d735ad3_LBB9_5:
+	bne	cr1, _ab8a815a3d735ad3_LBB11_9
+_ab8a815a3d735ad3_LBB11_5:
 	addi r3, r3, 2052
 	lis r6, sRecordedScene3D@ha
-	bc 12, eq, _ab8a815a3d735ad3_LBB9_7
+	bc 12, eq, _ab8a815a3d735ad3_LBB11_7
 	ori r30, r5, 0
-	b _ab8a815a3d735ad3_LBB9_8
-_ab8a815a3d735ad3_LBB9_7:
+	b _ab8a815a3d735ad3_LBB11_8
+_ab8a815a3d735ad3_LBB11_7:
 	addi r30, r3, 0
-_ab8a815a3d735ad3_LBB9_8:
+_ab8a815a3d735ad3_LBB11_8:
 	li r3, 1
 	addi r5, r4, 188
 	li r4, 1
@@ -484,39 +750,39 @@ _ab8a815a3d735ad3_LBB9_8:
 	li r4, 8
 	stw r30, 20(r1)
 	bl import.gx2.GX2CopyDisplayList
-_ab8a815a3d735ad3_LBB9_9:
+_ab8a815a3d735ad3_LBB11_9:
 	lwz r30, 24(r1)
 	lwz r0, 36(r1)
 	addi r1, r1, 32
 	mtlr r0
 	blr
-_ab8a815a3d735ad3_Lfunc_end9:
+_ab8a815a3d735ad3_Lfunc_end11:
 
 	.align 4
 hook_emitCaptureEvent2D:
-_ab8a815a3d735ad3_Lfunc_begin10:
+_ab8a815a3d735ad3_Lfunc_begin12:
 	mflr r0
 	stwu r1, -16(r1)
 	cmplwi	r3, 0
 	stw r0, 20(r1)
-	beq	cr0, _ab8a815a3d735ad3_LBB10_3
+	beq	cr0, _ab8a815a3d735ad3_LBB12_3
 	lwz r3, 28(r3)
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB10_3
+	beq	cr0, _ab8a815a3d735ad3_LBB12_3
 	addi r5, r3, 188
 	li r3, 3
 	li r4, 1
 	bl _ab8a815a3d735ad3_ZL13emitHostEventjjj
-_ab8a815a3d735ad3_LBB10_3:
+_ab8a815a3d735ad3_LBB12_3:
 	lwz r0, 20(r1)
 	addi r1, r1, 16
 	mtlr r0
 	blr
-_ab8a815a3d735ad3_Lfunc_end10:
+_ab8a815a3d735ad3_Lfunc_end12:
 
 	.align 4
 _ab8a815a3d735ad3_ZL13emitHostEventjjj:
-_ab8a815a3d735ad3_Lfunc_begin11:
+_ab8a815a3d735ad3_Lfunc_begin13:
 	mflr r0
 	stwu r1, -80(r1)
 	stw r0, 84(r1)
@@ -550,11 +816,11 @@ _ab8a815a3d735ad3_Lfunc_begin11:
 	stw r4, 60(r1)
 	addi r4, r3, 7
 	rlwinm r4, r4, 0, 0, 28
-	bc 12, eq, _ab8a815a3d735ad3_LBB11_1
-	b _ab8a815a3d735ad3_LBB11_2
-_ab8a815a3d735ad3_LBB11_1:
+	bc 12, eq, _ab8a815a3d735ad3_LBB13_1
+	b _ab8a815a3d735ad3_LBB13_2
+_ab8a815a3d735ad3_LBB13_1:
 	addi r3, r4, 0
-_ab8a815a3d735ad3_LBB11_2:
+_ab8a815a3d735ad3_LBB13_2:
 	li r4, 56
 	stw r3, 56(r1)
 	addi r3, r1, 12
@@ -566,20 +832,20 @@ _ab8a815a3d735ad3_LBB11_2:
 	addi r1, r1, 80
 	mtlr r0
 	blr
-_ab8a815a3d735ad3_Lfunc_end11:
+_ab8a815a3d735ad3_Lfunc_end13:
 
 	.align 4
-_ab8a815a3d735ad3_LCPI12_0:
+_ab8a815a3d735ad3_LCPI14_0:
 	.int	0xbb03126f
-_ab8a815a3d735ad3_LCPI12_1:
+_ab8a815a3d735ad3_LCPI14_1:
 	.int	0x3b03126f
 	.align 4
-_ab8a815a3d735ad3_LCPI12_2:
+_ab8a815a3d735ad3_LCPI14_2:
 	.int	0x3b03126f
 	.int	0x3d4ccccd
 	.align 4
 hook_captureEnvViewRows:
-_ab8a815a3d735ad3_Lfunc_begin12:
+_ab8a815a3d735ad3_Lfunc_begin14:
 	mflr r0
 	stwu r1, -128(r1)
 	cmplwi	r6, 0
@@ -597,63 +863,63 @@ _ab8a815a3d735ad3_Lfunc_begin12:
 	stw r30, 104(r1)
 	stfd f30, 112(r1)
 	stfd f31, 120(r1)
-	beq	cr0, _ab8a815a3d735ad3_LBB12_37
+	beq	cr0, _ab8a815a3d735ad3_LBB14_37
 	cmplwi	r4, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB12_37
+	beq	cr0, _ab8a815a3d735ad3_LBB14_37
 	mr	r30, r3
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB12_37
+	beq	cr0, _ab8a815a3d735ad3_LBB14_37
 	cmplwi	r5, 34
-	bne	cr0, _ab8a815a3d735ad3_LBB12_37
+	bne	cr0, _ab8a815a3d735ad3_LBB14_37
 	lis r3, _ab8a815a3d735ad3_ZL14s_envViewCount@ha
 	lwz r3, _ab8a815a3d735ad3_ZL14s_envViewCount@l(r3)
 	mr	r29, r6
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB12_11
+	beq	cr0, _ab8a815a3d735ad3_LBB14_11
 	cmplwi	r3, 8
 	li r4, 8
-	bc 12, lt, _ab8a815a3d735ad3_LBB12_7
+	bc 12, lt, _ab8a815a3d735ad3_LBB14_7
 	ori r3, r4, 0
-	b _ab8a815a3d735ad3_LBB12_7
-_ab8a815a3d735ad3_LBB12_7:
+	b _ab8a815a3d735ad3_LBB14_7
+_ab8a815a3d735ad3_LBB14_7:
 	lis r4, s_envViewBlocks@ha
 	addi r4, r4, s_envViewBlocks@l
 	mtctr r3
 	addi r3, r4, -64
 	li r4, 0
-_ab8a815a3d735ad3_LBB12_8:
+_ab8a815a3d735ad3_LBB14_8:
 	lwzu r5, 64(r3)
 	cmplw	r5, r30
-	bne	cr0, _ab8a815a3d735ad3_LBB12_10
+	bne	cr0, _ab8a815a3d735ad3_LBB14_10
 	stw r4, 56(r3)
-_ab8a815a3d735ad3_LBB12_10:
-	bdnz _ab8a815a3d735ad3_LBB12_8
-_ab8a815a3d735ad3_LBB12_11:
+_ab8a815a3d735ad3_LBB14_10:
+	bdnz _ab8a815a3d735ad3_LBB14_8
+_ab8a815a3d735ad3_LBB14_11:
 	lis r3, sModelRenderContextPtr@ha
 	lwz r3, sModelRenderContextPtr@l(r3)
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB12_37
+	beq	cr0, _ab8a815a3d735ad3_LBB14_37
 	lwz r3, 12(r3)
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB12_37
+	beq	cr0, _ab8a815a3d735ad3_LBB14_37
 	lis r4, gVRSharedMemory@ha
 	addi r4, r4, gVRSharedMemory@l
 	lwz r4, 288(r4)
 	li r26, 0
 	cmplwi	r4, 1
-	bne	cr0, _ab8a815a3d735ad3_LBB12_19
+	bne	cr0, _ab8a815a3d735ad3_LBB14_19
 	lis r4, 4167
 	lwz r4, -3032(r4)
 	cmplwi	r4, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB12_19
+	beq	cr0, _ab8a815a3d735ad3_LBB14_19
 	lbz r5, 3098(r4)
 	cmplwi	r5, 7
-	bgt	cr0, _ab8a815a3d735ad3_LBB12_19
+	bgt	cr0, _ab8a815a3d735ad3_LBB14_19
 	li r6, 1
 	slw r5, r6, r5
 	andi. r5, r5, 200
 	cmplwi	r5, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB12_19
+	beq	cr0, _ab8a815a3d735ad3_LBB14_19
 	lbz r4, 9(r4)
 	addi r5, r3, 17512
 	clrlwi	r4, r4, 24
@@ -661,45 +927,45 @@ _ab8a815a3d735ad3_LBB12_11:
 	cntlzw	r6, r6
 	cmplwi	r4, 22
 	srwi r26, r6, 5
-	bc 12, eq, _ab8a815a3d735ad3_LBB12_18
-	b _ab8a815a3d735ad3_LBB12_19
-_ab8a815a3d735ad3_LBB12_18:
+	bc 12, eq, _ab8a815a3d735ad3_LBB14_18
+	b _ab8a815a3d735ad3_LBB14_19
+_ab8a815a3d735ad3_LBB14_18:
 	addi r3, r5, 0
-_ab8a815a3d735ad3_LBB12_19:
+_ab8a815a3d735ad3_LBB14_19:
 	addi r27, r3, 96
 	mr	r3, r27
 	bl _ab8a815a3d735ad3_ZL13isViewToWorldPKf
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB12_37
+	beq	cr0, _ab8a815a3d735ad3_LBB14_37
 	lis r3, gameMTXInverse@ha
 	lwz r3, gameMTXInverse@l(r3)
 	addi r4, r1, 16
 	mtctr r3
 	mr	r3, r27
 	bctrl
-	lis r3, _ab8a815a3d735ad3_LCPI12_0@ha
-	lis r4, _ab8a815a3d735ad3_LCPI12_1@ha
-	lfs f31, _ab8a815a3d735ad3_LCPI12_0@l(r3)
-	li r3, _ab8a815a3d735ad3_LCPI12_2@l
-	lfs f30, _ab8a815a3d735ad3_LCPI12_1@l(r4)
+	lis r3, _ab8a815a3d735ad3_LCPI14_0@ha
+	lis r4, _ab8a815a3d735ad3_LCPI14_1@ha
+	lfs f31, _ab8a815a3d735ad3_LCPI14_0@l(r3)
+	li r3, _ab8a815a3d735ad3_LCPI14_2@l
+	lfs f30, _ab8a815a3d735ad3_LCPI14_1@l(r4)
 	li r24, 0
 	addi r23, r1, 12
 	li r22, 3
 	li r21, 1
-	addis r20, r3, _ab8a815a3d735ad3_LCPI12_2@ha
+	addis r20, r3, _ab8a815a3d735ad3_LCPI14_2@ha
 	li r25, 0
-_ab8a815a3d735ad3_LBB12_21:
+_ab8a815a3d735ad3_LBB14_21:
 	add r28, r25, r29
 	mr	r3, r28
 	bl _ab8a815a3d735ad3_ZL13isViewToWorldPKf
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB12_36
+	beq	cr0, _ab8a815a3d735ad3_LBB14_36
 	addi r3, r28, 48
 	li r4, 0
 	mr	r5, r28
 	mr	r6, r3
 	li r7, 0
-_ab8a815a3d735ad3_LBB12_23:
+_ab8a815a3d735ad3_LBB14_23:
 	slwi r8, r7, 2
 	slwi r9, r7, 4
 	add r8, r8, r3
@@ -707,7 +973,7 @@ _ab8a815a3d735ad3_LBB12_23:
 	addi r8, r8, -16
 	addi r9, r9, -4
 	mtctr r22
-_ab8a815a3d735ad3_LBB12_24:
+_ab8a815a3d735ad3_LBB14_24:
 	lfsu f0, 16(r8)
 	lfsu f1, 4(r9)
 	fsubs f0, f1, f0
@@ -718,7 +984,7 @@ _ab8a815a3d735ad3_LBB12_24:
 	rlwinm r11, r11, 29, 31, 31
 	or r10, r11, r10
 	cmplwi	r10, 0
-	bne	cr0, _ab8a815a3d735ad3_LBB12_31
+	bne	cr0, _ab8a815a3d735ad3_LBB14_31
 	fcmpu cr7, f0, f30
 	.int 0x7D400026 ; mfcr r10
 	.int 0x7D600026 ; mfcr r11
@@ -728,29 +994,29 @@ _ab8a815a3d735ad3_LBB12_24:
 	xori r11, r11, 1
 	and r10, r11, r10
 	cmplwi	r10, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB12_31
-	bdnz _ab8a815a3d735ad3_LBB12_24
+	beq	cr0, _ab8a815a3d735ad3_LBB14_31
+	bdnz _ab8a815a3d735ad3_LBB14_24
 	cmplwi	r7, 1
 	addi r7, r7, 1
 	cmplwi cr1, r7, 3
-	bc 12, gt, _ab8a815a3d735ad3_LBB12_29
+	bc 12, gt, _ab8a815a3d735ad3_LBB14_29
 	ori r4, r24, 0
-	b _ab8a815a3d735ad3_LBB12_30
-_ab8a815a3d735ad3_LBB12_29:
+	b _ab8a815a3d735ad3_LBB14_30
+_ab8a815a3d735ad3_LBB14_29:
 	addi r4, r21, 0
-_ab8a815a3d735ad3_LBB12_30:
+_ab8a815a3d735ad3_LBB14_30:
 	addi r6, r6, 4
 	addi r5, r5, 16
-	bne	cr1, _ab8a815a3d735ad3_LBB12_23
-_ab8a815a3d735ad3_LBB12_31:
+	bne	cr1, _ab8a815a3d735ad3_LBB14_23
+_ab8a815a3d735ad3_LBB14_31:
 	clrlwi	r4, r4, 31
 	cmplwi	r4, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB12_36
+	beq	cr0, _ab8a815a3d735ad3_LBB14_36
 	li r4, 1
 	li r5, 0
 	li r6, 0
 	mr	r7, r23
-_ab8a815a3d735ad3_LBB12_33:
+_ab8a815a3d735ad3_LBB14_33:
 	not	r8, r6
 	clrlwi	r8, r8, 30
 	cntlzw	r8, r8
@@ -796,20 +1062,20 @@ _ab8a815a3d735ad3_LBB12_33:
 	xori r9, r8, 1
 	cmplwi	r6, 10
 	and r4, r9, r4
-	bgt	cr0, _ab8a815a3d735ad3_LBB12_35
+	bgt	cr0, _ab8a815a3d735ad3_LBB14_35
 	cmplwi	r8, 0
 	addi r6, r6, 1
 	addi r5, r5, 4
-	beq	cr0, _ab8a815a3d735ad3_LBB12_33
-_ab8a815a3d735ad3_LBB12_35:
+	beq	cr0, _ab8a815a3d735ad3_LBB14_33
+_ab8a815a3d735ad3_LBB14_35:
 	clrlwi	r3, r4, 31
 	cmplwi	r3, 0
-	bne	cr0, _ab8a815a3d735ad3_LBB12_38
-_ab8a815a3d735ad3_LBB12_36:
+	bne	cr0, _ab8a815a3d735ad3_LBB14_38
+_ab8a815a3d735ad3_LBB14_36:
 	cmplwi	r25, 3985
 	addi r25, r25, 16
-	blt	cr0, _ab8a815a3d735ad3_LBB12_21
-_ab8a815a3d735ad3_LBB12_37:
+	blt	cr0, _ab8a815a3d735ad3_LBB14_21
+_ab8a815a3d735ad3_LBB14_37:
 	lfd f31, 120(r1)
 	lfd f30, 112(r1)
 	lwz r30, 104(r1)
@@ -827,39 +1093,39 @@ _ab8a815a3d735ad3_LBB12_37:
 	addi r1, r1, 128
 	mtlr r0
 	blr
-_ab8a815a3d735ad3_LBB12_38:
+_ab8a815a3d735ad3_LBB14_38:
 	lwz r3, 0(r30)
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB12_37
+	beq	cr0, _ab8a815a3d735ad3_LBB14_37
 	lwz r3, 0(r3)
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB12_37
+	beq	cr0, _ab8a815a3d735ad3_LBB14_37
 	lis r5, _ab8a815a3d735ad3_ZL14s_envViewCount@ha
 	lhz r4, 412(r3)
 	lwz r3, _ab8a815a3d735ad3_ZL14s_envViewCount@l(r5)
 	add r4, r25, r4
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB12_46
+	beq	cr0, _ab8a815a3d735ad3_LBB14_46
 	addi r3, r3, -1
 	li r6, 7
 	cmplwi	r3, 7
-	bc 12, lt, _ab8a815a3d735ad3_LBB12_43
+	bc 12, lt, _ab8a815a3d735ad3_LBB14_43
 	ori r3, r6, 0
-	b _ab8a815a3d735ad3_LBB12_43
-_ab8a815a3d735ad3_LBB12_43:
+	b _ab8a815a3d735ad3_LBB14_43
+_ab8a815a3d735ad3_LBB14_43:
 	lis r6, s_envViewBlocks@ha
 	addi r6, r6, s_envViewBlocks@l
 	addi r3, r3, 1
 	addi r6, r6, -64
 	mtctr r3
 	li r3, 0
-_ab8a815a3d735ad3_LBB12_44:
+_ab8a815a3d735ad3_LBB14_44:
 	lwzu r7, 64(r6)
 	cmplw	r7, r30
-	beq	cr0, _ab8a815a3d735ad3_LBB12_49
+	beq	cr0, _ab8a815a3d735ad3_LBB14_49
 	addi r3, r3, 1
-	bdnz _ab8a815a3d735ad3_LBB12_44
-_ab8a815a3d735ad3_LBB12_46:
+	bdnz _ab8a815a3d735ad3_LBB14_44
+_ab8a815a3d735ad3_LBB14_46:
 	addi r5, r5, _ab8a815a3d735ad3_ZL14s_envViewCount@l
 	li r6, 1
 _ab8a815a3d735ad3_Ltmp0:
@@ -869,7 +1135,7 @@ _ab8a815a3d735ad3_Ltmp0:
 	bne cr0, _ab8a815a3d735ad3_Ltmp0
 
 	cmplwi	r3, 7
-	bgt	cr0, _ab8a815a3d735ad3_LBB12_37
+	bgt	cr0, _ab8a815a3d735ad3_LBB14_37
 	lis r5, s_envViewBlocks@ha
 	slwi r6, r3, 6
 	addi r5, r5, s_envViewBlocks@l
@@ -878,13 +1144,13 @@ _ab8a815a3d735ad3_Ltmp0:
 	stwu r4, 4(r5)
 	li r4, 0
 	mtctr r6
-_ab8a815a3d735ad3_LBB12_48:
+_ab8a815a3d735ad3_LBB14_48:
 	lwzx r6, r28, r4
 	addi r4, r4, 4
 	stwu r6, 4(r5)
-	bdnz _ab8a815a3d735ad3_LBB12_48
-	b _ab8a815a3d735ad3_LBB12_51
-_ab8a815a3d735ad3_LBB12_49:
+	bdnz _ab8a815a3d735ad3_LBB14_48
+	b _ab8a815a3d735ad3_LBB14_51
+_ab8a815a3d735ad3_LBB14_49:
 	lis r7, s_envViewBlocks@ha
 	slwi r6, r3, 6
 	addi r7, r7, s_envViewBlocks@l
@@ -893,11 +1159,11 @@ _ab8a815a3d735ad3_LBB12_49:
 	stwu r4, 4(r6)
 	li r4, 12
 	mtctr r4
-_ab8a815a3d735ad3_LBB12_50:
+_ab8a815a3d735ad3_LBB14_50:
 	lwzu r4, 4(r5)
 	stwu r4, 4(r6)
-	bdnz _ab8a815a3d735ad3_LBB12_50
-_ab8a815a3d735ad3_LBB12_51:
+	bdnz _ab8a815a3d735ad3_LBB14_50
+_ab8a815a3d735ad3_LBB14_51:
 	lis r4, s_envViewBlocks@ha
 	slwi r3, r3, 6
 	addi r4, r4, s_envViewBlocks@l
@@ -905,40 +1171,40 @@ _ab8a815a3d735ad3_LBB12_51:
 	li r4, 1
 	stw r4, 56(r3)
 	stw r26, 60(r3)
-	b _ab8a815a3d735ad3_LBB12_37
-_ab8a815a3d735ad3_Lfunc_end12:
+	b _ab8a815a3d735ad3_LBB14_37
+_ab8a815a3d735ad3_Lfunc_end14:
 
 	.align 4
 envInvalidateBlock:
-_ab8a815a3d735ad3_Lfunc_begin13:
+_ab8a815a3d735ad3_Lfunc_begin15:
 	lis r4, _ab8a815a3d735ad3_ZL14s_envViewCount@ha
 	lwz r4, _ab8a815a3d735ad3_ZL14s_envViewCount@l(r4)
 	cmplwi	r4, 0
 	beqlr	cr0
 	cmplwi	r4, 8
 	li r5, 8
-	bc 12, lt, _ab8a815a3d735ad3_LBB13_3
+	bc 12, lt, _ab8a815a3d735ad3_LBB15_3
 	ori r4, r5, 0
-	b _ab8a815a3d735ad3_LBB13_3
-_ab8a815a3d735ad3_LBB13_3:
+	b _ab8a815a3d735ad3_LBB15_3
+_ab8a815a3d735ad3_LBB15_3:
 	lis r5, s_envViewBlocks@ha
 	addi r5, r5, s_envViewBlocks@l
 	mtctr r4
 	addi r4, r5, -64
 	li r5, 0
-_ab8a815a3d735ad3_LBB13_4:
+_ab8a815a3d735ad3_LBB15_4:
 	lwzu r6, 64(r4)
 	cmplw	r6, r3
-	bne	cr0, _ab8a815a3d735ad3_LBB13_6
+	bne	cr0, _ab8a815a3d735ad3_LBB15_6
 	stw r5, 0(r4)
-_ab8a815a3d735ad3_LBB13_6:
-	bdnz _ab8a815a3d735ad3_LBB13_4
+_ab8a815a3d735ad3_LBB15_6:
+	bdnz _ab8a815a3d735ad3_LBB15_4
 	blr
-_ab8a815a3d735ad3_Lfunc_end13:
+_ab8a815a3d735ad3_Lfunc_end15:
 
 	.align 4
 hook_resetEnvViewEntries:
-_ab8a815a3d735ad3_Lfunc_begin14:
+_ab8a815a3d735ad3_Lfunc_begin16:
 	lis r3, _ab8a815a3d735ad3_ZL15s_envProbeFrame@ha
 	lwz r4, _ab8a815a3d735ad3_ZL15s_envProbeFrame@l(r3)
 	addi r4, r4, 1
@@ -947,14 +1213,14 @@ _ab8a815a3d735ad3_Lfunc_begin14:
 	li r4, 0
 	stw r4, _ab8a815a3d735ad3_ZL14s_envViewCount@l(r3)
 	blr
-_ab8a815a3d735ad3_Lfunc_end14:
+_ab8a815a3d735ad3_Lfunc_end16:
 
 	.align 4
-_ab8a815a3d735ad3_LCPI15_0:
+_ab8a815a3d735ad3_LCPI17_0:
 	.int	0x00000000
 	.align 4
 recalcEnvViewUniforms:
-_ab8a815a3d735ad3_Lfunc_begin15:
+_ab8a815a3d735ad3_Lfunc_begin17:
 	mflr r0
 	stwu r1, -192(r1)
 	.int 0x7D800026 ; mfcr r12
@@ -968,39 +1234,39 @@ _ab8a815a3d735ad3_Lfunc_begin15:
 	stw r12, 160(r1)
 	stfd f31, 184(r1)
 	lwz r5, _ab8a815a3d735ad3_ZL14s_envViewCount@l(r3)
-	beq	cr0, _ab8a815a3d735ad3_LBB15_25
+	beq	cr0, _ab8a815a3d735ad3_LBB17_25
 	cmplwi	r5, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB15_25
+	beq	cr0, _ab8a815a3d735ad3_LBB17_25
 	cmplwi	r5, 8
 	li r6, 8
 	fmr f31, f1
 	addi r3, r4, -4
 	addi r4, r1, 108
-	bc 12, lt, _ab8a815a3d735ad3_LBB15_4
+	bc 12, lt, _ab8a815a3d735ad3_LBB17_4
 	ori r29, r6, 0
-	b _ab8a815a3d735ad3_LBB15_5
-_ab8a815a3d735ad3_LBB15_4:
+	b _ab8a815a3d735ad3_LBB17_5
+_ab8a815a3d735ad3_LBB17_4:
 	addi r29, r5, 0
-_ab8a815a3d735ad3_LBB15_5:
+_ab8a815a3d735ad3_LBB17_5:
 	li r5, 12
 	mtctr r5
-_ab8a815a3d735ad3_LBB15_6:
+_ab8a815a3d735ad3_LBB17_6:
 	lwzu r5, 4(r3)
 	stwu r5, 4(r4)
-	bdnz _ab8a815a3d735ad3_LBB15_6
-	lis r3, _ab8a815a3d735ad3_LCPI15_0@ha
+	bdnz _ab8a815a3d735ad3_LBB17_6
+	lis r3, _ab8a815a3d735ad3_LCPI17_0@ha
 	lfs f1, 112(r1)
-	lfs f0, _ab8a815a3d735ad3_LCPI15_0@l(r3)
+	lfs f0, _ab8a815a3d735ad3_LCPI17_0@l(r3)
 	fcmpu cr0, f1, f0
-	bne	cr0, _ab8a815a3d735ad3_LBB15_10
+	bne	cr0, _ab8a815a3d735ad3_LBB17_10
 	lfs f1, 132(r1)
 	fcmpu cr0, f1, f0
-	bne	cr0, _ab8a815a3d735ad3_LBB15_10
+	bne	cr0, _ab8a815a3d735ad3_LBB17_10
 	lfs f0, 152(r1)
-	lfs f1, _ab8a815a3d735ad3_LCPI15_0@l(r3)
+	lfs f1, _ab8a815a3d735ad3_LCPI17_0@l(r3)
 	fcmpu cr0, f0, f1
-	beq	cr0, _ab8a815a3d735ad3_LBB15_25
-_ab8a815a3d735ad3_LBB15_10:
+	beq	cr0, _ab8a815a3d735ad3_LBB17_25
+_ab8a815a3d735ad3_LBB17_10:
 	lis r28, gameMTXInverse@ha
 	lwz r4, gameMTXInverse@l(r28)
 	addi r30, r1, 64
@@ -1012,56 +1278,56 @@ _ab8a815a3d735ad3_LBB15_10:
 	addi r3, r3, gVRSharedMemory@l
 	lwz r4, 288(r3)
 	cmplwi cr2, r4, 1
-	bne	cr2, _ab8a815a3d735ad3_LBB15_14
-	lis r4, _ab8a815a3d735ad3_LCPI15_0@ha
-	lfs f0, _ab8a815a3d735ad3_LCPI15_0@l(r4)
+	bne	cr2, _ab8a815a3d735ad3_LBB17_14
+	lis r4, _ab8a815a3d735ad3_LCPI17_0@ha
+	lfs f0, _ab8a815a3d735ad3_LCPI17_0@l(r4)
 	addi r4, r3, 340
 	lwz r5, gameMTXInverse@l(r28)
 	addi r3, r3, 292
 	fcmpu cr0, f31, f0
-	bc 12, lt, _ab8a815a3d735ad3_LBB15_13
+	bc 12, lt, _ab8a815a3d735ad3_LBB17_13
 	ori r3, r4, 0
-	b _ab8a815a3d735ad3_LBB15_13
-_ab8a815a3d735ad3_LBB15_13:
+	b _ab8a815a3d735ad3_LBB17_13
+_ab8a815a3d735ad3_LBB17_13:
 	addi r4, r1, 16
 	mtctr r5
 	bctrl
-_ab8a815a3d735ad3_LBB15_14:
+_ab8a815a3d735ad3_LBB17_14:
 	lis r3, s_envViewBlocks@ha
 	addi r3, r3, s_envViewBlocks@l
 	addi r28, r3, -64
 	addi r27, r1, 16
-_ab8a815a3d735ad3_LBB15_15:
+_ab8a815a3d735ad3_LBB17_15:
 	lwzu r3, 64(r28)
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB15_24
+	beq	cr0, _ab8a815a3d735ad3_LBB17_24
 	lwz r4, 56(r28)
 	cmplwi	r4, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB15_24
+	beq	cr0, _ab8a815a3d735ad3_LBB17_24
 	lwz r4, 60(r28)
 	cmplwi	r4, 0
-	beq	cr2, _ab8a815a3d735ad3_LBB15_19
-	bne	cr0, _ab8a815a3d735ad3_LBB15_24
-_ab8a815a3d735ad3_LBB15_19:
+	beq	cr2, _ab8a815a3d735ad3_LBB17_19
+	bne	cr0, _ab8a815a3d735ad3_LBB17_24
+_ab8a815a3d735ad3_LBB17_19:
 	lwz r3, 4(r3)
 	cmplwi cr1, r3, 0
-	beq	cr1, _ab8a815a3d735ad3_LBB15_24
+	beq	cr1, _ab8a815a3d735ad3_LBB17_24
 	lwz r4, 4(r28)
 	li r5, 12
 	li r6, 1
 	add r3, r4, r3
-	bc 12, eq, _ab8a815a3d735ad3_LBB15_22
+	bc 12, eq, _ab8a815a3d735ad3_LBB17_22
 	ori r4, r27, 0
-	b _ab8a815a3d735ad3_LBB15_23
-_ab8a815a3d735ad3_LBB15_22:
+	b _ab8a815a3d735ad3_LBB17_23
+_ab8a815a3d735ad3_LBB17_22:
 	addi r4, r30, 0
-_ab8a815a3d735ad3_LBB15_23:
+_ab8a815a3d735ad3_LBB17_23:
 	bl _ab8a815a3d735ad3_ZL8writeRunjPKjjb
-_ab8a815a3d735ad3_LBB15_24:
+_ab8a815a3d735ad3_LBB17_24:
 	addi r29, r29, -1
 	cmplwi	r29, 0
-	bc 12, gt, _ab8a815a3d735ad3_LBB15_15
-_ab8a815a3d735ad3_LBB15_25:
+	bc 12, gt, _ab8a815a3d735ad3_LBB17_15
+_ab8a815a3d735ad3_LBB17_25:
 	lwz r12, 160(r1)
 	lfd f31, 184(r1)
 	.int 0x7D820120 ; mtcrf 32, r12
@@ -1073,27 +1339,27 @@ _ab8a815a3d735ad3_LBB15_25:
 	addi r1, r1, 192
 	mtlr r0
 	blr
-_ab8a815a3d735ad3_Lfunc_end15:
+_ab8a815a3d735ad3_Lfunc_end17:
 
 	.align 4
-_ab8a815a3d735ad3_LCPI16_0:
+_ab8a815a3d735ad3_LCPI18_0:
 	.int	0x3f7d70a4
-_ab8a815a3d735ad3_LCPI16_1:
+_ab8a815a3d735ad3_LCPI18_1:
 	.int	0x3f8147ae
-_ab8a815a3d735ad3_LCPI16_2:
+_ab8a815a3d735ad3_LCPI18_2:
 	.int	0xbc23d70a
-_ab8a815a3d735ad3_LCPI16_3:
+_ab8a815a3d735ad3_LCPI18_3:
 	.int	0x3c23d70a
 	.align 4
 _ab8a815a3d735ad3_ZL13isViewToWorldPKf:
-_ab8a815a3d735ad3_Lfunc_begin16:
+_ab8a815a3d735ad3_Lfunc_begin18:
 	mr	r4, r3
 	lfs f1, 4(r4)
-	lis r3, _ab8a815a3d735ad3_LCPI16_0@ha
+	lis r3, _ab8a815a3d735ad3_LCPI18_0@ha
 	lfs f0, 0(r4)
 	lfs f2, 8(r4)
 	fmuls f3, f1, f1
-	lfs f4, _ab8a815a3d735ad3_LCPI16_0@l(r3)
+	lfs f4, _ab8a815a3d735ad3_LCPI18_0@l(r3)
 	fmadds f3, f0, f0, f3
 	fmadds f3, f2, f2, f3
 	fcmpu cr7, f3, f4
@@ -1105,8 +1371,8 @@ _ab8a815a3d735ad3_Lfunc_begin16:
 	cmplwi	r3, 0
 	li r3, 0
 	bnelr	cr0
-	lis r5, _ab8a815a3d735ad3_LCPI16_1@ha
-	lfs f4, _ab8a815a3d735ad3_LCPI16_1@l(r5)
+	lis r5, _ab8a815a3d735ad3_LCPI18_1@ha
+	lfs f4, _ab8a815a3d735ad3_LCPI18_1@l(r5)
 	fcmpu cr7, f3, f4
 	.int 0x7CA00026 ; mfcr r5
 	.int 0x7CC00026 ; mfcr r6
@@ -1116,11 +1382,11 @@ _ab8a815a3d735ad3_Lfunc_begin16:
 	cmplwi	r5, 0
 	bnelr	cr0
 	lfs f5, 20(r4)
-	lis r5, _ab8a815a3d735ad3_LCPI16_0@ha
+	lis r5, _ab8a815a3d735ad3_LCPI18_0@ha
 	lfs f3, 16(r4)
 	lfs f4, 24(r4)
 	fmuls f6, f5, f5
-	lfs f7, _ab8a815a3d735ad3_LCPI16_0@l(r5)
+	lfs f7, _ab8a815a3d735ad3_LCPI18_0@l(r5)
 	fmadds f6, f3, f3, f6
 	fmadds f6, f4, f4, f6
 	fcmpu cr7, f6, f7
@@ -1131,8 +1397,8 @@ _ab8a815a3d735ad3_Lfunc_begin16:
 	or r5, r6, r5
 	cmplwi	r5, 0
 	bnelr	cr0
-	lis r5, _ab8a815a3d735ad3_LCPI16_1@ha
-	lfs f7, _ab8a815a3d735ad3_LCPI16_1@l(r5)
+	lis r5, _ab8a815a3d735ad3_LCPI18_1@ha
+	lfs f7, _ab8a815a3d735ad3_LCPI18_1@l(r5)
 	fcmpu cr7, f6, f7
 	.int 0x7CA00026 ; mfcr r5
 	.int 0x7CC00026 ; mfcr r6
@@ -1144,8 +1410,8 @@ _ab8a815a3d735ad3_Lfunc_begin16:
 	lfs f7, 36(r4)
 	lfs f6, 32(r4)
 	lfs f8, 40(r4)
-	lis r4, _ab8a815a3d735ad3_LCPI16_0@ha
-	lfs f10, _ab8a815a3d735ad3_LCPI16_0@l(r4)
+	lis r4, _ab8a815a3d735ad3_LCPI18_0@ha
+	lfs f10, _ab8a815a3d735ad3_LCPI18_0@l(r4)
 	fmuls f9, f7, f7
 	fmadds f9, f6, f6, f9
 	fmadds f9, f8, f8, f9
@@ -1157,8 +1423,8 @@ _ab8a815a3d735ad3_Lfunc_begin16:
 	or r4, r5, r4
 	cmplwi	r4, 0
 	bnelr	cr0
-	lis r4, _ab8a815a3d735ad3_LCPI16_1@ha
-	lfs f10, _ab8a815a3d735ad3_LCPI16_1@l(r4)
+	lis r4, _ab8a815a3d735ad3_LCPI18_1@ha
+	lfs f10, _ab8a815a3d735ad3_LCPI18_1@l(r4)
 	fcmpu cr7, f9, f10
 	.int 0x7C800026 ; mfcr r4
 	.int 0x7CA00026 ; mfcr r5
@@ -1167,8 +1433,8 @@ _ab8a815a3d735ad3_Lfunc_begin16:
 	or r4, r5, r4
 	cmplwi	r4, 0
 	bnelr	cr0
-	lis r4, _ab8a815a3d735ad3_LCPI16_2@ha
-	lfs f10, _ab8a815a3d735ad3_LCPI16_2@l(r4)
+	lis r4, _ab8a815a3d735ad3_LCPI18_2@ha
+	lfs f10, _ab8a815a3d735ad3_LCPI18_2@l(r4)
 	fmuls f9, f1, f5
 	fmadds f9, f0, f3, f9
 	fmadds f9, f2, f4, f9
@@ -1180,8 +1446,8 @@ _ab8a815a3d735ad3_Lfunc_begin16:
 	or r4, r5, r4
 	cmplwi	r4, 0
 	bnelr	cr0
-	lis r4, _ab8a815a3d735ad3_LCPI16_3@ha
-	lfs f10, _ab8a815a3d735ad3_LCPI16_3@l(r4)
+	lis r4, _ab8a815a3d735ad3_LCPI18_3@ha
+	lfs f10, _ab8a815a3d735ad3_LCPI18_3@l(r4)
 	fcmpu cr7, f9, f10
 	.int 0x7C800026 ; mfcr r4
 	.int 0x7CA00026 ; mfcr r5
@@ -1190,8 +1456,8 @@ _ab8a815a3d735ad3_Lfunc_begin16:
 	or r4, r5, r4
 	cmplwi	r4, 0
 	bnelr	cr0
-	lis r4, _ab8a815a3d735ad3_LCPI16_2@ha
-	lfs f9, _ab8a815a3d735ad3_LCPI16_2@l(r4)
+	lis r4, _ab8a815a3d735ad3_LCPI18_2@ha
+	lfs f9, _ab8a815a3d735ad3_LCPI18_2@l(r4)
 	fmuls f1, f1, f7
 	fmadds f0, f0, f6, f1
 	fmadds f1, f2, f8, f0
@@ -1203,8 +1469,8 @@ _ab8a815a3d735ad3_Lfunc_begin16:
 	or r4, r5, r4
 	cmplwi	r4, 0
 	bnelr	cr0
-	lis r4, _ab8a815a3d735ad3_LCPI16_3@ha
-	lfs f0, _ab8a815a3d735ad3_LCPI16_3@l(r4)
+	lis r4, _ab8a815a3d735ad3_LCPI18_3@ha
+	lfs f0, _ab8a815a3d735ad3_LCPI18_3@l(r4)
 	fcmpu cr7, f1, f0
 	.int 0x7C800026 ; mfcr r4
 	.int 0x7CA00026 ; mfcr r5
@@ -1213,8 +1479,8 @@ _ab8a815a3d735ad3_Lfunc_begin16:
 	or r4, r5, r4
 	cmplwi	r4, 0
 	bnelr	cr0
-	lis r3, _ab8a815a3d735ad3_LCPI16_2@ha
-	lfs f1, _ab8a815a3d735ad3_LCPI16_2@l(r3)
+	lis r3, _ab8a815a3d735ad3_LCPI18_2@ha
+	lfs f1, _ab8a815a3d735ad3_LCPI18_2@l(r3)
 	fmuls f2, f5, f7
 	fmadds f2, f3, f6, f2
 	fmadds f2, f4, f8, f2
@@ -1237,16 +1503,16 @@ _ab8a815a3d735ad3_Lfunc_begin16:
 	and r4, r4, r5
 	and r3, r3, r4
 	blr
-_ab8a815a3d735ad3_Lfunc_end16:
+_ab8a815a3d735ad3_Lfunc_end18:
 
 	.align 4
-_ab8a815a3d735ad3_LCPI17_0:
+_ab8a815a3d735ad3_LCPI19_0:
 	.int	0x00000000
-_ab8a815a3d735ad3_LCPI17_1:
+_ab8a815a3d735ad3_LCPI19_1:
 	.int	0x3f800000
 	.align 4
 hook_recalcLightUniforms:
-_ab8a815a3d735ad3_Lfunc_begin17:
+_ab8a815a3d735ad3_Lfunc_begin19:
 	mflr r0
 	stwu r1, -256(r1)
 	stw r0, 260(r1)
@@ -1268,56 +1534,56 @@ _ab8a815a3d735ad3_Lfunc_begin17:
 	stfd f29, 232(r1)
 	stfd f30, 240(r1)
 	stfd f31, 248(r1)
-	beq	cr0, _ab8a815a3d735ad3_LBB17_64
+	beq	cr0, _ab8a815a3d735ad3_LBB19_64
 	lis r4, gVRSharedMemory@ha
 	lwz r4, gVRSharedMemory@l(r4)
 	cmplwi	r4, 1
-	bne	cr0, _ab8a815a3d735ad3_LBB17_64
-	lis r4, _ab8a815a3d735ad3_LCPI17_0@ha
-	lfs f0, _ab8a815a3d735ad3_LCPI17_0@l(r4)
+	bne	cr0, _ab8a815a3d735ad3_LBB19_64
+	lis r4, _ab8a815a3d735ad3_LCPI19_0@ha
+	lfs f0, _ab8a815a3d735ad3_LCPI19_0@l(r4)
 	lis r4, gVRSharedMemory@ha
 	li r5, 164
 	li r6, 52
 	fcmpu cr0, f1, f0
 	addi r8, r4, gVRSharedMemory@l
-	bc 12, lt, _ab8a815a3d735ad3_LBB17_4
+	bc 12, lt, _ab8a815a3d735ad3_LBB19_4
 	ori r4, r5, 0
-	b _ab8a815a3d735ad3_LBB17_5
-_ab8a815a3d735ad3_LBB17_4:
+	b _ab8a815a3d735ad3_LBB19_5
+_ab8a815a3d735ad3_LBB19_4:
 	addi r4, r6, 0
-_ab8a815a3d735ad3_LBB17_5:
+_ab8a815a3d735ad3_LBB19_5:
 	fmr f31, f1
 	lfsx f2, r8, r4
 	fcmpu cr1, f2, f0
-	beq	cr1, _ab8a815a3d735ad3_LBB17_64
+	beq	cr1, _ab8a815a3d735ad3_LBB19_64
 	addi r4, r8, 72
 	addi r5, r8, 184
-	bc 12, lt, _ab8a815a3d735ad3_LBB17_8
+	bc 12, lt, _ab8a815a3d735ad3_LBB19_8
 	ori r4, r5, 0
-	b _ab8a815a3d735ad3_LBB17_8
-_ab8a815a3d735ad3_LBB17_8:
+	b _ab8a815a3d735ad3_LBB19_8
+_ab8a815a3d735ad3_LBB19_8:
 	lfs f27, 0(r4)
 	fcmpu cr1, f27, f0
-	beq	cr1, _ab8a815a3d735ad3_LBB17_64
-	lis r11, _ab8a815a3d735ad3_LCPI17_1@ha
-	lfs f3, _ab8a815a3d735ad3_LCPI17_1@l(r11)
-	lis r11, _ab8a815a3d735ad3_LCPI17_0@ha
-	lfs f4, _ab8a815a3d735ad3_LCPI17_0@l(r11)
+	beq	cr1, _ab8a815a3d735ad3_LBB19_64
+	lis r11, _ab8a815a3d735ad3_LCPI19_1@ha
+	lfs f3, _ab8a815a3d735ad3_LCPI19_1@l(r11)
+	lis r11, _ab8a815a3d735ad3_LCPI19_0@ha
+	lfs f4, _ab8a815a3d735ad3_LCPI19_0@l(r11)
 	li r9, 116
 	li r10, 4
 	addi r6, r8, 228
 	addi r7, r8, 248
 	lis r11, gVRSharedMemory@ha
-	bc 12, lt, _ab8a815a3d735ad3_LBB17_11
+	bc 12, lt, _ab8a815a3d735ad3_LBB19_11
 	ori r6, r7, 0
-	b _ab8a815a3d735ad3_LBB17_11
-_ab8a815a3d735ad3_LBB17_11:
+	b _ab8a815a3d735ad3_LBB19_11
+_ab8a815a3d735ad3_LBB19_11:
 	addi r7, r11, gVRSharedMemory@l
-	bc 12, lt, _ab8a815a3d735ad3_LBB17_12
-	b _ab8a815a3d735ad3_LBB17_13
-_ab8a815a3d735ad3_LBB17_12:
+	bc 12, lt, _ab8a815a3d735ad3_LBB19_12
+	b _ab8a815a3d735ad3_LBB19_13
+_ab8a815a3d735ad3_LBB19_12:
 	addi r9, r10, 0
-_ab8a815a3d735ad3_LBB17_13:
+_ab8a815a3d735ad3_LBB19_13:
 	addi r10, r7, 132
 	lfsx f1, r7, r9
 	addi r9, r7, 20
@@ -1329,28 +1595,28 @@ _ab8a815a3d735ad3_LBB17_13:
 	addi r28, r7, 24
 	addi r27, r7, 136
 	addi r26, r7, 40
-	bc 12, 4*cr1+lt, _ab8a815a3d735ad3_LBB17_15
+	bc 12, 4*cr1+lt, _ab8a815a3d735ad3_LBB19_15
 	ori r9, r10, 0
-	b _ab8a815a3d735ad3_LBB17_15
-_ab8a815a3d735ad3_LBB17_15:
+	b _ab8a815a3d735ad3_LBB19_15
+_ab8a815a3d735ad3_LBB19_15:
 	addi r10, r7, 152
-	bc 12, 4*cr1+lt, _ab8a815a3d735ad3_LBB17_17
+	bc 12, 4*cr1+lt, _ab8a815a3d735ad3_LBB19_17
 	ori r11, r12, 0
-	b _ab8a815a3d735ad3_LBB17_17
-_ab8a815a3d735ad3_LBB17_17:
+	b _ab8a815a3d735ad3_LBB19_17
+_ab8a815a3d735ad3_LBB19_17:
 	addi r12, r7, 12
-	bc 12, 4*cr1+lt, _ab8a815a3d735ad3_LBB17_19
+	bc 12, 4*cr1+lt, _ab8a815a3d735ad3_LBB19_19
 	ori r30, r29, 0
-	b _ab8a815a3d735ad3_LBB17_19
-_ab8a815a3d735ad3_LBB17_19:
+	b _ab8a815a3d735ad3_LBB19_19
+_ab8a815a3d735ad3_LBB19_19:
 	addi r29, r7, 124
-	bc 12, 4*cr1+lt, _ab8a815a3d735ad3_LBB17_21
+	bc 12, 4*cr1+lt, _ab8a815a3d735ad3_LBB19_21
 	ori r28, r27, 0
 	ori r12, r29, 0
-	b _ab8a815a3d735ad3_LBB17_22
-_ab8a815a3d735ad3_LBB17_21:
+	b _ab8a815a3d735ad3_LBB19_22
+_ab8a815a3d735ad3_LBB19_21:
 	addi r10, r26, 0
-_ab8a815a3d735ad3_LBB17_22:
+_ab8a815a3d735ad3_LBB19_22:
 	addi r4, r8, 116
 	addi r5, r8, 4
 	lfs f30, 0(r6)
@@ -1374,27 +1640,27 @@ _ab8a815a3d735ad3_LBB17_22:
 	addi r12, r7, 48
 	addi r7, r7, 160
 	lfs f6, 0(r30)
-	bc 12, lt, _ab8a815a3d735ad3_LBB17_24
+	bc 12, lt, _ab8a815a3d735ad3_LBB19_24
 	ori r30, r4, 0
 	ori r5, r6, 0
-	b _ab8a815a3d735ad3_LBB17_25
-_ab8a815a3d735ad3_LBB17_24:
+	b _ab8a815a3d735ad3_LBB19_25
+_ab8a815a3d735ad3_LBB19_24:
 	addi r30, r5, 0
 	addi r5, r8, 0
-_ab8a815a3d735ad3_LBB17_25:
-	bc 12, 4*cr1+lt, _ab8a815a3d735ad3_LBB17_27
+_ab8a815a3d735ad3_LBB19_25:
+	bc 12, 4*cr1+lt, _ab8a815a3d735ad3_LBB19_27
 	ori r4, r26, 0
 	ori r6, r9, 0
 	ori r8, r25, 0
 	ori r9, r10, 0
-	b _ab8a815a3d735ad3_LBB17_28
-_ab8a815a3d735ad3_LBB17_27:
+	b _ab8a815a3d735ad3_LBB19_28
+_ab8a815a3d735ad3_LBB19_27:
 	addi r4, r27, 0
 	addi r6, r29, 0
 	addi r8, r11, 0
 	addi r9, r28, 0
 	addi r7, r12, 0
-_ab8a815a3d735ad3_LBB17_28:
+_ab8a815a3d735ad3_LBB19_28:
 	fdivs f28, f3, f2
 	lfs f10, 0(r4)
 	addi r29, r1, 92
@@ -1406,7 +1672,7 @@ _ab8a815a3d735ad3_LBB17_28:
 	addi r5, r5, -16
 	lfs f12, 0(r7)
 	mtctr r6
-_ab8a815a3d735ad3_LBB17_29:
+_ab8a815a3d735ad3_LBB19_29:
 	lfsu f13, 16(r5)
 	lfs f26, 4(r5)
 	lfs f25, 8(r5)
@@ -1428,15 +1694,15 @@ _ab8a815a3d735ad3_LBB17_29:
 	stfs f23, 4(r4)
 	stfs f24, 8(r4)
 	stfs f13, 12(r4)
-	bdnz _ab8a815a3d735ad3_LBB17_29
-	lis r4, _ab8a815a3d735ad3_LCPI17_0@ha
-	lfs f1, _ab8a815a3d735ad3_LCPI17_0@l(r4)
+	bdnz _ab8a815a3d735ad3_LBB19_29
+	lis r4, _ab8a815a3d735ad3_LCPI19_0@ha
+	lfs f1, _ab8a815a3d735ad3_LCPI19_0@l(r4)
 	fcmpu cr0, f31, f1
-	blt	cr0, _ab8a815a3d735ad3_LBB17_32
+	blt	cr0, _ab8a815a3d735ad3_LBB19_32
 	fmr f29, f0
-_ab8a815a3d735ad3_LBB17_32:
+_ab8a815a3d735ad3_LBB19_32:
 	lwz r4, 0(r3)
-	lis r27, _ab8a815a3d735ad3_LCPI17_1@ha
+	lis r27, _ab8a815a3d735ad3_LCPI19_1@ha
 	lwz r5, 4(r3)
 	lwz r4, 0(r4)
 	lwz r7, 40(r3)
@@ -1448,24 +1714,24 @@ _ab8a815a3d735ad3_LBB17_32:
 	bctrl
 	slwi r3, r3, 2
 	cmplwi	r3, 17
-	bge cr0, _ab8a815a3d735ad3_LBB17_34
+	bge cr0, _ab8a815a3d735ad3_LBB19_34
 	mr	r3, r28
 	mr	r4, r29
 	li r5, 16
 	li r6, 1
 	bl _ab8a815a3d735ad3_ZL8writeRunjPKjjb
-	b _ab8a815a3d735ad3_LBB17_39
-_ab8a815a3d735ad3_LBB17_34:
+	b _ab8a815a3d735ad3_LBB19_39
+_ab8a815a3d735ad3_LBB19_34:
 	cmplwi	r3, 16
 	li r4, 16
-	bc 12, gt, _ab8a815a3d735ad3_LBB17_36
+	bc 12, gt, _ab8a815a3d735ad3_LBB19_36
 	ori r26, r4, 0
-	b _ab8a815a3d735ad3_LBB17_37
-_ab8a815a3d735ad3_LBB17_36:
+	b _ab8a815a3d735ad3_LBB19_37
+_ab8a815a3d735ad3_LBB19_36:
 	addi r26, r3, 0
-_ab8a815a3d735ad3_LBB17_37:
+_ab8a815a3d735ad3_LBB19_37:
 	li r25, 4
-_ab8a815a3d735ad3_LBB17_38:
+_ab8a815a3d735ad3_LBB19_38:
 	mr	r3, r28
 	mr	r4, r29
 	li r5, 4
@@ -1475,11 +1741,11 @@ _ab8a815a3d735ad3_LBB17_38:
 	cmplwi	r25, 0
 	addi r29, r29, 16
 	add r28, r28, r26
-	bc 12, gt, _ab8a815a3d735ad3_LBB17_38
-_ab8a815a3d735ad3_LBB17_39:
+	bc 12, gt, _ab8a815a3d735ad3_LBB19_38
+_ab8a815a3d735ad3_LBB19_39:
 	lis r3, capturedXLow@ha
 	lwz r3, capturedXLow@l(r3)
-	lfs f26, _ab8a815a3d735ad3_LCPI17_1@l(r27)
+	lfs f26, _ab8a815a3d735ad3_LCPI19_1@l(r27)
 	lwz r4, 0(r3)
 	lwz r5, 4(r3)
 	lwz r4, 0(r4)
@@ -1492,25 +1758,25 @@ _ab8a815a3d735ad3_LBB17_39:
 	bctrl
 	slwi r3, r3, 2
 	cmplwi	r3, 17
-	bge cr0, _ab8a815a3d735ad3_LBB17_41
+	bge cr0, _ab8a815a3d735ad3_LBB19_41
 	mr	r3, r29
 	mr	r4, r30
 	li r5, 12
 	li r6, 1
 	bl _ab8a815a3d735ad3_ZL8writeRunjPKjjb
-	b _ab8a815a3d735ad3_LBB17_46
-_ab8a815a3d735ad3_LBB17_41:
+	b _ab8a815a3d735ad3_LBB19_46
+_ab8a815a3d735ad3_LBB19_41:
 	cmplwi	r3, 16
 	li r4, 16
-	bc 12, gt, _ab8a815a3d735ad3_LBB17_43
+	bc 12, gt, _ab8a815a3d735ad3_LBB19_43
 	ori r27, r4, 0
-	b _ab8a815a3d735ad3_LBB17_44
-_ab8a815a3d735ad3_LBB17_43:
+	b _ab8a815a3d735ad3_LBB19_44
+_ab8a815a3d735ad3_LBB19_43:
 	addi r27, r3, 0
-_ab8a815a3d735ad3_LBB17_44:
+_ab8a815a3d735ad3_LBB19_44:
 	li r26, 3
 	mr	r28, r30
-_ab8a815a3d735ad3_LBB17_45:
+_ab8a815a3d735ad3_LBB19_45:
 	mr	r3, r29
 	mr	r4, r28
 	li r5, 4
@@ -1520,8 +1786,8 @@ _ab8a815a3d735ad3_LBB17_45:
 	cmplwi	r26, 0
 	addi r28, r28, 16
 	add r29, r29, r27
-	bc 12, gt, _ab8a815a3d735ad3_LBB17_45
-_ab8a815a3d735ad3_LBB17_46:
+	bc 12, gt, _ab8a815a3d735ad3_LBB19_45
+_ab8a815a3d735ad3_LBB19_46:
 	lis r3, gameMTXInverse@ha
 	lwz r3, gameMTXInverse@l(r3)
 	addi r29, r1, 44
@@ -1544,24 +1810,24 @@ _ab8a815a3d735ad3_LBB17_46:
 	bctrl
 	slwi r3, r3, 2
 	cmplwi	r3, 17
-	bge cr0, _ab8a815a3d735ad3_LBB17_48
+	bge cr0, _ab8a815a3d735ad3_LBB19_48
 	addi r4, r1, 44
 	mr	r3, r30
 	li r5, 12
 	li r6, 1
 	bl _ab8a815a3d735ad3_ZL8writeRunjPKjjb
-	b _ab8a815a3d735ad3_LBB17_53
-_ab8a815a3d735ad3_LBB17_48:
+	b _ab8a815a3d735ad3_LBB19_53
+_ab8a815a3d735ad3_LBB19_48:
 	cmplwi	r3, 16
 	li r4, 16
-	bc 12, gt, _ab8a815a3d735ad3_LBB17_50
+	bc 12, gt, _ab8a815a3d735ad3_LBB19_50
 	ori r28, r4, 0
-	b _ab8a815a3d735ad3_LBB17_51
-_ab8a815a3d735ad3_LBB17_50:
+	b _ab8a815a3d735ad3_LBB19_51
+_ab8a815a3d735ad3_LBB19_50:
 	addi r28, r3, 0
-_ab8a815a3d735ad3_LBB17_51:
+_ab8a815a3d735ad3_LBB19_51:
 	li r27, 3
-_ab8a815a3d735ad3_LBB17_52:
+_ab8a815a3d735ad3_LBB19_52:
 	mr	r3, r30
 	mr	r4, r29
 	li r5, 4
@@ -1571,8 +1837,8 @@ _ab8a815a3d735ad3_LBB17_52:
 	cmplwi	r27, 0
 	addi r29, r29, 16
 	add r30, r30, r28
-	bc 12, gt, _ab8a815a3d735ad3_LBB17_52
-_ab8a815a3d735ad3_LBB17_53:
+	bc 12, gt, _ab8a815a3d735ad3_LBB19_52
+_ab8a815a3d735ad3_LBB19_53:
 	fsubs f0, f29, f30
 	li r3, 0
 	stfs f0, 16(r1)
@@ -1580,29 +1846,29 @@ _ab8a815a3d735ad3_LBB17_53:
 	stw r3, 20(r1)
 	lis r5, capturedXLow@ha
 	stw r3, 24(r1)
-	lis r3, _ab8a815a3d735ad3_LCPI17_0@ha
+	lis r3, _ab8a815a3d735ad3_LCPI19_0@ha
 	stfs f0, 32(r1)
 	lis r4, gVRSharedMemory@ha
-	lfs f0, _ab8a815a3d735ad3_LCPI17_0@l(r3)
+	lfs f0, _ab8a815a3d735ad3_LCPI19_0@l(r3)
 	addi r4, r4, gVRSharedMemory@l
 	lwz r3, capturedXLow@l(r5)
 	addi r5, r4, 60
 	fcmpu cr0, f31, f0
 	addi r6, r4, 172
 	stfs f30, 12(r1)
-	bc 12, lt, _ab8a815a3d735ad3_LBB17_55
+	bc 12, lt, _ab8a815a3d735ad3_LBB19_55
 	ori r5, r6, 0
-	b _ab8a815a3d735ad3_LBB17_55
-_ab8a815a3d735ad3_LBB17_55:
+	b _ab8a815a3d735ad3_LBB19_55
+_ab8a815a3d735ad3_LBB19_55:
 	addi r7, r4, 76
 	stfs f28, 28(r1)
 	addi r4, r4, 188
 	lfs f0, 0(r5)
-	bc 12, lt, _ab8a815a3d735ad3_LBB17_56
-	b _ab8a815a3d735ad3_LBB17_57
-_ab8a815a3d735ad3_LBB17_56:
+	bc 12, lt, _ab8a815a3d735ad3_LBB19_56
+	b _ab8a815a3d735ad3_LBB19_57
+_ab8a815a3d735ad3_LBB19_56:
 	addi r4, r7, 0
-_ab8a815a3d735ad3_LBB17_57:
+_ab8a815a3d735ad3_LBB19_57:
 	lwz r5, 0(r3)
 	lwz r8, 40(r3)
 	fmuls f0, f28, f0
@@ -1620,25 +1886,25 @@ _ab8a815a3d735ad3_LBB17_57:
 	bctrl
 	slwi r3, r3, 2
 	cmplwi	r3, 17
-	bge cr0, _ab8a815a3d735ad3_LBB17_59
+	bge cr0, _ab8a815a3d735ad3_LBB19_59
 	addi r4, r1, 12
 	mr	r3, r30
 	li r5, 8
 	li r6, 1
 	bl _ab8a815a3d735ad3_ZL8writeRunjPKjjb
-	b _ab8a815a3d735ad3_LBB17_64
-_ab8a815a3d735ad3_LBB17_59:
+	b _ab8a815a3d735ad3_LBB19_64
+_ab8a815a3d735ad3_LBB19_59:
 	cmplwi	r3, 16
 	li r4, 16
 	li r28, 2
-	bc 12, gt, _ab8a815a3d735ad3_LBB17_61
+	bc 12, gt, _ab8a815a3d735ad3_LBB19_61
 	ori r27, r4, 0
-	b _ab8a815a3d735ad3_LBB17_62
-_ab8a815a3d735ad3_LBB17_61:
+	b _ab8a815a3d735ad3_LBB19_62
+_ab8a815a3d735ad3_LBB19_61:
 	addi r27, r3, 0
-_ab8a815a3d735ad3_LBB17_62:
+_ab8a815a3d735ad3_LBB19_62:
 	addi r29, r1, 12
-_ab8a815a3d735ad3_LBB17_63:
+_ab8a815a3d735ad3_LBB19_63:
 	mr	r3, r30
 	mr	r4, r29
 	li r5, 4
@@ -1648,8 +1914,8 @@ _ab8a815a3d735ad3_LBB17_63:
 	cmplwi	r28, 0
 	addi r29, r29, 16
 	add r30, r30, r27
-	bc 12, gt, _ab8a815a3d735ad3_LBB17_63
-_ab8a815a3d735ad3_LBB17_64:
+	bc 12, gt, _ab8a815a3d735ad3_LBB19_63
+_ab8a815a3d735ad3_LBB19_64:
 	lfd f31, 248(r1)
 	lfd f30, 240(r1)
 	lfd f29, 232(r1)
@@ -1669,11 +1935,11 @@ _ab8a815a3d735ad3_LBB17_64:
 	addi r1, r1, 256
 	mtlr r0
 	blr
-_ab8a815a3d735ad3_Lfunc_end17:
+_ab8a815a3d735ad3_Lfunc_end19:
 
 	.align 4
 hook_capturePointLightUBO:
-_ab8a815a3d735ad3_Lfunc_begin18:
+_ab8a815a3d735ad3_Lfunc_begin20:
 	cmplwi	r3, 0
 	beqlr	cr0
 	cmplwi	r4, 0
@@ -1712,18 +1978,18 @@ _ab8a815a3d735ad3_Ltmp1:
 	lwz r3, 104(r4)
 	stw r3, 28(r7)
 	blr
-_ab8a815a3d735ad3_Lfunc_end18:
+_ab8a815a3d735ad3_Lfunc_end20:
 
 	.align 4
 hook_captureCapsuleLightUBO:
-_ab8a815a3d735ad3_Lfunc_begin19:
+_ab8a815a3d735ad3_Lfunc_begin21:
 	stwu r1, -32(r1)
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB19_5
+	beq	cr0, _ab8a815a3d735ad3_LBB21_5
 	cmplwi	r4, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB19_5
+	beq	cr0, _ab8a815a3d735ad3_LBB21_5
 	cmplwi	r5, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB19_5
+	beq	cr0, _ab8a815a3d735ad3_LBB21_5
 	lis r4, _ab8a815a3d735ad3_ZL19s_capsuleBlockCount@ha
 	addi r6, r4, _ab8a815a3d735ad3_ZL19s_capsuleBlockCount@l
 	li r7, 1
@@ -1734,7 +2000,7 @@ _ab8a815a3d735ad3_Ltmp2:
 	bne cr0, _ab8a815a3d735ad3_Ltmp2
 
 	cmplwi	r4, 15
-	bgt	cr0, _ab8a815a3d735ad3_LBB19_5
+	bgt	cr0, _ab8a815a3d735ad3_LBB21_5
 	lis r6, s_capsuleBlocks@ha
 	mulli r4, r4, 28
 	addi r6, r6, s_capsuleBlocks@l
@@ -1760,19 +2026,19 @@ _ab8a815a3d735ad3_Ltmp2:
 	stwbrx r3, 0, r4
 	lwz r3, 28(r1)
 	stw r3, 24(r6)
-_ab8a815a3d735ad3_LBB19_5:
+_ab8a815a3d735ad3_LBB21_5:
 	addi r1, r1, 32
 	blr
-_ab8a815a3d735ad3_Lfunc_end19:
+_ab8a815a3d735ad3_Lfunc_end21:
 
 	.align 4
-_ab8a815a3d735ad3_LCPI20_0:
+_ab8a815a3d735ad3_LCPI22_0:
 	.int	0x00000000
-_ab8a815a3d735ad3_LCPI20_1:
+_ab8a815a3d735ad3_LCPI22_1:
 	.int	0x3c23d70a
 	.align 4
 hook_captureSpotLightUBO:
-_ab8a815a3d735ad3_Lfunc_begin20:
+_ab8a815a3d735ad3_Lfunc_begin22:
 	mflr r0
 	stwu r1, -96(r1)
 	cmplwi	r3, 0
@@ -1783,40 +2049,40 @@ _ab8a815a3d735ad3_Lfunc_begin20:
 	stw r28, 80(r1)
 	stw r29, 84(r1)
 	stw r30, 88(r1)
-	beq	cr0, _ab8a815a3d735ad3_LBB20_19
+	beq	cr0, _ab8a815a3d735ad3_LBB22_19
 	mr	r27, r4
 	cmplwi	r4, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB20_19
+	beq	cr0, _ab8a815a3d735ad3_LBB22_19
 	mr	r29, r5
 	cmplwi	r5, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB20_19
+	beq	cr0, _ab8a815a3d735ad3_LBB22_19
 	mr	r30, r6
 	cmplwi	r6, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB20_19
+	beq	cr0, _ab8a815a3d735ad3_LBB22_19
 	mr	r28, r3
 	lis r3, sModelRenderContextPtr@ha
 	lwz r3, sModelRenderContextPtr@l(r3)
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB20_19
+	beq	cr0, _ab8a815a3d735ad3_LBB22_19
 	lwz r3, 520(r3)
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB20_19
+	beq	cr0, _ab8a815a3d735ad3_LBB22_19
 	lis r4, gameGetRenderCamera@ha
 	lwz r4, gameGetRenderCamera@l(r4)
 	mtctr r4
 	bctrl
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB20_19
+	beq	cr0, _ab8a815a3d735ad3_LBB22_19
 	addi r3, r3, -4
 	addi r4, r1, 16
 	li r5, 12
 	mtctr r5
-_ab8a815a3d735ad3_LBB20_8:
+_ab8a815a3d735ad3_LBB22_8:
 	lwzu r5, 4(r3)
 	stwu r5, 4(r4)
-	bdnz _ab8a815a3d735ad3_LBB20_8
+	bdnz _ab8a815a3d735ad3_LBB22_8
 	lfsu f0, 12(r29)
-	lis r6, _ab8a815a3d735ad3_LCPI20_0@ha
+	lis r6, _ab8a815a3d735ad3_LCPI22_0@ha
 	lfs f2, 24(r1)
 	li r5, 3
 	lfs f4, 40(r1)
@@ -1846,28 +2112,28 @@ _ab8a815a3d735ad3_LBB20_8:
 	lfs f4, 64(r1)
 	fadds f0, f0, f3
 	stfs f0, 12(r1)
-	lfs f0, _ab8a815a3d735ad3_LCPI20_0@l(r6)
+	lfs f0, _ab8a815a3d735ad3_LCPI22_0@l(r6)
 	stfs f1, 8(r1)
 	fadds f1, f4, f2
 	stfs f1, 16(r1)
 	mtctr r5
 	li r5, 0
 	fmr f1, f0
-_ab8a815a3d735ad3_LBB20_10:
+_ab8a815a3d735ad3_LBB22_10:
 	lfsu f2, 4(r4)
 	lfsx f3, r3, r5
 	fsubs f2, f2, f3
 	fcmpu cr0, f2, f0
-	bge cr0, _ab8a815a3d735ad3_LBB20_12
+	bge cr0, _ab8a815a3d735ad3_LBB22_12
 	fneg f2, f2
-_ab8a815a3d735ad3_LBB20_12:
+_ab8a815a3d735ad3_LBB22_12:
 	fadds f1, f1, f2
 	addi r5, r5, 4
-	bdnz _ab8a815a3d735ad3_LBB20_10
-	lis r3, _ab8a815a3d735ad3_LCPI20_1@ha
-	lfs f0, _ab8a815a3d735ad3_LCPI20_1@l(r3)
+	bdnz _ab8a815a3d735ad3_LBB22_10
+	lis r3, _ab8a815a3d735ad3_LCPI22_1@ha
+	lfs f0, _ab8a815a3d735ad3_LCPI22_1@l(r3)
 	fcmpu cr0, f1, f0
-	bgt	cr0, _ab8a815a3d735ad3_LBB20_19
+	bgt	cr0, _ab8a815a3d735ad3_LBB22_19
 	lis r3, _ab8a815a3d735ad3_ZL21s_spotLightBlockCount@ha
 	addi r4, r3, _ab8a815a3d735ad3_ZL21s_spotLightBlockCount@l
 	li r5, 1
@@ -1878,7 +2144,7 @@ _ab8a815a3d735ad3_Ltmp3:
 	bne cr0, _ab8a815a3d735ad3_Ltmp3
 
 	cmplwi	r3, 7
-	bgt	cr0, _ab8a815a3d735ad3_LBB20_19
+	bgt	cr0, _ab8a815a3d735ad3_LBB22_19
 	mulli r26, r3, 168
 	lis r3, s_spotLightBlocks@ha
 	addi r25, r3, s_spotLightBlocks@l
@@ -1924,13 +2190,13 @@ _ab8a815a3d735ad3_Ltmp3:
 	addi r3, r30, 132
 	stw r5, -8(r25)
 	li r5, 12
-_ab8a815a3d735ad3_LBB20_16:
+_ab8a815a3d735ad3_LBB22_16:
 	lwzx r6, r3, r4
 	addi r5, r5, -1
 	cmplwi	r5, 0
 	addi r4, r4, 4
 	stwu r6, 4(r25)
-	bc 12, gt, _ab8a815a3d735ad3_LBB20_16
+	bc 12, gt, _ab8a815a3d735ad3_LBB22_16
 	lis r5, s_spotLightBlocks@ha
 	addi r5, r5, s_spotLightBlocks@l
 	add r5, r26, r5
@@ -1939,7 +2205,7 @@ _ab8a815a3d735ad3_LBB20_16:
 	li r6, 3
 	addi r5, r5, 76
 	mtctr r6
-_ab8a815a3d735ad3_LBB20_18:
+_ab8a815a3d735ad3_LBB22_18:
 	lwzu r6, 4(r3)
 	lfsu f0, 4(r4)
 	stwu r6, 4(r5)
@@ -1952,8 +2218,8 @@ _ab8a815a3d735ad3_LBB20_18:
 	fmadds f0, f0, f2, f1
 	fmadds f0, f4, f5, f0
 	stfs f0, 12(r5)
-	bdnz _ab8a815a3d735ad3_LBB20_18
-_ab8a815a3d735ad3_LBB20_19:
+	bdnz _ab8a815a3d735ad3_LBB22_18
+_ab8a815a3d735ad3_LBB22_19:
 	lwz r30, 88(r1)
 	lwz r29, 84(r1)
 	lwz r28, 80(r1)
@@ -1964,11 +2230,11 @@ _ab8a815a3d735ad3_LBB20_19:
 	addi r1, r1, 96
 	mtlr r0
 	blr
-_ab8a815a3d735ad3_Lfunc_end20:
+_ab8a815a3d735ad3_Lfunc_end22:
 
 	.align 4
 hook_captureSpotLightTex:
-_ab8a815a3d735ad3_Lfunc_begin21:
+_ab8a815a3d735ad3_Lfunc_begin23:
 	mflr r0
 	stwu r1, -96(r1)
 	cmplwi	r3, 0
@@ -1979,10 +2245,10 @@ _ab8a815a3d735ad3_Lfunc_begin21:
 	stw r28, 80(r1)
 	stw r29, 84(r1)
 	stw r30, 88(r1)
-	beq	cr0, _ab8a815a3d735ad3_LBB21_18
+	beq	cr0, _ab8a815a3d735ad3_LBB23_18
 	mr	r29, r4
 	cmplwi	r4, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB21_18
+	beq	cr0, _ab8a815a3d735ad3_LBB23_18
 	mr	r30, r3
 	lis r3, _ab8a815a3d735ad3_ZL21s_spotLightBlockCount@ha
 	lwz r3, _ab8a815a3d735ad3_ZL21s_spotLightBlockCount@l(r3)
@@ -1990,10 +2256,10 @@ _ab8a815a3d735ad3_Lfunc_begin21:
 	lis r5, s_spotLightBlocks@ha
 	addi r5, r5, s_spotLightBlocks@l
 	cmplwi	r3, 8
-	bc 12, lt, _ab8a815a3d735ad3_LBB21_4
+	bc 12, lt, _ab8a815a3d735ad3_LBB23_4
 	ori r3, r4, 0
-	b _ab8a815a3d735ad3_LBB21_4
-_ab8a815a3d735ad3_LBB21_4:
+	b _ab8a815a3d735ad3_LBB23_4
+_ab8a815a3d735ad3_LBB23_4:
 	mulli r27, r3, 168
 	addi r4, r3, 1
 	add r3, r5, r27
@@ -2001,8 +2267,8 @@ _ab8a815a3d735ad3_LBB21_4:
 	mtctr r4
 	addi r28, r3, 104
 	li r4, 0
-_ab8a815a3d735ad3_LBB21_5:
-	bdz _ab8a815a3d735ad3_LBB21_18
+_ab8a815a3d735ad3_LBB23_5:
+	bdz _ab8a815a3d735ad3_LBB23_18
 	mr	r25, r4
 	lwz r4, -168(r3)
 	addi r3, r3, -168
@@ -2010,28 +2276,28 @@ _ab8a815a3d735ad3_LBB21_5:
 	addi r26, r26, -168
 	cmplw	r4, r30
 	addi r4, r25, 1
-	bne	cr0, _ab8a815a3d735ad3_LBB21_5
+	bne	cr0, _ab8a815a3d735ad3_LBB23_5
 	lis r3, sModelRenderContextPtr@ha
 	lwz r3, sModelRenderContextPtr@l(r3)
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB21_18
+	beq	cr0, _ab8a815a3d735ad3_LBB23_18
 	lwz r3, 520(r3)
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB21_18
+	beq	cr0, _ab8a815a3d735ad3_LBB23_18
 	lis r4, gameGetRenderCamera@ha
 	lwz r4, gameGetRenderCamera@l(r4)
 	mtctr r4
 	bctrl
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB21_18
+	beq	cr0, _ab8a815a3d735ad3_LBB23_18
 	addi r3, r3, -4
 	addi r4, r1, 16
 	li r5, 12
 	mtctr r5
-_ab8a815a3d735ad3_LBB21_11:
+_ab8a815a3d735ad3_LBB23_11:
 	lwzu r5, 4(r3)
 	stwu r5, 4(r4)
-	bdnz _ab8a815a3d735ad3_LBB21_11
+	bdnz _ab8a815a3d735ad3_LBB23_11
 	lis r5, s_spotLightBlocks@ha
 	mulli r6, r25, -168
 	addi r5, r5, s_spotLightBlocks@l
@@ -2042,14 +2308,14 @@ _ab8a815a3d735ad3_LBB21_11:
 	addi r6, r6, -68
 	addi r7, r27, -52
 	li r8, 4
-_ab8a815a3d735ad3_LBB21_13:
+_ab8a815a3d735ad3_LBB23_13:
 	slwi r9, r4, 4
 	add r11, r6, r9
 	add r10, r29, r9
 	add r11, r5, r11
 	mr	r12, r3
 	mtctr r8
-_ab8a815a3d735ad3_LBB21_14:
+_ab8a815a3d735ad3_LBB23_14:
 	lfsu f1, 4(r12)
 	lfs f2, 4(r10)
 	lfs f3, 16(r12)
@@ -2060,7 +2326,7 @@ _ab8a815a3d735ad3_LBB21_14:
 	fmadds f0, f0, f1, f2
 	fmadds f0, f4, f5, f0
 	stfsu f0, 4(r11)
-	bdnz _ab8a815a3d735ad3_LBB21_14
+	bdnz _ab8a815a3d735ad3_LBB23_14
 	lfs f0, 12(r10)
 	addi r4, r4, 1
 	lfsx f1, r7, r9
@@ -2068,7 +2334,7 @@ _ab8a815a3d735ad3_LBB21_14:
 	addi r28, r28, 16
 	fadds f0, f0, f1
 	stfsx f0, r7, r9
-	bne	cr0, _ab8a815a3d735ad3_LBB21_13
+	bne	cr0, _ab8a815a3d735ad3_LBB23_13
 	lwz r3, 0(r30)
 	lwz r29, 0(r3)
 	lwz r3, 40(r30)
@@ -2082,10 +2348,10 @@ _ab8a815a3d735ad3_LBB21_14:
 	cmplwi	r3, 16
 	stw r3, -140(r27)
 	stw r4, -144(r27)
-	bge cr0, _ab8a815a3d735ad3_LBB21_18
+	bge cr0, _ab8a815a3d735ad3_LBB23_18
 	li r3, 16
 	stw r3, -140(r27)
-_ab8a815a3d735ad3_LBB21_18:
+_ab8a815a3d735ad3_LBB23_18:
 	lwz r30, 88(r1)
 	lwz r29, 84(r1)
 	lwz r28, 80(r1)
@@ -2096,11 +2362,11 @@ _ab8a815a3d735ad3_LBB21_18:
 	addi r1, r1, 96
 	mtlr r0
 	blr
-_ab8a815a3d735ad3_Lfunc_end21:
+_ab8a815a3d735ad3_Lfunc_end23:
 
 	.align 4
 hook_captureLightProxyMVP:
-_ab8a815a3d735ad3_Lfunc_begin22:
+_ab8a815a3d735ad3_Lfunc_begin24:
 	mflr r0
 	stwu r1, -48(r1)
 	cmplwi	r3, 0
@@ -2111,16 +2377,16 @@ _ab8a815a3d735ad3_Lfunc_begin22:
 	stw r28, 32(r1)
 	stw r29, 36(r1)
 	stw r30, 40(r1)
-	beq	cr0, _ab8a815a3d735ad3_LBB22_39
+	beq	cr0, _ab8a815a3d735ad3_LBB24_39
 	mr	r28, r4
 	cmplwi	r4, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB22_39
+	beq	cr0, _ab8a815a3d735ad3_LBB24_39
 	mr	r27, r5
 	cmplwi	r5, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB22_39
+	beq	cr0, _ab8a815a3d735ad3_LBB24_39
 	mr	r30, r6
 	cmplwi	r6, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB22_39
+	beq	cr0, _ab8a815a3d735ad3_LBB24_39
 	mr	r29, r3
 	lwz r3, 0(r3)
 	li r26, 0
@@ -2128,15 +2394,15 @@ _ab8a815a3d735ad3_Lfunc_begin22:
 	lhz r3, 4(r25)
 	cmplwi	r3, 0
 	li r3, 0
-	bne	cr0, _ab8a815a3d735ad3_LBB22_9
+	bne	cr0, _ab8a815a3d735ad3_LBB24_9
 	lhz r3, 16(r25)
 	cmplwi	r3, 64
 	li r3, 0
-	bne	cr0, _ab8a815a3d735ad3_LBB22_9
+	bne	cr0, _ab8a815a3d735ad3_LBB24_9
 	lwz r3, 8(r29)
 	cmplwi	r3, 112
 	li r3, 0
-	blt	cr0, _ab8a815a3d735ad3_LBB22_9
+	blt	cr0, _ab8a815a3d735ad3_LBB24_9
 	lwz r3, 40(r29)
 	lbz r4, 8(r25)
 	lwz r3, 28(r3)
@@ -2146,7 +2412,7 @@ _ab8a815a3d735ad3_Lfunc_begin22:
 	clrlwi	r3, r3, 2
 	cmplwi	r3, 4
 	li r3, 0
-	bne	cr0, _ab8a815a3d735ad3_LBB22_9
+	bne	cr0, _ab8a815a3d735ad3_LBB24_9
 	lwz r3, 40(r29)
 	lbz r4, 20(r25)
 	lwz r3, 28(r3)
@@ -2157,18 +2423,18 @@ _ab8a815a3d735ad3_Lfunc_begin22:
 	xori r3, r3, 4
 	cntlzw	r3, r3
 	srwi r3, r3, 5
-_ab8a815a3d735ad3_LBB22_9:
+_ab8a815a3d735ad3_LBB24_9:
 	li r4, 128
 	mtctr r4
 	lis r4, s_proxyBlocks@ha
 	addi r4, r4, s_proxyBlocks@l
 	addi r4, r4, -180
-_ab8a815a3d735ad3_LBB22_10:
+_ab8a815a3d735ad3_LBB24_10:
 	lwzu r5, 180(r4)
 	cmplw	r5, r29
-	beq	cr0, _ab8a815a3d735ad3_LBB22_29
+	beq	cr0, _ab8a815a3d735ad3_LBB24_29
 	addi r26, r26, 1
-	bdnz _ab8a815a3d735ad3_LBB22_10
+	bdnz _ab8a815a3d735ad3_LBB24_10
 	li r4, 128
 	lis r6, s_proxyBlocks@ha
 	mtctr r4
@@ -2176,10 +2442,10 @@ _ab8a815a3d735ad3_LBB22_10:
 	li r5, 0
 	addi r4, r4, -180
 	li r6, -1
-_ab8a815a3d735ad3_LBB22_13:
+_ab8a815a3d735ad3_LBB24_13:
 	lwzu r7, 180(r4)
 	cmplwi	r7, 0
-	bne	cr0, _ab8a815a3d735ad3_LBB22_15
+	bne	cr0, _ab8a815a3d735ad3_LBB24_15
 _ab8a815a3d735ad3_Ltmp4:
 	lwarx r7, 0, r4
 	cmpw	r7, r5
@@ -2189,91 +2455,91 @@ _ab8a815a3d735ad3_Ltmp4:
 _ab8a815a3d735ad3_Ltmp5:
 
 	cmplwi	r7, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB22_24
-_ab8a815a3d735ad3_LBB22_15:
-	bdnz _ab8a815a3d735ad3_LBB22_13
+	beq	cr0, _ab8a815a3d735ad3_LBB24_24
+_ab8a815a3d735ad3_LBB24_15:
+	bdnz _ab8a815a3d735ad3_LBB24_13
 	li r4, 128
 	lis r5, s_proxyBlocks@ha
 	mtctr r4
 	addi r4, r5, s_proxyBlocks@l
 	addi r5, r4, -180
 	li r4, 0
-_ab8a815a3d735ad3_LBB22_17:
+_ab8a815a3d735ad3_LBB24_17:
 	lwzu r6, 180(r5)
 	cmpwi	r6, -1
-	beq	cr0, _ab8a815a3d735ad3_LBB22_21
+	beq	cr0, _ab8a815a3d735ad3_LBB24_21
 	cmplwi	r4, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB22_20
+	beq	cr0, _ab8a815a3d735ad3_LBB24_20
 	lwz r6, 176(r5)
 	lwz r7, 176(r4)
 	cmplw	r6, r7
-	bge cr0, _ab8a815a3d735ad3_LBB22_21
-_ab8a815a3d735ad3_LBB22_20:
+	bge cr0, _ab8a815a3d735ad3_LBB24_21
+_ab8a815a3d735ad3_LBB24_20:
 	mr	r4, r5
-_ab8a815a3d735ad3_LBB22_21:
-	bdnz _ab8a815a3d735ad3_LBB22_17
+_ab8a815a3d735ad3_LBB24_21:
+	bdnz _ab8a815a3d735ad3_LBB24_17
 	cmplwi	r4, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB22_39
+	beq	cr0, _ab8a815a3d735ad3_LBB24_39
 	li r5, -1
 	stw r5, 0(r4)
-_ab8a815a3d735ad3_LBB22_24:
+_ab8a815a3d735ad3_LBB24_24:
 	li r5, 0
 	mr	r6, r4
 	stwu r5, 8(r6)
 	li r7, 16
 	stw r27, -4(r6)
 	mtctr r7
-_ab8a815a3d735ad3_LBB22_25:
+_ab8a815a3d735ad3_LBB24_25:
 	lwzx r7, r28, r5
 	addi r5, r5, 4
 	stwu r7, 4(r6)
-	bdnz _ab8a815a3d735ad3_LBB22_25
+	bdnz _ab8a815a3d735ad3_LBB24_25
 	li r7, 12
 	addi r5, r29, 88
 	addi r6, r4, 72
 	mtctr r7
 	li r7, 0
-_ab8a815a3d735ad3_LBB22_27:
+_ab8a815a3d735ad3_LBB24_27:
 	lwzx r8, r30, r7
 	stwu r8, 4(r6)
 	lwzx r8, r5, r7
 	addi r7, r7, 4
 	stw r8, 48(r6)
-	bdnz _ab8a815a3d735ad3_LBB22_27
+	bdnz _ab8a815a3d735ad3_LBB24_27
 	lis r5, sFrameCounter@ha
 	lwz r5, sFrameCounter@l(r5)
 	stw r3, 172(r4)
 	stw r5, 176(r4)
 	stw r29, 0(r4)
-	b _ab8a815a3d735ad3_LBB22_39
-_ab8a815a3d735ad3_LBB22_29:
+	b _ab8a815a3d735ad3_LBB24_39
+_ab8a815a3d735ad3_LBB24_29:
 	lis r4, s_proxyBlocks@ha
 	mulli r5, r26, 180
 	addi r6, r4, s_proxyBlocks@l
 	add r4, r6, r5
 	lwz r7, 4(r4)
 	cmplw	r7, r27
-	beq	cr0, _ab8a815a3d735ad3_LBB22_34
+	beq	cr0, _ab8a815a3d735ad3_LBB24_34
 	lwz r7, 8(r4)
 	cmplw	r7, r27
-	beq	cr0, _ab8a815a3d735ad3_LBB22_34
+	beq	cr0, _ab8a815a3d735ad3_LBB24_34
 	cmplwi	r7, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB22_33
+	beq	cr0, _ab8a815a3d735ad3_LBB24_33
 	stw r27, 4(r4)
 	li r27, 0
-_ab8a815a3d735ad3_LBB22_33:
+_ab8a815a3d735ad3_LBB24_33:
 	stw r27, 8(r4)
-_ab8a815a3d735ad3_LBB22_34:
+_ab8a815a3d735ad3_LBB24_34:
 	mulli r8, r26, 180
 	add r6, r8, r6
 	addi r7, r28, -4
 	li r8, 16
 	addi r6, r6, 8
 	mtctr r8
-_ab8a815a3d735ad3_LBB22_35:
+_ab8a815a3d735ad3_LBB24_35:
 	lwzu r8, 4(r7)
 	stwu r8, 4(r6)
-	bdnz _ab8a815a3d735ad3_LBB22_35
+	bdnz _ab8a815a3d735ad3_LBB24_35
 	li r7, 12
 	mtctr r7
 	lis r7, s_proxyBlocks@ha
@@ -2282,18 +2548,18 @@ _ab8a815a3d735ad3_LBB22_35:
 	addi r6, r29, 88
 	addi r5, r5, 72
 	li r7, 0
-_ab8a815a3d735ad3_LBB22_37:
+_ab8a815a3d735ad3_LBB24_37:
 	lwzx r8, r30, r7
 	stwu r8, 4(r5)
 	lwzx r8, r6, r7
 	addi r7, r7, 4
 	stw r8, 48(r5)
-	bdnz _ab8a815a3d735ad3_LBB22_37
+	bdnz _ab8a815a3d735ad3_LBB24_37
 	lis r5, sFrameCounter@ha
 	lwz r5, sFrameCounter@l(r5)
 	stw r3, 172(r4)
 	stw r5, 176(r4)
-_ab8a815a3d735ad3_LBB22_39:
+_ab8a815a3d735ad3_LBB24_39:
 	lwz r30, 40(r1)
 	lwz r29, 36(r1)
 	lwz r28, 32(r1)
@@ -2304,33 +2570,33 @@ _ab8a815a3d735ad3_LBB22_39:
 	addi r1, r1, 48
 	mtlr r0
 	blr
-_ab8a815a3d735ad3_Lfunc_end22:
+_ab8a815a3d735ad3_Lfunc_end24:
 
 	.align 4
 hook_captureStampBind:
-_ab8a815a3d735ad3_Lfunc_begin23:
+_ab8a815a3d735ad3_Lfunc_begin25:
 	cmplwi	r3, 0
 	beqlr	cr0
 	lis r4, _ab8a815a3d735ad3_ZL16s_stampBindCount@ha
 	lwz r5, _ab8a815a3d735ad3_ZL16s_stampBindCount@l(r4)
 	cmplwi	r5, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB23_7
+	beq	cr0, _ab8a815a3d735ad3_LBB25_7
 	cmplwi	r5, 128
 	li r6, 128
-	bc 12, lt, _ab8a815a3d735ad3_LBB23_4
+	bc 12, lt, _ab8a815a3d735ad3_LBB25_4
 	ori r5, r6, 0
-	b _ab8a815a3d735ad3_LBB23_4
-_ab8a815a3d735ad3_LBB23_4:
+	b _ab8a815a3d735ad3_LBB25_4
+_ab8a815a3d735ad3_LBB25_4:
 	lis r6, s_stampBinds@ha
 	addi r6, r6, s_stampBinds@l
 	mtctr r5
 	addi r5, r6, -8
-_ab8a815a3d735ad3_LBB23_5:
+_ab8a815a3d735ad3_LBB25_5:
 	lwzu r6, 8(r5)
 	cmplw	r6, r3
 	beqlr	cr0
-	bdnz _ab8a815a3d735ad3_LBB23_5
-_ab8a815a3d735ad3_LBB23_7:
+	bdnz _ab8a815a3d735ad3_LBB25_5
+_ab8a815a3d735ad3_LBB25_7:
 	addi r5, r4, _ab8a815a3d735ad3_ZL16s_stampBindCount@l
 	li r6, 1
 _ab8a815a3d735ad3_Ltmp6:
@@ -2348,22 +2614,22 @@ _ab8a815a3d735ad3_Ltmp6:
 	li r3, 0
 	stw r3, 4(r5)
 	blr
-_ab8a815a3d735ad3_Lfunc_end23:
+_ab8a815a3d735ad3_Lfunc_end25:
 
 	.align 4
-_ab8a815a3d735ad3_LCPI24_0:
+_ab8a815a3d735ad3_LCPI26_0:
 	.int	0x00000000
-_ab8a815a3d735ad3_LCPI24_1:
+_ab8a815a3d735ad3_LCPI26_1:
 	.int	0x3fb504f3
-_ab8a815a3d735ad3_LCPI24_3:
+_ab8a815a3d735ad3_LCPI26_3:
 	.int	0x3e800000
 	.align 4
-_ab8a815a3d735ad3_LCPI24_2:
+_ab8a815a3d735ad3_LCPI26_2:
 	.int	0xbf800000
 	.int	0x3f800000
 	.align 4
 hook_recalcPointLightUniforms:
-_ab8a815a3d735ad3_Lfunc_begin24:
+_ab8a815a3d735ad3_Lfunc_begin26:
 	mflr r0
 	stwu r1, -512(r1)
 	.int 0x7D800026 ; mfcr r12
@@ -2411,60 +2677,60 @@ _ab8a815a3d735ad3_Lfunc_begin24:
 	lwz r3, _ab8a815a3d735ad3_ZL16s_stampBindCount@l(r3)
 	lwz r4, gVRSharedMemory@l(r4)
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB24_52
+	beq	cr0, _ab8a815a3d735ad3_LBB26_52
 	cmplwi	r4, 1
-	bne	cr0, _ab8a815a3d735ad3_LBB24_52
-	lis r4, _ab8a815a3d735ad3_LCPI24_0@ha
-	lfs f0, _ab8a815a3d735ad3_LCPI24_0@l(r4)
+	bne	cr0, _ab8a815a3d735ad3_LBB26_52
+	lis r4, _ab8a815a3d735ad3_LCPI26_0@ha
+	lfs f0, _ab8a815a3d735ad3_LCPI26_0@l(r4)
 	lis r4, gVRSharedMemory@ha
 	li r6, 164
 	li r7, 52
 	fcmpu cr0, f31, f0
 	addi r5, r4, gVRSharedMemory@l
-	bc 12, lt, _ab8a815a3d735ad3_LBB24_4
+	bc 12, lt, _ab8a815a3d735ad3_LBB26_4
 	ori r28, r6, 0
-	b _ab8a815a3d735ad3_LBB24_5
-_ab8a815a3d735ad3_LBB24_4:
+	b _ab8a815a3d735ad3_LBB26_5
+_ab8a815a3d735ad3_LBB26_4:
 	addi r28, r7, 0
-_ab8a815a3d735ad3_LBB24_5:
+_ab8a815a3d735ad3_LBB26_5:
 	li r4, 1
 	lfsx f1, r5, r28
 	fcmpu cr1, f1, f0
-	beq	cr1, _ab8a815a3d735ad3_LBB24_52
+	beq	cr1, _ab8a815a3d735ad3_LBB26_52
 	addi r6, r5, 72
 	addi r7, r5, 184
-	bc 12, lt, _ab8a815a3d735ad3_LBB24_8
+	bc 12, lt, _ab8a815a3d735ad3_LBB26_8
 	ori r6, r7, 0
-	b _ab8a815a3d735ad3_LBB24_8
-_ab8a815a3d735ad3_LBB24_8:
+	b _ab8a815a3d735ad3_LBB26_8
+_ab8a815a3d735ad3_LBB26_8:
 	lfs f1, 0(r6)
 	fcmpu cr1, f1, f0
-	beq	cr1, _ab8a815a3d735ad3_LBB24_52
+	beq	cr1, _ab8a815a3d735ad3_LBB26_52
 	cmplwi cr1, r3, 128
 	li r4, 128
-	lis r10, _ab8a815a3d735ad3_LCPI24_0@ha
-	bc 12, 4*cr1+lt, _ab8a815a3d735ad3_LBB24_11
+	lis r10, _ab8a815a3d735ad3_LCPI26_0@ha
+	bc 12, 4*cr1+lt, _ab8a815a3d735ad3_LBB26_11
 	ori r20, r4, 0
-	b _ab8a815a3d735ad3_LBB24_12
-_ab8a815a3d735ad3_LBB24_11:
+	b _ab8a815a3d735ad3_LBB26_12
+_ab8a815a3d735ad3_LBB26_11:
 	addi r20, r3, 0
-_ab8a815a3d735ad3_LBB24_12:
-	lis r3, _ab8a815a3d735ad3_LCPI24_1@ha
-	lfs f30, _ab8a815a3d735ad3_LCPI24_0@l(r10)
+_ab8a815a3d735ad3_LBB26_12:
+	lis r3, _ab8a815a3d735ad3_LCPI26_1@ha
+	lfs f30, _ab8a815a3d735ad3_LCPI26_0@l(r10)
 	addi r6, r5, 116
-	lfs f29, _ab8a815a3d735ad3_LCPI24_1@l(r3)
+	lfs f29, _ab8a815a3d735ad3_LCPI26_1@l(r3)
 	addi r7, r5, 4
 	addi r8, r5, 164
 	addi r5, r5, 52
 	lis r11, s_proxyBlocks@ha
 	lis r12, gVRSharedMemory@ha
 	lis r9, s_stampBinds@ha
-	bc 12, lt, _ab8a815a3d735ad3_LBB24_14
+	bc 12, lt, _ab8a815a3d735ad3_LBB26_14
 	ori r4, r8, 0
-	b _ab8a815a3d735ad3_LBB24_15
-_ab8a815a3d735ad3_LBB24_14:
+	b _ab8a815a3d735ad3_LBB26_15
+_ab8a815a3d735ad3_LBB26_14:
 	addi r4, r5, 0
-_ab8a815a3d735ad3_LBB24_15:
+_ab8a815a3d735ad3_LBB26_15:
 	addi r17, r11, s_proxyBlocks@l
 	addi r16, r12, gVRSharedMemory@l
 	addi r27, r1, 76
@@ -2474,73 +2740,73 @@ _ab8a815a3d735ad3_LBB24_15:
 	addi r30, r1, 80
 	li r22, 4
 	addi r29, r1, 244
-	bc 12, lt, _ab8a815a3d735ad3_LBB24_17
+	bc 12, lt, _ab8a815a3d735ad3_LBB26_17
 	ori r19, r6, 0
-	b _ab8a815a3d735ad3_LBB24_18
-_ab8a815a3d735ad3_LBB24_17:
+	b _ab8a815a3d735ad3_LBB26_18
+_ab8a815a3d735ad3_LBB26_17:
 	addi r19, r7, 0
-_ab8a815a3d735ad3_LBB24_18:
+_ab8a815a3d735ad3_LBB26_18:
 	addi r18, r9, s_stampBinds@l
 	addi r15, r4, -16
 	addi r14, r17, -180
 	addi r31, r16, 60
 	addi r23, r16, 172
-_ab8a815a3d735ad3_LBB24_19:
+_ab8a815a3d735ad3_LBB26_19:
 	slwi r3, r26, 3
 	fcmpu cr0, f31, f30
 	add r21, r18, r3
-	bge cr0, _ab8a815a3d735ad3_LBB24_28
+	bge cr0, _ab8a815a3d735ad3_LBB26_28
 	li r3, 0
 	stw r3, 4(r21)
 	mr	r4, r14
 	mtctr r24
-_ab8a815a3d735ad3_LBB24_21:
+_ab8a815a3d735ad3_LBB26_21:
 	lwzu r5, 180(r4)
 	addi r5, r5, 1
 	cmplwi	r5, 2
-	bge cr0, _ab8a815a3d735ad3_LBB24_23
-_ab8a815a3d735ad3_LBB24_22:
+	bge cr0, _ab8a815a3d735ad3_LBB26_23
+_ab8a815a3d735ad3_LBB26_22:
 	addi r3, r3, 1
-	bdnz _ab8a815a3d735ad3_LBB24_21
-	b _ab8a815a3d735ad3_LBB24_28
-_ab8a815a3d735ad3_LBB24_23:
+	bdnz _ab8a815a3d735ad3_LBB26_21
+	b _ab8a815a3d735ad3_LBB26_28
+_ab8a815a3d735ad3_LBB26_23:
 	lwz r5, 172(r4)
 	cmplwi	r5, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB24_22
+	beq	cr0, _ab8a815a3d735ad3_LBB26_22
 	lwz r5, 0(r21)
 	lwz r6, 4(r4)
 	cmplw	r6, r5
-	beq	cr0, _ab8a815a3d735ad3_LBB24_27
+	beq	cr0, _ab8a815a3d735ad3_LBB26_27
 	lwz r6, 8(r4)
 	cmplwi	r6, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB24_22
+	beq	cr0, _ab8a815a3d735ad3_LBB26_22
 	cmplw	r6, r5
-	bne	cr0, _ab8a815a3d735ad3_LBB24_22
-_ab8a815a3d735ad3_LBB24_27:
+	bne	cr0, _ab8a815a3d735ad3_LBB26_22
+_ab8a815a3d735ad3_LBB26_27:
 	lis r5, sFrameCounter@ha
 	lwz r5, sFrameCounter@l(r5)
 	addi r3, r3, 1
 	stw r3, 4(r21)
 	stw r5, 176(r4)
-_ab8a815a3d735ad3_LBB24_28:
+_ab8a815a3d735ad3_LBB26_28:
 	lwz r3, 0(r21)
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB24_50
+	beq	cr0, _ab8a815a3d735ad3_LBB26_50
 	lwz r3, 4(r21)
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB24_50
+	beq	cr0, _ab8a815a3d735ad3_LBB26_50
 	mulli r3, r3, 180
 	add r3, r17, r3
 	lwz r4, -180(r3)
 	cmplwi	r4, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB24_50
+	beq	cr0, _ab8a815a3d735ad3_LBB26_50
 	lwz r4, -8(r3)
 	cmplwi	r4, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB24_50
+	beq	cr0, _ab8a815a3d735ad3_LBB26_50
 	addi r3, r3, -60
 	li r4, 0
 	li r5, 0
-_ab8a815a3d735ad3_LBB24_33:
+_ab8a815a3d735ad3_LBB26_33:
 	slwi r7, r5, 4
 	mr	r6, r19
 	lfsux f0, r6, r7
@@ -2551,7 +2817,7 @@ _ab8a815a3d735ad3_LBB24_33:
 	mr	r9, r3
 	lfs f2, 8(r6)
 	mtctr r22
-_ab8a815a3d735ad3_LBB24_34:
+_ab8a815a3d735ad3_LBB26_34:
 	lfsu f3, 4(r9)
 	addi r7, r7, 4
 	lfs f4, 16(r9)
@@ -2560,14 +2826,14 @@ _ab8a815a3d735ad3_LBB24_34:
 	fmadds f3, f0, f3, f4
 	fmadds f3, f2, f5, f3
 	stfsu f3, 4(r8)
-	bdnz _ab8a815a3d735ad3_LBB24_34
+	bdnz _ab8a815a3d735ad3_LBB26_34
 	lfs f0, 12(r6)
 	addi r5, r5, 1
 	cmplwi	r5, 3
 	addi r4, r4, 16
 	fadds f0, f3, f0
 	stfsx f0, r27, r7
-	bne	cr0, _ab8a815a3d735ad3_LBB24_33
+	bne	cr0, _ab8a815a3d735ad3_LBB26_33
 	lis r3, gameMTXInverse@ha
 	lwz r3, gameMTXInverse@l(r3)
 	mr	r4, r29
@@ -2575,34 +2841,34 @@ _ab8a815a3d735ad3_LBB24_34:
 	mr	r3, r30
 	bctrl
 	fcmpu cr0, f31, f30
-	bc 12, lt, _ab8a815a3d735ad3_LBB24_38
+	bc 12, lt, _ab8a815a3d735ad3_LBB26_38
 	ori r3, r23, 0
-	b _ab8a815a3d735ad3_LBB24_39
-_ab8a815a3d735ad3_LBB24_38:
+	b _ab8a815a3d735ad3_LBB26_39
+_ab8a815a3d735ad3_LBB26_38:
 	addi r3, r31, 0
-_ab8a815a3d735ad3_LBB24_39:
+_ab8a815a3d735ad3_LBB26_39:
 	lfsx f0, r16, r28
 	addi r4, r16, 188
 	lfs f1, 0(r3)
 	addi r3, r16, 76
-	bc 12, lt, _ab8a815a3d735ad3_LBB24_41
+	bc 12, lt, _ab8a815a3d735ad3_LBB26_41
 	ori r3, r4, 0
-	b _ab8a815a3d735ad3_LBB24_41
-_ab8a815a3d735ad3_LBB24_41:
+	b _ab8a815a3d735ad3_LBB26_41
+_ab8a815a3d735ad3_LBB26_41:
 	addi r4, r16, 72
 	fdivs f0, f1, f0
 	lfs f1, 0(r3)
 	addi r3, r16, 184
-	bc 12, lt, _ab8a815a3d735ad3_LBB24_42
-	b _ab8a815a3d735ad3_LBB24_43
-_ab8a815a3d735ad3_LBB24_42:
+	bc 12, lt, _ab8a815a3d735ad3_LBB26_42
+	b _ab8a815a3d735ad3_LBB26_43
+_ab8a815a3d735ad3_LBB26_42:
 	addi r3, r4, 0
-_ab8a815a3d735ad3_LBB24_43:
+_ab8a815a3d735ad3_LBB26_43:
 	li r4, 0
 	lfs f2, 0(r3)
 	li r3, 3
 	fdivs f1, f1, f2
-_ab8a815a3d735ad3_LBB24_44:
+_ab8a815a3d735ad3_LBB26_44:
 	slwi r6, r4, 4
 	add r5, r6, r30
 	lfsux f2, r6, r29
@@ -2614,17 +2880,17 @@ _ab8a815a3d735ad3_LBB24_44:
 	fsubs f2, f4, f2
 	stfs f2, 8(r6)
 	li r6, 0
-_ab8a815a3d735ad3_LBB24_45:
+_ab8a815a3d735ad3_LBB26_45:
 	lfsu f2, 4(r5)
 	addi r6, r6, 1
 	cmplwi	r6, 3
 	fmuls f2, f2, f29
 	stfs f2, 0(r5)
-	bne	cr0, _ab8a815a3d735ad3_LBB24_45
+	bne	cr0, _ab8a815a3d735ad3_LBB26_45
 	addi r3, r3, -1
 	cmplwi	r3, 0
 	addi r4, r4, 1
-	bc 12, gt, _ab8a815a3d735ad3_LBB24_44
+	bc 12, gt, _ab8a815a3d735ad3_LBB26_44
 	lfs f0, 80(r1)
 	mr	r3, r15
 	lfs f1, 96(r1)
@@ -2640,7 +2906,7 @@ _ab8a815a3d735ad3_LBB24_45:
 	lfs f10, 108(r1)
 	lfs f11, 124(r1)
 	mtctr r22
-_ab8a815a3d735ad3_LBB24_48:
+_ab8a815a3d735ad3_LBB26_48:
 	lfsu f12, 16(r3)
 	lfs f13, 4(r3)
 	lfs f28, 8(r3)
@@ -2662,7 +2928,7 @@ _ab8a815a3d735ad3_LBB24_48:
 	stfs f26, 4(r4)
 	stfs f27, 8(r4)
 	stfs f12, 12(r4)
-	bdnz _ab8a815a3d735ad3_LBB24_48
+	bdnz _ab8a815a3d735ad3_LBB26_48
 	lwz r3, 0(r21)
 	addi r4, r1, 180
 	li r5, 16
@@ -2674,72 +2940,72 @@ _ab8a815a3d735ad3_LBB24_48:
 	li r6, 1
 	addi r3, r3, 64
 	bl _ab8a815a3d735ad3_ZL8writeRunjPKjjb
-_ab8a815a3d735ad3_LBB24_50:
+_ab8a815a3d735ad3_LBB26_50:
 	addi r26, r26, 1
 	cmplw	r26, r20
-	bne	cr0, _ab8a815a3d735ad3_LBB24_19
+	bne	cr0, _ab8a815a3d735ad3_LBB26_19
 	lis r3, gVRSharedMemory@ha
 	lwz r4, gVRSharedMemory@l(r3)
-_ab8a815a3d735ad3_LBB24_52:
+_ab8a815a3d735ad3_LBB26_52:
 	lis r3, _ab8a815a3d735ad3_ZL21s_spotLightBlockCount@ha
 	lwz r3, _ab8a815a3d735ad3_ZL21s_spotLightBlockCount@l(r3)
 	addi r27, r1, 80
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB24_117
+	beq	cr0, _ab8a815a3d735ad3_LBB26_117
 	cmplwi	r4, 1
-	bne	cr0, _ab8a815a3d735ad3_LBB24_117
-	lis r4, _ab8a815a3d735ad3_LCPI24_0@ha
-	lfs f0, _ab8a815a3d735ad3_LCPI24_0@l(r4)
+	bne	cr0, _ab8a815a3d735ad3_LBB26_117
+	lis r4, _ab8a815a3d735ad3_LCPI26_0@ha
+	lfs f0, _ab8a815a3d735ad3_LCPI26_0@l(r4)
 	lis r4, gVRSharedMemory@ha
 	li r5, 164
 	li r6, 52
 	fcmpu cr0, f31, f0
 	addi r4, r4, gVRSharedMemory@l
-	bc 12, lt, _ab8a815a3d735ad3_LBB24_55
-	b _ab8a815a3d735ad3_LBB24_56
-_ab8a815a3d735ad3_LBB24_55:
+	bc 12, lt, _ab8a815a3d735ad3_LBB26_55
+	b _ab8a815a3d735ad3_LBB26_56
+_ab8a815a3d735ad3_LBB26_55:
 	addi r5, r6, 0
-_ab8a815a3d735ad3_LBB24_56:
+_ab8a815a3d735ad3_LBB26_56:
 	lfsx f1, r4, r5
 	fcmpu cr1, f1, f0
-	beq	cr1, _ab8a815a3d735ad3_LBB24_117
+	beq	cr1, _ab8a815a3d735ad3_LBB26_117
 	addi r5, r4, 72
 	addi r6, r4, 184
-	bc 12, lt, _ab8a815a3d735ad3_LBB24_59
+	bc 12, lt, _ab8a815a3d735ad3_LBB26_59
 	ori r5, r6, 0
-	b _ab8a815a3d735ad3_LBB24_59
-_ab8a815a3d735ad3_LBB24_59:
+	b _ab8a815a3d735ad3_LBB26_59
+_ab8a815a3d735ad3_LBB26_59:
 	lfs f1, 0(r5)
 	fcmpu cr1, f1, f0
-	beq	cr1, _ab8a815a3d735ad3_LBB24_117
+	beq	cr1, _ab8a815a3d735ad3_LBB26_117
 	addi r5, r1, 180
 	stw r5, 64(r1)
 	cmplwi cr1, r3, 8
 	li r5, 8
-	lis r11, _ab8a815a3d735ad3_LCPI24_0@ha
-	bc 12, 4*cr1+lt, _ab8a815a3d735ad3_LBB24_62
+	lis r11, _ab8a815a3d735ad3_LCPI26_0@ha
+	bc 12, 4*cr1+lt, _ab8a815a3d735ad3_LBB26_62
 	ori r3, r5, 0
-	b _ab8a815a3d735ad3_LBB24_62
-_ab8a815a3d735ad3_LBB24_62:
+	b _ab8a815a3d735ad3_LBB26_62
+_ab8a815a3d735ad3_LBB26_62:
 	li r6, 116
 	li r7, 4
 	stw r3, 68(r1)
 	addi r3, r1, 140
-	lfs f30, _ab8a815a3d735ad3_LCPI24_0@l(r11)
+	lfs f30, _ab8a815a3d735ad3_LCPI26_0@l(r11)
 	addi r8, r4, 116
 	addi r9, r4, 4
 	addi r10, r4, 164
 	addi r4, r4, 52
 	stw r3, 44(r1)
-	bc 12, lt, _ab8a815a3d735ad3_LBB24_64
+	bc 12, lt, _ab8a815a3d735ad3_LBB26_64
 	ori r3, r6, 0
 	ori r4, r10, 0
 	ori r15, r8, 0
-	b _ab8a815a3d735ad3_LBB24_65
-_ab8a815a3d735ad3_LBB24_64:
+	b _ab8a815a3d735ad3_LBB26_65
+_ab8a815a3d735ad3_LBB26_64:
 	addi r3, r7, 0
 	addi r15, r9, 0
-_ab8a815a3d735ad3_LBB24_65:
+_ab8a815a3d735ad3_LBB26_65:
 	li r30, 144
 	stw r3, 52(r1)
 	lis r3, gVRSharedMemory@ha
@@ -2757,12 +3023,12 @@ _ab8a815a3d735ad3_LBB24_65:
 	addi r0, r1, 164
 	addi r14, r22, s_spotLightBlocks@l
 	stw r3, 40(r1)
-	bc 12, lt, _ab8a815a3d735ad3_LBB24_67
+	bc 12, lt, _ab8a815a3d735ad3_LBB26_67
 	ori r3, r30, 0
-	b _ab8a815a3d735ad3_LBB24_68
-_ab8a815a3d735ad3_LBB24_67:
+	b _ab8a815a3d735ad3_LBB26_68
+_ab8a815a3d735ad3_LBB26_67:
 	addi r3, r29, 0
-_ab8a815a3d735ad3_LBB24_68:
+_ab8a815a3d735ad3_LBB26_68:
 	addi r26, r1, 244
 	addi r24, r1, 92
 	addi r23, r1, 240
@@ -2773,28 +3039,28 @@ _ab8a815a3d735ad3_LBB24_68:
 	addi r18, r15, -16
 	stw r3, 76(r1)
 	addi r22, r14, 64
-	bc 12, lt, _ab8a815a3d735ad3_LBB24_70
+	bc 12, lt, _ab8a815a3d735ad3_LBB26_70
 	ori r3, r12, 0
 	ori r17, r28, 0
-	b _ab8a815a3d735ad3_LBB24_71
-_ab8a815a3d735ad3_LBB24_70:
+	b _ab8a815a3d735ad3_LBB26_71
+_ab8a815a3d735ad3_LBB26_70:
 	addi r3, r21, 0
 	addi r17, r25, 0
-_ab8a815a3d735ad3_LBB24_71:
+_ab8a815a3d735ad3_LBB26_71:
 	li r25, 3
 	stw r0, 56(r1)
 	stw r3, 72(r1)
-_ab8a815a3d735ad3_LBB24_72:
+_ab8a815a3d735ad3_LBB26_72:
 	mulli r4, r20, 168
 	mr	r3, r14
 	lwzux r5, r3, r4
 	cmplwi	r5, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB24_116
+	beq	cr0, _ab8a815a3d735ad3_LBB26_116
 	addi r3, r3, 28
 	add r19, r14, r4
 	li r4, 0
 	li r5, 0
-_ab8a815a3d735ad3_LBB24_74:
+_ab8a815a3d735ad3_LBB26_74:
 	slwi r7, r5, 4
 	mr	r6, r15
 	lfsux f0, r6, r7
@@ -2805,7 +3071,7 @@ _ab8a815a3d735ad3_LBB24_74:
 	mr	r9, r3
 	lfs f2, 8(r6)
 	mtctr r16
-_ab8a815a3d735ad3_LBB24_75:
+_ab8a815a3d735ad3_LBB26_75:
 	lfsu f3, 4(r9)
 	addi r7, r7, 4
 	lfs f4, 16(r9)
@@ -2814,14 +3080,14 @@ _ab8a815a3d735ad3_LBB24_75:
 	fmadds f3, f0, f3, f4
 	fmadds f3, f2, f5, f3
 	stfsu f3, 4(r8)
-	bdnz _ab8a815a3d735ad3_LBB24_75
+	bdnz _ab8a815a3d735ad3_LBB26_75
 	lfs f0, 12(r6)
 	addi r5, r5, 1
 	cmplwi	r5, 3
 	addi r4, r4, 16
 	fadds f0, f3, f0
 	stfsx f0, r23, r7
-	bne	cr0, _ab8a815a3d735ad3_LBB24_74
+	bne	cr0, _ab8a815a3d735ad3_LBB26_74
 	lfs f0, 244(r1)
 	lfs f1, 260(r1)
 	lfs f2, 276(r1)
@@ -2837,7 +3103,7 @@ _ab8a815a3d735ad3_LBB24_75:
 	mtctr r16
 	lwz r3, 48(r1)
 	lwz r4, 60(r1)
-_ab8a815a3d735ad3_LBB24_78:
+_ab8a815a3d735ad3_LBB26_78:
 	lfsu f12, 16(r3)
 	lfs f13, 4(r3)
 	lfs f29, 8(r3)
@@ -2859,31 +3125,31 @@ _ab8a815a3d735ad3_LBB24_78:
 	stfs f27, 4(r4)
 	stfs f28, 8(r4)
 	stfs f12, 12(r4)
-	bdnz _ab8a815a3d735ad3_LBB24_78
+	bdnz _ab8a815a3d735ad3_LBB26_78
 	lwz r3, 12(r19)
 	lwz r4, 4(r19)
 	lwz r5, 8(r19)
 	cmplwi	r3, 17
 	add r29, r5, r4
-	bge cr0, _ab8a815a3d735ad3_LBB24_81
+	bge cr0, _ab8a815a3d735ad3_LBB26_81
 	lwz r4, 64(r1)
 	mr	r3, r29
 	li r5, 16
 	li r6, 1
 	bl _ab8a815a3d735ad3_ZL8writeRunjPKjjb
-	b _ab8a815a3d735ad3_LBB24_86
-_ab8a815a3d735ad3_LBB24_81:
+	b _ab8a815a3d735ad3_LBB26_86
+_ab8a815a3d735ad3_LBB26_81:
 	lwz r28, 64(r1)
 	cmplwi	r3, 16
 	li r4, 16
-	bc 12, gt, _ab8a815a3d735ad3_LBB24_83
+	bc 12, gt, _ab8a815a3d735ad3_LBB26_83
 	ori r30, r4, 0
-	b _ab8a815a3d735ad3_LBB24_84
-_ab8a815a3d735ad3_LBB24_83:
+	b _ab8a815a3d735ad3_LBB26_84
+_ab8a815a3d735ad3_LBB26_83:
 	addi r30, r3, 0
-_ab8a815a3d735ad3_LBB24_84:
+_ab8a815a3d735ad3_LBB26_84:
 	li r21, 4
-_ab8a815a3d735ad3_LBB24_85:
+_ab8a815a3d735ad3_LBB26_85:
 	mr	r3, r29
 	mr	r4, r28
 	li r5, 4
@@ -2893,29 +3159,29 @@ _ab8a815a3d735ad3_LBB24_85:
 	cmplwi	r21, 0
 	addi r28, r28, 16
 	add r29, r29, r30
-	bc 12, gt, _ab8a815a3d735ad3_LBB24_85
-_ab8a815a3d735ad3_LBB24_86:
+	bc 12, gt, _ab8a815a3d735ad3_LBB26_85
+_ab8a815a3d735ad3_LBB26_86:
 	lwz r3, 52(r1)
 	addi r4, r31, 120
 	lwz r6, 72(r1)
 	fcmpu cr0, f31, f30
 	lfsx f3, r31, r3
 	addi r3, r31, 8
-	bc 12, lt, _ab8a815a3d735ad3_LBB24_88
+	bc 12, lt, _ab8a815a3d735ad3_LBB26_88
 	ori r3, r4, 0
-	b _ab8a815a3d735ad3_LBB24_88
-_ab8a815a3d735ad3_LBB24_88:
+	b _ab8a815a3d735ad3_LBB26_88
+_ab8a815a3d735ad3_LBB26_88:
 	lfs f2, 84(r19)
 	addi r5, r31, 12
 	lfsx f4, r31, r6
 	addi r6, r31, 124
 	lfs f5, 0(r3)
-	bc 12, lt, _ab8a815a3d735ad3_LBB24_90
+	bc 12, lt, _ab8a815a3d735ad3_LBB26_90
 	ori r4, r6, 0
-	b _ab8a815a3d735ad3_LBB24_91
-_ab8a815a3d735ad3_LBB24_90:
+	b _ab8a815a3d735ad3_LBB26_91
+_ab8a815a3d735ad3_LBB26_90:
 	addi r4, r5, 0
-_ab8a815a3d735ad3_LBB24_91:
+_ab8a815a3d735ad3_LBB26_91:
 	addi r3, r31, 20
 	lfs f1, 80(r19)
 	addi r5, r31, 136
@@ -2924,28 +3190,28 @@ _ab8a815a3d735ad3_LBB24_91:
 	lfs f6, 0(r4)
 	fmadds f3, f3, f1, f5
 	addi r4, r31, 132
-	bc 12, lt, _ab8a815a3d735ad3_LBB24_93
+	bc 12, lt, _ab8a815a3d735ad3_LBB26_93
 	ori r3, r4, 0
-	b _ab8a815a3d735ad3_LBB24_93
-_ab8a815a3d735ad3_LBB24_93:
+	b _ab8a815a3d735ad3_LBB26_93
+_ab8a815a3d735ad3_LBB26_93:
 	addi r4, r31, 24
 	fmadds f3, f6, f0, f3
 	fadds f3, f4, f3
 	stfs f3, 168(r1)
-	bc 12, lt, _ab8a815a3d735ad3_LBB24_95
+	bc 12, lt, _ab8a815a3d735ad3_LBB26_95
 	ori r4, r5, 0
-	b _ab8a815a3d735ad3_LBB24_95
-_ab8a815a3d735ad3_LBB24_95:
+	b _ab8a815a3d735ad3_LBB26_95
+_ab8a815a3d735ad3_LBB26_95:
 	addi r6, r31, 28
 	lfs f3, 0(r4)
 	addi r4, r31, 140
 	lfs f4, 0(r3)
-	bc 12, lt, _ab8a815a3d735ad3_LBB24_97
+	bc 12, lt, _ab8a815a3d735ad3_LBB26_97
 	ori r3, r4, 0
-	b _ab8a815a3d735ad3_LBB24_98
-_ab8a815a3d735ad3_LBB24_97:
+	b _ab8a815a3d735ad3_LBB26_98
+_ab8a815a3d735ad3_LBB26_97:
 	addi r3, r6, 0
-_ab8a815a3d735ad3_LBB24_98:
+_ab8a815a3d735ad3_LBB26_98:
 	addi r4, r31, 148
 	lfs f5, 0(r3)
 	fmuls f3, f2, f3
@@ -2956,23 +3222,23 @@ _ab8a815a3d735ad3_LBB24_98:
 	lfsx f4, r31, r3
 	addi r3, r31, 36
 	addi r6, r31, 152
-	bc 12, lt, _ab8a815a3d735ad3_LBB24_100
+	bc 12, lt, _ab8a815a3d735ad3_LBB26_100
 	ori r3, r4, 0
 	ori r4, r6, 0
-	b _ab8a815a3d735ad3_LBB24_101
-_ab8a815a3d735ad3_LBB24_100:
+	b _ab8a815a3d735ad3_LBB26_101
+_ab8a815a3d735ad3_LBB26_100:
 	addi r4, r5, 0
-_ab8a815a3d735ad3_LBB24_101:
+_ab8a815a3d735ad3_LBB26_101:
 	fadds f3, f4, f3
 	stfs f3, 172(r1)
 	lfs f4, 0(r4)
 	addi r4, r31, 156
 	lfs f3, 0(r3)
 	addi r3, r31, 44
-	bc 12, lt, _ab8a815a3d735ad3_LBB24_103
+	bc 12, lt, _ab8a815a3d735ad3_LBB26_103
 	ori r3, r4, 0
-	b _ab8a815a3d735ad3_LBB24_103
-_ab8a815a3d735ad3_LBB24_103:
+	b _ab8a815a3d735ad3_LBB26_103
+_ab8a815a3d735ad3_LBB26_103:
 	fmuls f2, f2, f4
 	lfs f5, 0(r3)
 	fmadds f2, f3, f1, f2
@@ -2986,7 +3252,7 @@ _ab8a815a3d735ad3_LBB24_103:
 	lfs f2, 100(r19)
 	mtctr r25
 	lwz r4, 56(r1)
-_ab8a815a3d735ad3_LBB24_104:
+_ab8a815a3d735ad3_LBB26_104:
 	lfsu f3, 16(r3)
 	lfs f4, 4(r3)
 	lfs f5, 8(r3)
@@ -2994,7 +3260,7 @@ _ab8a815a3d735ad3_LBB24_104:
 	fmadds f3, f3, f1, f4
 	fmadds f3, f5, f2, f3
 	stfsu f3, 4(r4)
-	bdnz _ab8a815a3d735ad3_LBB24_104
+	bdnz _ab8a815a3d735ad3_LBB26_104
 	lwz r3, 4(r19)
 	li r5, 3
 	lwz r4, 16(r19)
@@ -3011,7 +3277,7 @@ _ab8a815a3d735ad3_LBB24_104:
 	bl _ab8a815a3d735ad3_ZL8writeRunjPKjjb
 	lwz r30, 28(r19)
 	cmplwi	r30, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB24_116
+	beq	cr0, _ab8a815a3d735ad3_LBB26_116
 	lwz r3, 72(r1)
 	lfsx f2, r31, r17
 	lfsx f0, r31, r3
@@ -3020,7 +3286,7 @@ _ab8a815a3d735ad3_LBB24_104:
 	mtctr r25
 	lwz r3, 40(r1)
 	lwz r4, 44(r1)
-_ab8a815a3d735ad3_LBB24_107:
+_ab8a815a3d735ad3_LBB26_107:
 	lfsu f3, 4(r3)
 	lfs f4, 16(r3)
 	lfs f5, 32(r3)
@@ -3028,14 +3294,14 @@ _ab8a815a3d735ad3_LBB24_107:
 	fmadds f3, f3, f0, f4
 	fnmadds f3, f5, f2, f3
 	stfsu f3, 4(r4)
-	bdnz _ab8a815a3d735ad3_LBB24_107
+	bdnz _ab8a815a3d735ad3_LBB26_107
 	lfs f0, 144(r1)
 	addi r3, r19, 104
 	lfs f1, 148(r1)
 	li r4, 0
 	lfs f2, 152(r1)
 	mr	r5, r27
-_ab8a815a3d735ad3_LBB24_109:
+_ab8a815a3d735ad3_LBB26_109:
 	slwi r6, r4, 4
 	mr	r7, r3
 	lfsux f4, r7, r6
@@ -3045,7 +3311,7 @@ _ab8a815a3d735ad3_LBB24_109:
 	lfs f5, 4(r7)
 	lfs f3, 8(r7)
 	mtctr r25
-_ab8a815a3d735ad3_LBB24_110:
+_ab8a815a3d735ad3_LBB26_110:
 	lfsu f6, 16(r9)
 	lfs f7, 4(r9)
 	lfs f8, 8(r9)
@@ -3053,7 +3319,7 @@ _ab8a815a3d735ad3_LBB24_110:
 	fmadds f6, f4, f6, f7
 	fmadds f6, f3, f8, f6
 	stfsu f6, 4(r8)
-	bdnz _ab8a815a3d735ad3_LBB24_110
+	bdnz _ab8a815a3d735ad3_LBB26_110
 	fmuls f5, f1, f5
 	fmadds f4, f4, f0, f5
 	lfs f5, 12(r7)
@@ -3063,22 +3329,22 @@ _ab8a815a3d735ad3_LBB24_110:
 	fadds f3, f3, f5
 	addi r5, r5, 16
 	stfsx f3, r24, r6
-	bne	cr0, _ab8a815a3d735ad3_LBB24_109
+	bne	cr0, _ab8a815a3d735ad3_LBB26_109
 	lwz r3, 4(r19)
 	cmplwi	r30, 16
 	lwz r4, 24(r19)
 	add r29, r4, r3
-	bne	cr0, _ab8a815a3d735ad3_LBB24_114
+	bne	cr0, _ab8a815a3d735ad3_LBB26_114
 	addi r4, r1, 80
 	mr	r3, r29
 	li r5, 16
 	li r6, 1
 	bl _ab8a815a3d735ad3_ZL8writeRunjPKjjb
-	b _ab8a815a3d735ad3_LBB24_116
-_ab8a815a3d735ad3_LBB24_114:
+	b _ab8a815a3d735ad3_LBB26_116
+_ab8a815a3d735ad3_LBB26_114:
 	li r19, 4
 	addi r28, r1, 80
-_ab8a815a3d735ad3_LBB24_115:
+_ab8a815a3d735ad3_LBB26_115:
 	mr	r3, r29
 	mr	r4, r28
 	li r5, 4
@@ -3088,62 +3354,62 @@ _ab8a815a3d735ad3_LBB24_115:
 	cmplwi	r19, 0
 	addi r28, r28, 16
 	add r29, r29, r30
-	bc 12, gt, _ab8a815a3d735ad3_LBB24_115
-_ab8a815a3d735ad3_LBB24_116:
+	bc 12, gt, _ab8a815a3d735ad3_LBB26_115
+_ab8a815a3d735ad3_LBB26_116:
 	lwz r3, 68(r1)
 	addi r20, r20, 1
 	addi r22, r22, 168
 	cmplw	r20, r3
-	bne	cr0, _ab8a815a3d735ad3_LBB24_72
-_ab8a815a3d735ad3_LBB24_117:
+	bne	cr0, _ab8a815a3d735ad3_LBB26_72
+_ab8a815a3d735ad3_LBB26_117:
 	lis r3, _ab8a815a3d735ad3_ZL17s_lightBlockCount@ha
 	lwz r30, _ab8a815a3d735ad3_ZL17s_lightBlockCount@l(r3)
 	cmplwi cr2, r30, 0
-	bne	cr2, _ab8a815a3d735ad3_LBB24_119
+	bne	cr2, _ab8a815a3d735ad3_LBB26_119
 	lis r3, _ab8a815a3d735ad3_ZL19s_capsuleBlockCount@ha
 	lwz r3, _ab8a815a3d735ad3_ZL19s_capsuleBlockCount@l(r3)
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB24_208
-_ab8a815a3d735ad3_LBB24_119:
+	beq	cr0, _ab8a815a3d735ad3_LBB26_208
+_ab8a815a3d735ad3_LBB26_119:
 	lis r3, sModelRenderContextPtr@ha
 	lwz r3, sModelRenderContextPtr@l(r3)
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB24_208
+	beq	cr0, _ab8a815a3d735ad3_LBB26_208
 	lwz r3, 520(r3)
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB24_208
+	beq	cr0, _ab8a815a3d735ad3_LBB26_208
 	lis r4, gameGetRenderCamera@ha
 	lwz r4, gameGetRenderCamera@l(r4)
 	mtctr r4
 	bctrl
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB24_208
+	beq	cr0, _ab8a815a3d735ad3_LBB26_208
 	cmplwi	r30, 48
 	li r5, 48
 	addi r3, r3, -4
 	addi r4, r1, 176
-	bc 12, lt, _ab8a815a3d735ad3_LBB24_124
+	bc 12, lt, _ab8a815a3d735ad3_LBB26_124
 	ori r30, r5, 0
-	b _ab8a815a3d735ad3_LBB24_124
-_ab8a815a3d735ad3_LBB24_124:
+	b _ab8a815a3d735ad3_LBB26_124
+_ab8a815a3d735ad3_LBB26_124:
 	li r5, 12
 	mtctr r5
-_ab8a815a3d735ad3_LBB24_125:
+_ab8a815a3d735ad3_LBB26_125:
 	lwzu r5, 4(r3)
 	stwu r5, 4(r4)
-	bdnz _ab8a815a3d735ad3_LBB24_125
-	lis r3, _ab8a815a3d735ad3_LCPI24_0@ha
-	lfs f30, _ab8a815a3d735ad3_LCPI24_0@l(r3)
+	bdnz _ab8a815a3d735ad3_LBB26_125
+	lis r3, _ab8a815a3d735ad3_LCPI26_0@ha
+	lfs f30, _ab8a815a3d735ad3_LCPI26_0@l(r3)
 	li r3, 116
 	li r4, 4
 	fcmpu cr0, f31, f30
-	bc 12, lt, _ab8a815a3d735ad3_LBB24_127
-	b _ab8a815a3d735ad3_LBB24_128
-_ab8a815a3d735ad3_LBB24_127:
+	bc 12, lt, _ab8a815a3d735ad3_LBB26_127
+	b _ab8a815a3d735ad3_LBB26_128
+_ab8a815a3d735ad3_LBB26_127:
 	addi r3, r4, 0
-_ab8a815a3d735ad3_LBB24_128:
+_ab8a815a3d735ad3_LBB26_128:
 	stw r3, 76(r1)
-	beq	cr2, _ab8a815a3d735ad3_LBB24_165
+	beq	cr2, _ab8a815a3d735ad3_LBB26_165
 	lis r3, s_lightBlocks@ha
 	lis r4, gVRSharedMemory@ha
 	addi r3, r3, s_lightBlocks@l
@@ -3154,7 +3420,7 @@ _ab8a815a3d735ad3_LBB24_128:
 	stw r3, 72(r1)
 	addi r3, r28, 120
 	lfs f0, 180(r1)
-	li r5, _ab8a815a3d735ad3_LCPI24_2@l
+	li r5, _ab8a815a3d735ad3_LCPI26_2@l
 	stw r3, 68(r1)
 	addi r3, r28, 12
 	stw r3, 64(r1)
@@ -3193,81 +3459,81 @@ _ab8a815a3d735ad3_LBB24_128:
 	stw r3, 44(r1)
 	addi r3, r28, 24
 	stw r3, 40(r1)
-	addis r3, r5, _ab8a815a3d735ad3_LCPI24_2@ha
+	addis r3, r5, _ab8a815a3d735ad3_LCPI26_2@ha
 	stfs f0, 32(r1)
 	stw r3, 28(r1)
-_ab8a815a3d735ad3_LBB24_130:
+_ab8a815a3d735ad3_LBB26_130:
 	lwzu r3, 32(r26)
 	mr	r25, r17
 	addi r17, r17, 32
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB24_164
+	beq	cr0, _ab8a815a3d735ad3_LBB26_164
 	lwz r3, 4(r3)
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB24_164
+	beq	cr0, _ab8a815a3d735ad3_LBB26_164
 	lwz r5, 76(r1)
 	fcmpu cr0, f31, f30
 	lwz r6, 68(r1)
 	lfsx f0, r28, r5
 	lwz r5, 72(r1)
 	lfs f15, 36(r25)
-	bc 12, lt, _ab8a815a3d735ad3_LBB24_134
+	bc 12, lt, _ab8a815a3d735ad3_LBB26_134
 	ori r5, r6, 0
-	b _ab8a815a3d735ad3_LBB24_134
-_ab8a815a3d735ad3_LBB24_134:
+	b _ab8a815a3d735ad3_LBB26_134
+_ab8a815a3d735ad3_LBB26_134:
 	lwz r6, 60(r1)
 	lfs f1, 0(r5)
 	lwz r5, 64(r1)
 	lfs f17, 32(r25)
 	fmuls f1, f15, f1
-	bc 12, lt, _ab8a815a3d735ad3_LBB24_136
+	bc 12, lt, _ab8a815a3d735ad3_LBB26_136
 	ori r5, r6, 0
-	b _ab8a815a3d735ad3_LBB24_136
-_ab8a815a3d735ad3_LBB24_136:
+	b _ab8a815a3d735ad3_LBB26_136
+_ab8a815a3d735ad3_LBB26_136:
 	lwz r6, 52(r1)
 	lfs f2, 0(r5)
 	fmadds f0, f0, f17, f1
 	lwz r5, 56(r1)
 	lfs f16, 40(r25)
-	bc 12, lt, _ab8a815a3d735ad3_LBB24_138
+	bc 12, lt, _ab8a815a3d735ad3_LBB26_138
 	ori r5, r6, 0
-	b _ab8a815a3d735ad3_LBB24_138
-_ab8a815a3d735ad3_LBB24_138:
+	b _ab8a815a3d735ad3_LBB26_138
+_ab8a815a3d735ad3_LBB26_138:
 	lwz r6, 44(r1)
 	lfs f3, 0(r5)
 	fmadds f0, f2, f16, f0
 	lwz r5, 48(r1)
 	fadds f14, f0, f3
 	stfs f14, 80(r1)
-	bc 12, lt, _ab8a815a3d735ad3_LBB24_140
+	bc 12, lt, _ab8a815a3d735ad3_LBB26_140
 	ori r5, r6, 0
 	ori r6, r18, 0
-	b _ab8a815a3d735ad3_LBB24_141
-_ab8a815a3d735ad3_LBB24_140:
+	b _ab8a815a3d735ad3_LBB26_141
+_ab8a815a3d735ad3_LBB26_140:
 	addi r6, r19, 0
-_ab8a815a3d735ad3_LBB24_141:
+_ab8a815a3d735ad3_LBB26_141:
 	lfs f0, 0(r5)
 	lwz r5, 40(r1)
 	lwz r4, 4(r26)
-	bc 12, lt, _ab8a815a3d735ad3_LBB24_143
+	bc 12, lt, _ab8a815a3d735ad3_LBB26_143
 	ori r5, r15, 0
-	b _ab8a815a3d735ad3_LBB24_143
-_ab8a815a3d735ad3_LBB24_143:
+	b _ab8a815a3d735ad3_LBB26_143
+_ab8a815a3d735ad3_LBB26_143:
 	lfs f1, 0(r5)
-	bc 12, lt, _ab8a815a3d735ad3_LBB24_145
+	bc 12, lt, _ab8a815a3d735ad3_LBB26_145
 	ori r5, r31, 0
-	b _ab8a815a3d735ad3_LBB24_146
-_ab8a815a3d735ad3_LBB24_145:
+	b _ab8a815a3d735ad3_LBB26_146
+_ab8a815a3d735ad3_LBB26_145:
 	addi r5, r14, 0
-_ab8a815a3d735ad3_LBB24_146:
+_ab8a815a3d735ad3_LBB26_146:
 	add r16, r4, r3
 	lfs f2, 0(r5)
-	bc 12, lt, _ab8a815a3d735ad3_LBB24_148
+	bc 12, lt, _ab8a815a3d735ad3_LBB26_148
 	ori r5, r24, 0
-	b _ab8a815a3d735ad3_LBB24_149
-_ab8a815a3d735ad3_LBB24_148:
+	b _ab8a815a3d735ad3_LBB26_149
+_ab8a815a3d735ad3_LBB26_148:
 	addi r5, r29, 0
-_ab8a815a3d735ad3_LBB24_149:
+_ab8a815a3d735ad3_LBB26_149:
 	addi r3, r16, 80
 	lfs f3, 0(r5)
 	fmuls f1, f15, f1
@@ -3275,28 +3541,28 @@ _ab8a815a3d735ad3_LBB24_149:
 	fmadds f0, f2, f16, f0
 	fadds f29, f0, f3
 	stfs f29, 84(r1)
-	bc 12, lt, _ab8a815a3d735ad3_LBB24_151
+	bc 12, lt, _ab8a815a3d735ad3_LBB26_151
 	ori r5, r22, 0
-	b _ab8a815a3d735ad3_LBB24_152
-_ab8a815a3d735ad3_LBB24_151:
+	b _ab8a815a3d735ad3_LBB26_152
+_ab8a815a3d735ad3_LBB26_151:
 	addi r5, r23, 0
-_ab8a815a3d735ad3_LBB24_152:
+_ab8a815a3d735ad3_LBB26_152:
 	addi r4, r1, 80
 	lfs f0, 0(r5)
-	bc 12, lt, _ab8a815a3d735ad3_LBB24_154
+	bc 12, lt, _ab8a815a3d735ad3_LBB26_154
 	ori r5, r20, 0
-	b _ab8a815a3d735ad3_LBB24_155
-_ab8a815a3d735ad3_LBB24_154:
+	b _ab8a815a3d735ad3_LBB26_155
+_ab8a815a3d735ad3_LBB26_154:
 	addi r5, r21, 0
-_ab8a815a3d735ad3_LBB24_155:
+_ab8a815a3d735ad3_LBB26_155:
 	lfs f1, 0(r5)
 	addi r5, r28, 48
 	lfs f2, 0(r6)
 	addi r6, r28, 160
-	bc 12, lt, _ab8a815a3d735ad3_LBB24_157
+	bc 12, lt, _ab8a815a3d735ad3_LBB26_157
 	ori r5, r6, 0
-	b _ab8a815a3d735ad3_LBB24_157
-_ab8a815a3d735ad3_LBB24_157:
+	b _ab8a815a3d735ad3_LBB26_157
+_ab8a815a3d735ad3_LBB26_157:
 	fmuls f1, f15, f1
 	lfs f3, 0(r5)
 	fmadds f0, f0, f17, f1
@@ -3307,13 +3573,13 @@ _ab8a815a3d735ad3_LBB24_157:
 	stfs f28, 88(r1)
 	bl _ab8a815a3d735ad3_ZL8writeRunjPKjjb
 	fcmpu cr0, f28, f30
-	beq	cr0, _ab8a815a3d735ad3_LBB24_164
+	beq	cr0, _ab8a815a3d735ad3_LBB26_164
 	fmuls f0, f15, f20
 	fmadds f0, f21, f17, f0
 	fmadds f0, f19, f16, f0
 	fadds f1, f18, f0
 	fcmpu cr0, f1, f30
-	beq	cr0, _ab8a815a3d735ad3_LBB24_164
+	beq	cr0, _ab8a815a3d735ad3_LBB26_164
 	fmuls f0, f15, f24
 	fmadds f0, f25, f17, f0
 	fmadds f0, f23, f16, f0
@@ -3322,14 +3588,14 @@ _ab8a815a3d735ad3_LBB24_157:
 	lfs f0, 48(r25)
 	fsubs f3, f0, f2
 	fcmpu cr0, f3, f30
-	bge cr0, _ab8a815a3d735ad3_LBB24_161
+	bge cr0, _ab8a815a3d735ad3_LBB26_161
 	fneg f3, f3
-_ab8a815a3d735ad3_LBB24_161:
+_ab8a815a3d735ad3_LBB26_161:
 	fadds f4, f2, f0
 	fcmpu cr0, f4, f30
-	bge cr0, _ab8a815a3d735ad3_LBB24_163
+	bge cr0, _ab8a815a3d735ad3_LBB26_163
 	fneg f4, f4
-_ab8a815a3d735ad3_LBB24_163:
+_ab8a815a3d735ad3_LBB26_163:
 	fcmpu cr7, f3, f4
 	lfs f7, 32(r1)
 	.int 0x7C600026 ; mfcr r3
@@ -3368,26 +3634,26 @@ _ab8a815a3d735ad3_LBB24_163:
 	stfs f1, 244(r1)
 	stfs f0, 248(r1)
 	bl _ab8a815a3d735ad3_ZL8writeRunjPKjjb
-_ab8a815a3d735ad3_LBB24_164:
+_ab8a815a3d735ad3_LBB26_164:
 	addi r30, r30, -1
 	cmplwi	r30, 0
-	bc 12, gt, _ab8a815a3d735ad3_LBB24_130
-_ab8a815a3d735ad3_LBB24_165:
+	bc 12, gt, _ab8a815a3d735ad3_LBB26_130
+_ab8a815a3d735ad3_LBB26_165:
 	lis r3, _ab8a815a3d735ad3_ZL19s_capsuleBlockCount@ha
 	lwz r3, _ab8a815a3d735ad3_ZL19s_capsuleBlockCount@l(r3)
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB24_208
+	beq	cr0, _ab8a815a3d735ad3_LBB26_208
 	lfs f0, 180(r1)
 	cmplwi	r3, 16
 	li r4, 16
 	lis r5, s_capsuleBlocks@ha
 	lis r8, gVRSharedMemory@ha
-	bc 12, lt, _ab8a815a3d735ad3_LBB24_168
+	bc 12, lt, _ab8a815a3d735ad3_LBB26_168
 	ori r28, r4, 0
-	b _ab8a815a3d735ad3_LBB24_169
-_ab8a815a3d735ad3_LBB24_168:
+	b _ab8a815a3d735ad3_LBB26_169
+_ab8a815a3d735ad3_LBB26_168:
 	addi r28, r3, 0
-_ab8a815a3d735ad3_LBB24_169:
+_ab8a815a3d735ad3_LBB26_169:
 	addi r3, r5, s_capsuleBlocks@l
 	addi r26, r8, gVRSharedMemory@l
 	stfs f0, 44(r1)
@@ -3399,12 +3665,12 @@ _ab8a815a3d735ad3_LBB24_169:
 	addi r3, r26, 120
 	stw r3, 68(r1)
 	addi r3, r26, 12
-	lis r6, _ab8a815a3d735ad3_LCPI24_0@ha
-	lis r7, _ab8a815a3d735ad3_LCPI24_3@ha
+	lis r6, _ab8a815a3d735ad3_LCPI26_0@ha
+	lis r7, _ab8a815a3d735ad3_LCPI26_3@ha
 	stw r3, 64(r1)
 	addi r3, r26, 124
 	stfs f0, 40(r1)
-	li r9, _ab8a815a3d735ad3_LCPI24_2@l
+	li r9, _ab8a815a3d735ad3_LCPI26_2@l
 	lfs f0, 188(r1)
 	addi r16, r26, 132
 	lfs f27, 192(r1)
@@ -3425,9 +3691,9 @@ _ab8a815a3d735ad3_LBB24_169:
 	addi r19, r26, 148
 	lfs f19, 224(r1)
 	addi r18, r26, 40
-	lfs f18, _ab8a815a3d735ad3_LCPI24_0@l(r6)
+	lfs f18, _ab8a815a3d735ad3_LCPI26_0@l(r6)
 	addi r17, r26, 152
-	lfs f17, _ab8a815a3d735ad3_LCPI24_3@l(r7)
+	lfs f17, _ab8a815a3d735ad3_LCPI26_3@l(r7)
 	stw r3, 60(r1)
 	addi r3, r26, 16
 	stw r3, 56(r1)
@@ -3435,18 +3701,18 @@ _ab8a815a3d735ad3_LBB24_169:
 	stw r3, 52(r1)
 	addi r3, r26, 20
 	stw r3, 48(r1)
-	addis r3, r9, _ab8a815a3d735ad3_LCPI24_2@ha
+	addis r3, r9, _ab8a815a3d735ad3_LCPI26_2@ha
 	stfs f0, 36(r1)
 	stw r3, 32(r1)
-_ab8a815a3d735ad3_LBB24_170:
+_ab8a815a3d735ad3_LBB26_170:
 	lwzu r3, 28(r25)
 	mr	r29, r24
 	addi r24, r24, 28
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB24_207
+	beq	cr0, _ab8a815a3d735ad3_LBB26_207
 	lwz r3, 4(r3)
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB24_207
+	beq	cr0, _ab8a815a3d735ad3_LBB26_207
 	mr	r30, r3
 	lwzu r4, 64(r30)
 	stwbrx r4, 0, r27
@@ -3454,11 +3720,11 @@ _ab8a815a3d735ad3_LBB24_170:
 	lfs f1, 28(r29)
 	fsubs f0, f0, f1
 	fcmpu cr0, f0, f18
-	bge cr0, _ab8a815a3d735ad3_LBB24_174
+	bge cr0, _ab8a815a3d735ad3_LBB26_174
 	fneg f0, f0
-_ab8a815a3d735ad3_LBB24_174:
+_ab8a815a3d735ad3_LBB26_174:
 	fcmpu cr0, f0, f17
-	bgt	cr0, _ab8a815a3d735ad3_LBB24_207
+	bgt	cr0, _ab8a815a3d735ad3_LBB26_207
 	lwz r4, 76(r1)
 	fcmpu cr0, f31, f18
 	lwz r5, 68(r1)
@@ -3466,88 +3732,88 @@ _ab8a815a3d735ad3_LBB24_174:
 	lfsx f0, r26, r4
 	lwz r4, 72(r1)
 	lfs f14, 20(r29)
-	bc 12, lt, _ab8a815a3d735ad3_LBB24_177
+	bc 12, lt, _ab8a815a3d735ad3_LBB26_177
 	ori r4, r5, 0
-	b _ab8a815a3d735ad3_LBB24_177
-_ab8a815a3d735ad3_LBB24_177:
+	b _ab8a815a3d735ad3_LBB26_177
+_ab8a815a3d735ad3_LBB26_177:
 	lwz r5, 60(r1)
 	lfs f1, 0(r4)
 	lwz r4, 64(r1)
 	lfs f16, 16(r29)
 	fmuls f1, f14, f1
-	bc 12, lt, _ab8a815a3d735ad3_LBB24_179
+	bc 12, lt, _ab8a815a3d735ad3_LBB26_179
 	ori r4, r5, 0
-	b _ab8a815a3d735ad3_LBB24_179
-_ab8a815a3d735ad3_LBB24_179:
+	b _ab8a815a3d735ad3_LBB26_179
+_ab8a815a3d735ad3_LBB26_179:
 	lwz r5, 52(r1)
 	lfs f2, 0(r4)
 	fmadds f0, f0, f16, f1
 	lwz r4, 56(r1)
 	lfs f15, 24(r29)
-	bc 12, lt, _ab8a815a3d735ad3_LBB24_181
+	bc 12, lt, _ab8a815a3d735ad3_LBB26_181
 	ori r4, r5, 0
 	ori r5, r17, 0
-	b _ab8a815a3d735ad3_LBB24_182
-_ab8a815a3d735ad3_LBB24_181:
+	b _ab8a815a3d735ad3_LBB26_182
+_ab8a815a3d735ad3_LBB26_181:
 	addi r5, r18, 0
-_ab8a815a3d735ad3_LBB24_182:
+_ab8a815a3d735ad3_LBB26_182:
 	lfs f3, 0(r4)
 	fmadds f0, f2, f15, f0
 	lwz r4, 48(r1)
 	fadds f30, f0, f3
 	stfs f30, 80(r1)
-	bc 12, lt, _ab8a815a3d735ad3_LBB24_184
+	bc 12, lt, _ab8a815a3d735ad3_LBB26_184
 	ori r4, r16, 0
-	b _ab8a815a3d735ad3_LBB24_184
-_ab8a815a3d735ad3_LBB24_184:
+	b _ab8a815a3d735ad3_LBB26_184
+_ab8a815a3d735ad3_LBB26_184:
 	lfs f0, 0(r4)
-	bc 12, lt, _ab8a815a3d735ad3_LBB24_186
+	bc 12, lt, _ab8a815a3d735ad3_LBB26_186
 	ori r4, r14, 0
-	b _ab8a815a3d735ad3_LBB24_187
-_ab8a815a3d735ad3_LBB24_186:
+	b _ab8a815a3d735ad3_LBB26_187
+_ab8a815a3d735ad3_LBB26_186:
 	addi r4, r15, 0
-_ab8a815a3d735ad3_LBB24_187:
+_ab8a815a3d735ad3_LBB26_187:
 	lfs f1, 0(r4)
-	bc 12, lt, _ab8a815a3d735ad3_LBB24_189
+	bc 12, lt, _ab8a815a3d735ad3_LBB26_189
 	ori r4, r23, 0
-	b _ab8a815a3d735ad3_LBB24_190
-_ab8a815a3d735ad3_LBB24_189:
+	b _ab8a815a3d735ad3_LBB26_190
+_ab8a815a3d735ad3_LBB26_189:
 	addi r4, r31, 0
-_ab8a815a3d735ad3_LBB24_190:
+_ab8a815a3d735ad3_LBB26_190:
 	lfs f2, 0(r4)
-	bc 12, lt, _ab8a815a3d735ad3_LBB24_192
+	bc 12, lt, _ab8a815a3d735ad3_LBB26_192
 	ori r4, r21, 0
-	b _ab8a815a3d735ad3_LBB24_193
-_ab8a815a3d735ad3_LBB24_192:
+	b _ab8a815a3d735ad3_LBB26_193
+_ab8a815a3d735ad3_LBB26_192:
 	addi r4, r22, 0
-_ab8a815a3d735ad3_LBB24_193:
+_ab8a815a3d735ad3_LBB26_193:
 	lfs f3, 0(r4)
 	fmuls f1, f14, f1
 	fmadds f0, f0, f16, f1
 	fmadds f0, f2, f15, f0
 	fadds f29, f0, f3
 	stfs f29, 84(r1)
-	bc 12, lt, _ab8a815a3d735ad3_LBB24_195
+	bc 12, lt, _ab8a815a3d735ad3_LBB26_195
 	ori r4, r19, 0
-	b _ab8a815a3d735ad3_LBB24_196
-_ab8a815a3d735ad3_LBB24_195:
+	b _ab8a815a3d735ad3_LBB26_196
+_ab8a815a3d735ad3_LBB26_195:
 	addi r4, r20, 0
-_ab8a815a3d735ad3_LBB24_196:
+_ab8a815a3d735ad3_LBB26_196:
 	lfs f0, 0(r4)
 	addi r4, r26, 44
 	lfs f1, 0(r5)
 	addi r5, r26, 156
-	bc 12, lt, _ab8a815a3d735ad3_LBB24_198
+	bc 12, lt, _ab8a815a3d735ad3_LBB26_198
 	ori r4, r5, 0
-	b _ab8a815a3d735ad3_LBB24_198
-_ab8a815a3d735ad3_LBB24_198:
+	b _ab8a815a3d735ad3_LBB26_198
+_ab8a815a3d735ad3_LBB26_198:
 	addi r5, r26, 160
 	lfs f2, 0(r4)
 	addi r4, r26, 48
-	bc 12, lt, _ab8a815a3d735ad3_LBB24_200
+	bc 12, lt, _ab8a815a3d735ad3_LBB26_200
 	ori r4, r5, 0
-	b _ab8a815a3d735ad3_LBB24_200
-_ab8a815a3d735ad3_LBB24_200:
+	b _ab8a815a3d735ad3_LBB26_200
+_ab8a815a3d735ad3_LBB26_200:
 	fmuls f1, f14, f1
 	lfs f3, 0(r4)
 	fmadds f0, f0, f16, f1
@@ -3558,13 +3824,13 @@ _ab8a815a3d735ad3_LBB24_200:
 	stfs f28, 88(r1)
 	bl _ab8a815a3d735ad3_ZL8writeRunjPKjjb
 	fcmpu cr0, f28, f18
-	beq	cr0, _ab8a815a3d735ad3_LBB24_207
+	beq	cr0, _ab8a815a3d735ad3_LBB26_207
 	fmuls f0, f14, f21
 	fmadds f0, f22, f16, f0
 	fmadds f0, f20, f15, f0
 	fadds f1, f19, f0
 	fcmpu cr0, f1, f18
-	beq	cr0, _ab8a815a3d735ad3_LBB24_207
+	beq	cr0, _ab8a815a3d735ad3_LBB26_207
 	fmuls f0, f14, f25
 	fmadds f0, f26, f16, f0
 	fmadds f0, f24, f15, f0
@@ -3573,14 +3839,14 @@ _ab8a815a3d735ad3_LBB24_200:
 	lfs f0, 32(r29)
 	fsubs f3, f0, f2
 	fcmpu cr0, f3, f18
-	bge cr0, _ab8a815a3d735ad3_LBB24_204
+	bge cr0, _ab8a815a3d735ad3_LBB26_204
 	fneg f3, f3
-_ab8a815a3d735ad3_LBB24_204:
+_ab8a815a3d735ad3_LBB26_204:
 	fadds f4, f2, f0
 	fcmpu cr0, f4, f18
-	bge cr0, _ab8a815a3d735ad3_LBB24_206
+	bge cr0, _ab8a815a3d735ad3_LBB26_206
 	fneg f4, f4
-_ab8a815a3d735ad3_LBB24_206:
+_ab8a815a3d735ad3_LBB26_206:
 	lfs f7, 40(r1)
 	fcmpu cr7, f3, f4
 	lfs f8, 44(r1)
@@ -3620,11 +3886,11 @@ _ab8a815a3d735ad3_LBB24_206:
 	stfs f5, 244(r1)
 	stfs f0, 252(r1)
 	bl _ab8a815a3d735ad3_ZL8writeRunjPKjjb
-_ab8a815a3d735ad3_LBB24_207:
+_ab8a815a3d735ad3_LBB26_207:
 	addi r28, r28, -1
 	cmplwi	r28, 0
-	bc 12, gt, _ab8a815a3d735ad3_LBB24_170
-_ab8a815a3d735ad3_LBB24_208:
+	bc 12, gt, _ab8a815a3d735ad3_LBB26_170
+_ab8a815a3d735ad3_LBB26_208:
 	lfd f31, 504(r1)
 	lfd f30, 496(r1)
 	lfd f29, 488(r1)
@@ -3667,11 +3933,11 @@ _ab8a815a3d735ad3_LBB24_208:
 	addi r1, r1, 512
 	mtlr r0
 	blr
-_ab8a815a3d735ad3_Lfunc_end24:
+_ab8a815a3d735ad3_Lfunc_end26:
 
 	.align 4
 hook_resetPointLightUBOs:
-_ab8a815a3d735ad3_Lfunc_begin25:
+_ab8a815a3d735ad3_Lfunc_begin27:
 	mflr r0
 	stwu r1, -48(r1)
 	stw r0, 52(r1)
@@ -3692,36 +3958,36 @@ _ab8a815a3d735ad3_Lfunc_begin25:
 	stw r30, _ab8a815a3d735ad3_ZL21s_spotLightBlockCount@l(r3)
 	lwz r3, _ab8a815a3d735ad3_ZL16s_stampBindCount@l(r29)
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB25_11
+	beq	cr0, _ab8a815a3d735ad3_LBB27_11
 	cmplwi	r3, 128
 	li r4, 128
 	lis r5, s_stampBinds@ha
-	bc 12, lt, _ab8a815a3d735ad3_LBB25_3
+	bc 12, lt, _ab8a815a3d735ad3_LBB27_3
 	ori r28, r4, 0
-	b _ab8a815a3d735ad3_LBB25_4
-_ab8a815a3d735ad3_LBB25_3:
+	b _ab8a815a3d735ad3_LBB27_4
+_ab8a815a3d735ad3_LBB27_3:
 	addi r28, r3, 0
-_ab8a815a3d735ad3_LBB25_4:
+_ab8a815a3d735ad3_LBB27_4:
 	lis r3, s_proxyBlocks@ha
 	addi r4, r5, s_stampBinds@l
 	addi r27, r4, -4
 	addi r26, r3, s_proxyBlocks@l
-_ab8a815a3d735ad3_LBB25_5:
+_ab8a815a3d735ad3_LBB27_5:
 	lwzu r4, 8(r27)
 	mr	r25, r27
 	lwzu r3, -4(r25)
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB25_10
+	beq	cr0, _ab8a815a3d735ad3_LBB27_10
 	cmplwi	r4, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB25_10
+	beq	cr0, _ab8a815a3d735ad3_LBB27_10
 	mulli r4, r4, 180
 	add r24, r26, r4
 	lwz r4, -8(r24)
 	cmplwi	r4, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB25_10
+	beq	cr0, _ab8a815a3d735ad3_LBB27_10
 	lwz r4, -180(r24)
 	cmplwi	r4, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB25_10
+	beq	cr0, _ab8a815a3d735ad3_LBB27_10
 	addi r4, r24, -168
 	li r5, 16
 	li r6, 1
@@ -3732,11 +3998,11 @@ _ab8a815a3d735ad3_LBB25_5:
 	li r6, 1
 	addi r3, r3, 64
 	bl _ab8a815a3d735ad3_ZL8writeRunjPKjjb
-_ab8a815a3d735ad3_LBB25_10:
+_ab8a815a3d735ad3_LBB27_10:
 	addi r28, r28, -1
 	cmplwi	r28, 0
-	bc 12, gt, _ab8a815a3d735ad3_LBB25_5
-_ab8a815a3d735ad3_LBB25_11:
+	bc 12, gt, _ab8a815a3d735ad3_LBB27_5
+_ab8a815a3d735ad3_LBB27_11:
 	stw r30, _ab8a815a3d735ad3_ZL16s_stampBindCount@l(r29)
 	lwz r30, 40(r1)
 	lwz r29, 36(r1)
@@ -3749,157 +4015,157 @@ _ab8a815a3d735ad3_LBB25_11:
 	addi r1, r1, 48
 	mtlr r0
 	blr
-_ab8a815a3d735ad3_Lfunc_end25:
+_ab8a815a3d735ad3_Lfunc_end27:
 
 	.align 4
 hook_uniformBlockDestroyed:
-_ab8a815a3d735ad3_Lfunc_begin26:
+_ab8a815a3d735ad3_Lfunc_begin28:
 	cmplwi	r3, 0
 	beqlr	cr0
 	lis r4, capturedXLow@ha
 	lwz r5, capturedXLow@l(r4)
 	cmplw	r5, r3
-	bne	cr0, _ab8a815a3d735ad3_LBB26_3
+	bne	cr0, _ab8a815a3d735ad3_LBB28_3
 	li r5, 0
 	stw r5, capturedXLow@l(r4)
-_ab8a815a3d735ad3_LBB26_3:
+_ab8a815a3d735ad3_LBB28_3:
 	lis r4, _ab8a815a3d735ad3_ZL17s_lightBlockCount@ha
 	lwz r4, _ab8a815a3d735ad3_ZL17s_lightBlockCount@l(r4)
 	cmplwi	r4, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB26_10
+	beq	cr0, _ab8a815a3d735ad3_LBB28_10
 	cmplwi	r4, 48
 	li r5, 48
-	bc 12, lt, _ab8a815a3d735ad3_LBB26_6
+	bc 12, lt, _ab8a815a3d735ad3_LBB28_6
 	ori r4, r5, 0
-	b _ab8a815a3d735ad3_LBB26_6
-_ab8a815a3d735ad3_LBB26_6:
+	b _ab8a815a3d735ad3_LBB28_6
+_ab8a815a3d735ad3_LBB28_6:
 	lis r5, s_lightBlocks@ha
 	addi r5, r5, s_lightBlocks@l
 	mtctr r4
 	addi r4, r5, -32
 	li r5, 0
-_ab8a815a3d735ad3_LBB26_7:
+_ab8a815a3d735ad3_LBB28_7:
 	lwzu r6, 32(r4)
 	cmplw	r6, r3
-	bne	cr0, _ab8a815a3d735ad3_LBB26_9
+	bne	cr0, _ab8a815a3d735ad3_LBB28_9
 	stw r5, 0(r4)
-_ab8a815a3d735ad3_LBB26_9:
-	bdnz _ab8a815a3d735ad3_LBB26_7
-_ab8a815a3d735ad3_LBB26_10:
+_ab8a815a3d735ad3_LBB28_9:
+	bdnz _ab8a815a3d735ad3_LBB28_7
+_ab8a815a3d735ad3_LBB28_10:
 	lis r4, _ab8a815a3d735ad3_ZL19s_capsuleBlockCount@ha
 	lwz r4, _ab8a815a3d735ad3_ZL19s_capsuleBlockCount@l(r4)
 	cmplwi	r4, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB26_17
+	beq	cr0, _ab8a815a3d735ad3_LBB28_17
 	cmplwi	r4, 16
 	li r5, 16
-	bc 12, lt, _ab8a815a3d735ad3_LBB26_13
+	bc 12, lt, _ab8a815a3d735ad3_LBB28_13
 	ori r4, r5, 0
-	b _ab8a815a3d735ad3_LBB26_13
-_ab8a815a3d735ad3_LBB26_13:
+	b _ab8a815a3d735ad3_LBB28_13
+_ab8a815a3d735ad3_LBB28_13:
 	lis r5, s_capsuleBlocks@ha
 	addi r5, r5, s_capsuleBlocks@l
 	mtctr r4
 	addi r4, r5, -28
 	li r5, 0
-_ab8a815a3d735ad3_LBB26_14:
+_ab8a815a3d735ad3_LBB28_14:
 	lwzu r6, 28(r4)
 	cmplw	r6, r3
-	bne	cr0, _ab8a815a3d735ad3_LBB26_16
+	bne	cr0, _ab8a815a3d735ad3_LBB28_16
 	stw r5, 0(r4)
-_ab8a815a3d735ad3_LBB26_16:
-	bdnz _ab8a815a3d735ad3_LBB26_14
-_ab8a815a3d735ad3_LBB26_17:
+_ab8a815a3d735ad3_LBB28_16:
+	bdnz _ab8a815a3d735ad3_LBB28_14
+_ab8a815a3d735ad3_LBB28_17:
 	lis r4, _ab8a815a3d735ad3_ZL21s_spotLightBlockCount@ha
 	lwz r4, _ab8a815a3d735ad3_ZL21s_spotLightBlockCount@l(r4)
 	cmplwi	r4, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB26_24
+	beq	cr0, _ab8a815a3d735ad3_LBB28_24
 	cmplwi	r4, 8
 	li r5, 8
-	bc 12, lt, _ab8a815a3d735ad3_LBB26_20
+	bc 12, lt, _ab8a815a3d735ad3_LBB28_20
 	ori r4, r5, 0
-	b _ab8a815a3d735ad3_LBB26_20
-_ab8a815a3d735ad3_LBB26_20:
+	b _ab8a815a3d735ad3_LBB28_20
+_ab8a815a3d735ad3_LBB28_20:
 	lis r5, s_spotLightBlocks@ha
 	addi r5, r5, s_spotLightBlocks@l
 	mtctr r4
 	addi r4, r5, -168
 	li r5, 0
-_ab8a815a3d735ad3_LBB26_21:
+_ab8a815a3d735ad3_LBB28_21:
 	lwzu r6, 168(r4)
 	cmplw	r6, r3
-	bne	cr0, _ab8a815a3d735ad3_LBB26_23
+	bne	cr0, _ab8a815a3d735ad3_LBB28_23
 	stw r5, 0(r4)
-_ab8a815a3d735ad3_LBB26_23:
-	bdnz _ab8a815a3d735ad3_LBB26_21
-_ab8a815a3d735ad3_LBB26_24:
+_ab8a815a3d735ad3_LBB28_23:
+	bdnz _ab8a815a3d735ad3_LBB28_21
+_ab8a815a3d735ad3_LBB28_24:
 	li r4, 128
 	lis r5, s_proxyBlocks@ha
 	mtctr r4
 	addi r4, r5, s_proxyBlocks@l
 	addi r4, r4, -180
 	li r5, 0
-_ab8a815a3d735ad3_LBB26_25:
+_ab8a815a3d735ad3_LBB28_25:
 	lwzu r6, 180(r4)
 	cmplw	r6, r3
-	bne	cr0, _ab8a815a3d735ad3_LBB26_27
+	bne	cr0, _ab8a815a3d735ad3_LBB28_27
 	stw r5, 0(r4)
-_ab8a815a3d735ad3_LBB26_27:
-	bdnz _ab8a815a3d735ad3_LBB26_25
+_ab8a815a3d735ad3_LBB28_27:
+	bdnz _ab8a815a3d735ad3_LBB28_25
 	lis r4, _ab8a815a3d735ad3_ZL14s_envViewCount@ha
 	lwz r4, _ab8a815a3d735ad3_ZL14s_envViewCount@l(r4)
 	cmplwi	r4, 0
 	beqlr	cr0
 	cmplwi	r4, 8
 	li r5, 8
-	bc 12, lt, _ab8a815a3d735ad3_LBB26_31
+	bc 12, lt, _ab8a815a3d735ad3_LBB28_31
 	ori r4, r5, 0
-	b _ab8a815a3d735ad3_LBB26_31
-_ab8a815a3d735ad3_LBB26_31:
+	b _ab8a815a3d735ad3_LBB28_31
+_ab8a815a3d735ad3_LBB28_31:
 	lis r5, s_envViewBlocks@ha
 	addi r5, r5, s_envViewBlocks@l
 	mtctr r4
 	addi r4, r5, -64
 	li r5, 0
-_ab8a815a3d735ad3_LBB26_32:
+_ab8a815a3d735ad3_LBB28_32:
 	lwzu r6, 64(r4)
 	cmplw	r6, r3
-	bne	cr0, _ab8a815a3d735ad3_LBB26_34
+	bne	cr0, _ab8a815a3d735ad3_LBB28_34
 	stw r5, 0(r4)
-_ab8a815a3d735ad3_LBB26_34:
-	bdnz _ab8a815a3d735ad3_LBB26_32
+_ab8a815a3d735ad3_LBB28_34:
+	bdnz _ab8a815a3d735ad3_LBB28_32
 	blr
-_ab8a815a3d735ad3_Lfunc_end26:
+_ab8a815a3d735ad3_Lfunc_end28:
 
 	.align 4
-_ab8a815a3d735ad3_LCPI27_0:
+_ab8a815a3d735ad3_LCPI29_0:
 	.int	0x00000000
-_ab8a815a3d735ad3_LCPI27_1:
+_ab8a815a3d735ad3_LCPI29_1:
 	.int	0x3f7d70a4
-_ab8a815a3d735ad3_LCPI27_2:
+_ab8a815a3d735ad3_LCPI29_2:
 	.int	0x3f8147ae
 	.align 4
 hook_captureStarCamera:
-_ab8a815a3d735ad3_Lfunc_begin27:
+_ab8a815a3d735ad3_Lfunc_begin29:
 	stwu r1, -64(r1)
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB27_10
+	beq	cr0, _ab8a815a3d735ad3_LBB29_10
 	cmplwi	r4, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB27_10
+	beq	cr0, _ab8a815a3d735ad3_LBB29_10
 	lis r5, sModelRenderContextPtr@ha
 	lwz r5, sModelRenderContextPtr@l(r5)
 	cmplwi	r5, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB27_10
+	beq	cr0, _ab8a815a3d735ad3_LBB29_10
 	lwz r6, 12(r5)
 	cmplwi	r6, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB27_10
-	lis r5, _ab8a815a3d735ad3_LCPI27_0@ha
+	beq	cr0, _ab8a815a3d735ad3_LBB29_10
+	lis r5, _ab8a815a3d735ad3_LCPI29_0@ha
 	lfs f0, 192(r6)
-	lfs f2, _ab8a815a3d735ad3_LCPI27_0@l(r5)
+	lfs f2, _ab8a815a3d735ad3_LCPI29_0@l(r5)
 	fcmpu cr0, f0, f2
-	beq	cr0, _ab8a815a3d735ad3_LBB27_10
+	beq	cr0, _ab8a815a3d735ad3_LBB29_10
 	lfs f1, 212(r6)
 	fcmpu cr0, f1, f2
-	beq	cr0, _ab8a815a3d735ad3_LBB27_10
+	beq	cr0, _ab8a815a3d735ad3_LBB29_10
 	lfs f2, 200(r6)
 	addi r5, r6, 96
 	lfs f3, 216(r6)
@@ -3907,7 +4173,7 @@ _ab8a815a3d735ad3_Lfunc_begin27:
 	addi r7, r1, 12
 	li r8, 4
 	mtctr r8
-_ab8a815a3d735ad3_LBB27_7:
+_ab8a815a3d735ad3_LBB29_7:
 	lfsu f4, 4(r6)
 	lfs f5, 48(r6)
 	lfs f6, 16(r6)
@@ -3919,37 +4185,37 @@ _ab8a815a3d735ad3_LBB27_7:
 	stfs f6, 16(r7)
 	fneg f4, f5
 	stfs f4, 32(r7)
-	bdnz _ab8a815a3d735ad3_LBB27_7
+	bdnz _ab8a815a3d735ad3_LBB29_7
 	lfs f1, 52(r1)
-	lis r6, _ab8a815a3d735ad3_LCPI27_0@ha
+	lis r6, _ab8a815a3d735ad3_LCPI29_0@ha
 	lfs f0, 48(r1)
 	lfs f2, 56(r1)
 	fmuls f1, f1, f1
-	lfs f3, _ab8a815a3d735ad3_LCPI27_0@l(r6)
+	lfs f3, _ab8a815a3d735ad3_LCPI29_0@l(r6)
 	fmadds f0, f0, f0, f1
 	fmadds f0, f2, f2, f0
 	fcmpu cr0, f0, f3
-	beq	cr0, _ab8a815a3d735ad3_LBB27_10
+	beq	cr0, _ab8a815a3d735ad3_LBB29_10
 	lfs f2, 20(r1)
-	lis r6, _ab8a815a3d735ad3_LCPI27_1@ha
+	lis r6, _ab8a815a3d735ad3_LCPI29_1@ha
 	lfs f1, 16(r1)
 	lfs f3, 24(r1)
 	fmuls f2, f2, f2
-	lfs f4, _ab8a815a3d735ad3_LCPI27_1@l(r6)
+	lfs f4, _ab8a815a3d735ad3_LCPI29_1@l(r6)
 	fmadds f1, f1, f1, f2
 	fmadds f2, f3, f3, f1
 	fmuls f1, f0, f4
 	fcmpu cr0, f2, f1
-	bge cr0, _ab8a815a3d735ad3_LBB27_11
-_ab8a815a3d735ad3_LBB27_10:
+	bge cr0, _ab8a815a3d735ad3_LBB29_11
+_ab8a815a3d735ad3_LBB29_10:
 	addi r1, r1, 64
 	blr
-_ab8a815a3d735ad3_LBB27_11:
-	lis r6, _ab8a815a3d735ad3_LCPI27_2@ha
-	lfs f3, _ab8a815a3d735ad3_LCPI27_2@l(r6)
+_ab8a815a3d735ad3_LBB29_11:
+	lis r6, _ab8a815a3d735ad3_LCPI29_2@ha
+	lfs f3, _ab8a815a3d735ad3_LCPI29_2@l(r6)
 	fmuls f0, f0, f3
 	fcmpu cr0, f2, f0
-	bgt	cr0, _ab8a815a3d735ad3_LBB27_10
+	bgt	cr0, _ab8a815a3d735ad3_LBB29_10
 	lfs f3, 36(r1)
 	lfs f2, 32(r1)
 	lfs f4, 40(r1)
@@ -3957,9 +4223,9 @@ _ab8a815a3d735ad3_LBB27_11:
 	fmadds f2, f2, f2, f3
 	fmadds f2, f4, f4, f2
 	fcmpu cr0, f2, f1
-	blt	cr0, _ab8a815a3d735ad3_LBB27_10
+	blt	cr0, _ab8a815a3d735ad3_LBB29_10
 	fcmpu cr0, f2, f0
-	bgt	cr0, _ab8a815a3d735ad3_LBB27_10
+	bgt	cr0, _ab8a815a3d735ad3_LBB29_10
 	lis r6, _ab8a815a3d735ad3_ZL11s_starCount@ha
 	addi r7, r6, _ab8a815a3d735ad3_ZL11s_starCount@l
 	li r8, 1
@@ -3970,7 +4236,7 @@ _ab8a815a3d735ad3_Ltmp7:
 	bne cr0, _ab8a815a3d735ad3_Ltmp7
 
 	cmplwi	r6, 3
-	bgt	cr0, _ab8a815a3d735ad3_LBB27_10
+	bgt	cr0, _ab8a815a3d735ad3_LBB29_10
 	lis r7, _ab8a815a3d735ad3_ZL7s_stars@ha
 	mulli r6, r6, 152
 	addi r7, r7, _ab8a815a3d735ad3_ZL7s_stars@l
@@ -3978,11 +4244,11 @@ _ab8a815a3d735ad3_Ltmp7:
 	li r3, 16
 	mtctr r3
 	li r3, 0
-_ab8a815a3d735ad3_LBB27_16:
+_ab8a815a3d735ad3_LBB29_16:
 	lwzx r8, r4, r3
 	addi r3, r3, 4
 	stwu r8, 4(r7)
-	bdnz _ab8a815a3d735ad3_LBB27_16
+	bdnz _ab8a815a3d735ad3_LBB29_16
 	lis r4, _ab8a815a3d735ad3_ZL7s_stars@ha
 	addi r4, r4, _ab8a815a3d735ad3_ZL7s_stars@l
 	add r4, r6, r4
@@ -3990,17 +4256,17 @@ _ab8a815a3d735ad3_LBB27_16:
 	li r7, 12
 	addi r4, r4, 64
 	mtctr r7
-_ab8a815a3d735ad3_LBB27_18:
+_ab8a815a3d735ad3_LBB29_18:
 	lwzu r7, 4(r3)
 	stwu r7, 4(r4)
-	bdnz _ab8a815a3d735ad3_LBB27_18
+	bdnz _ab8a815a3d735ad3_LBB29_18
 	addi r3, r6, 112
 	li r6, 3
 	mtctr r6
 	lis r6, _ab8a815a3d735ad3_ZL7s_stars@ha
 	li r4, 0
 	addi r6, r6, _ab8a815a3d735ad3_ZL7s_stars@l
-_ab8a815a3d735ad3_LBB27_20:
+_ab8a815a3d735ad3_LBB29_20:
 	mulli r7, r4, 12
 	slwi r8, r4, 4
 	add r7, r3, r7
@@ -4008,25 +4274,25 @@ _ab8a815a3d735ad3_LBB27_20:
 	add r7, r6, r7
 	addi r8, r8, -4
 	li r9, 0
-_ab8a815a3d735ad3_LBB27_21:
+_ab8a815a3d735ad3_LBB29_21:
 	lwzu r10, 4(r8)
 	addi r9, r9, 1
 	cmplwi	r9, 3
 	stwu r10, 4(r7)
-	bne	cr0, _ab8a815a3d735ad3_LBB27_21
+	bne	cr0, _ab8a815a3d735ad3_LBB29_21
 	addi r4, r4, 1
-	bdnz _ab8a815a3d735ad3_LBB27_20
-	b _ab8a815a3d735ad3_LBB27_10
-_ab8a815a3d735ad3_Lfunc_end27:
+	bdnz _ab8a815a3d735ad3_LBB29_20
+	b _ab8a815a3d735ad3_LBB29_10
+_ab8a815a3d735ad3_Lfunc_end29:
 
 	.align 4
-_ab8a815a3d735ad3_LCPI28_0:
+_ab8a815a3d735ad3_LCPI30_0:
 	.int	0x00000000
-_ab8a815a3d735ad3_LCPI28_1:
+_ab8a815a3d735ad3_LCPI30_1:
 	.int	0xbf800000
 	.align 4
 hook_captureParticleBuf:
-_ab8a815a3d735ad3_Lfunc_begin28:
+_ab8a815a3d735ad3_Lfunc_begin30:
 	cmplwi	r3, 0
 	beqlr	cr0
 	lwz r4, 0(r3)
@@ -4035,22 +4301,22 @@ _ab8a815a3d735ad3_Lfunc_begin28:
 	lwz r3, 4(r3)
 	cmplwi	r3, 320
 	bnelr	cr0
-	lis r3, _ab8a815a3d735ad3_LCPI28_0@ha
+	lis r3, _ab8a815a3d735ad3_LCPI30_0@ha
 	lfs f1, 112(r4)
-	lfs f0, _ab8a815a3d735ad3_LCPI28_0@l(r3)
+	lfs f0, _ab8a815a3d735ad3_LCPI30_0@l(r3)
 	fcmpu cr0, f1, f0
 	bnelr	cr0
 	lfs f1, 116(r4)
 	fcmpu cr0, f1, f0
 	bnelr	cr0
-	lis r3, _ab8a815a3d735ad3_LCPI28_1@ha
+	lis r3, _ab8a815a3d735ad3_LCPI30_1@ha
 	lfs f0, 120(r4)
-	lfs f1, _ab8a815a3d735ad3_LCPI28_1@l(r3)
+	lfs f1, _ab8a815a3d735ad3_LCPI30_1@l(r3)
 	fcmpu cr0, f0, f1
 	bnelr	cr0
-	lis r3, _ab8a815a3d735ad3_LCPI28_0@ha
+	lis r3, _ab8a815a3d735ad3_LCPI30_0@ha
 	lfs f0, 124(r4)
-	lfs f1, _ab8a815a3d735ad3_LCPI28_0@l(r3)
+	lfs f1, _ab8a815a3d735ad3_LCPI30_0@l(r3)
 	fcmpu cr0, f0, f1
 	bnelr	cr0
 	lis r3, _ab8a815a3d735ad3_ZL10s_bufCount@ha
@@ -4071,31 +4337,31 @@ _ab8a815a3d735ad3_Ltmp8:
 	addi r4, r4, 64
 	li r5, 16
 	mtctr r5
-_ab8a815a3d735ad3_LBB28_9:
+_ab8a815a3d735ad3_LBB30_9:
 	lwz r5, 0(r4)
 	addi r4, r4, 4
 	stwu r5, 4(r3)
-	bdnz _ab8a815a3d735ad3_LBB28_9
+	bdnz _ab8a815a3d735ad3_LBB30_9
 	blr
-_ab8a815a3d735ad3_Lfunc_end28:
+_ab8a815a3d735ad3_Lfunc_end30:
 
 	.align 4
 hook_resetParticleBufs:
-_ab8a815a3d735ad3_Lfunc_begin29:
+_ab8a815a3d735ad3_Lfunc_begin31:
 	lis r3, _ab8a815a3d735ad3_ZL10s_bufCount@ha
 	li r4, 0
 	stw r4, _ab8a815a3d735ad3_ZL10s_bufCount@l(r3)
 	lis r3, _ab8a815a3d735ad3_ZL11s_starCount@ha
 	stw r4, _ab8a815a3d735ad3_ZL11s_starCount@l(r3)
 	blr
-_ab8a815a3d735ad3_Lfunc_end29:
+_ab8a815a3d735ad3_Lfunc_end31:
 
 	.align 4
-_ab8a815a3d735ad3_LCPI30_0:
+_ab8a815a3d735ad3_LCPI32_0:
 	.int	0x00000000
 	.align 4
 hook_recalcParticleUniforms:
-_ab8a815a3d735ad3_Lfunc_begin30:
+_ab8a815a3d735ad3_Lfunc_begin32:
 	mflr r0
 	stwu r1, -336(r1)
 	stw r0, 340(r1)
@@ -4127,54 +4393,54 @@ _ab8a815a3d735ad3_Lfunc_begin30:
 	lwz r3, _ab8a815a3d735ad3_ZL10s_bufCount@l(r3)
 	lwz r5, gVRSharedMemory@l(r4)
 	cmplwi	r5, 1
-	bne	cr0, _ab8a815a3d735ad3_LBB30_65
-	lis r5, _ab8a815a3d735ad3_LCPI30_0@ha
-	lfs f0, _ab8a815a3d735ad3_LCPI30_0@l(r5)
+	bne	cr0, _ab8a815a3d735ad3_LBB32_65
+	lis r5, _ab8a815a3d735ad3_LCPI32_0@ha
+	lfs f0, _ab8a815a3d735ad3_LCPI32_0@l(r5)
 	li r5, 164
 	li r6, 52
 	addi r4, r4, gVRSharedMemory@l
 	fcmpu cr0, f1, f0
-	bc 12, lt, _ab8a815a3d735ad3_LBB30_2
-	b _ab8a815a3d735ad3_LBB30_3
-_ab8a815a3d735ad3_LBB30_2:
+	bc 12, lt, _ab8a815a3d735ad3_LBB32_2
+	b _ab8a815a3d735ad3_LBB32_3
+_ab8a815a3d735ad3_LBB32_2:
 	addi r5, r6, 0
-_ab8a815a3d735ad3_LBB30_3:
+_ab8a815a3d735ad3_LBB32_3:
 	fmr f31, f1
 	lfsx f1, r4, r5
 	fcmpu cr1, f1, f0
-	beq	cr1, _ab8a815a3d735ad3_LBB30_65
+	beq	cr1, _ab8a815a3d735ad3_LBB32_65
 	lis r5, gVRSharedMemory@ha
 	addi r5, r5, gVRSharedMemory@l
 	addi r6, r5, 72
 	addi r5, r5, 184
 	fcmpu cr1, f31, f0
-	bc 12, 4*cr1+lt, _ab8a815a3d735ad3_LBB30_5
-	b _ab8a815a3d735ad3_LBB30_6
-_ab8a815a3d735ad3_LBB30_5:
+	bc 12, 4*cr1+lt, _ab8a815a3d735ad3_LBB32_5
+	b _ab8a815a3d735ad3_LBB32_6
+_ab8a815a3d735ad3_LBB32_5:
 	addi r5, r6, 0
-_ab8a815a3d735ad3_LBB30_6:
+_ab8a815a3d735ad3_LBB32_6:
 	lfs f1, 0(r5)
 	fcmpu cr1, f1, f0
-	beq	cr1, _ab8a815a3d735ad3_LBB30_65
+	beq	cr1, _ab8a815a3d735ad3_LBB32_65
 	addi r5, r4, 116
 	addi r6, r4, 4
-	bc 12, lt, _ab8a815a3d735ad3_LBB30_9
+	bc 12, lt, _ab8a815a3d735ad3_LBB32_9
 	ori r30, r5, 0
-	b _ab8a815a3d735ad3_LBB30_10
-_ab8a815a3d735ad3_LBB30_9:
+	b _ab8a815a3d735ad3_LBB32_10
+_ab8a815a3d735ad3_LBB32_9:
 	addi r30, r6, 0
-_ab8a815a3d735ad3_LBB30_10:
+_ab8a815a3d735ad3_LBB32_10:
 	addi r5, r4, 164
 	addi r4, r4, 52
 	cmplwi cr1, r3, 0
 	addi r29, r1, 60
-	bc 12, lt, _ab8a815a3d735ad3_LBB30_12
+	bc 12, lt, _ab8a815a3d735ad3_LBB32_12
 	ori r27, r5, 0
-	b _ab8a815a3d735ad3_LBB30_13
-_ab8a815a3d735ad3_LBB30_12:
+	b _ab8a815a3d735ad3_LBB32_13
+_ab8a815a3d735ad3_LBB32_12:
 	addi r27, r4, 0
-_ab8a815a3d735ad3_LBB30_13:
-	beq	cr1, _ab8a815a3d735ad3_LBB30_45
+_ab8a815a3d735ad3_LBB32_13:
+	beq	cr1, _ab8a815a3d735ad3_LBB32_45
 	addi r4, r1, 124
 	addi r7, r1, 120
 	addi r8, r1, 44
@@ -4189,25 +4455,25 @@ _ab8a815a3d735ad3_LBB30_13:
 	lis r8, gVRSharedMemory@ha
 	stw r7, 48(r1)
 	addi r7, r27, -4
-	lis r9, _ab8a815a3d735ad3_LCPI30_0@ha
-	bc 12, 4*cr1+lt, _ab8a815a3d735ad3_LBB30_16
+	lis r9, _ab8a815a3d735ad3_LCPI32_0@ha
+	bc 12, 4*cr1+lt, _ab8a815a3d735ad3_LBB32_16
 	ori r19, r4, 0
-	b _ab8a815a3d735ad3_LBB30_17
-_ab8a815a3d735ad3_LBB30_16:
+	b _ab8a815a3d735ad3_LBB32_17
+_ab8a815a3d735ad3_LBB32_16:
 	addi r19, r3, 0
-_ab8a815a3d735ad3_LBB30_17:
-	bc 12, lt, _ab8a815a3d735ad3_LBB30_19
+_ab8a815a3d735ad3_LBB32_17:
+	bc 12, lt, _ab8a815a3d735ad3_LBB32_19
 	ori r3, r5, 0
-	b _ab8a815a3d735ad3_LBB30_20
-_ab8a815a3d735ad3_LBB30_19:
+	b _ab8a815a3d735ad3_LBB32_20
+_ab8a815a3d735ad3_LBB32_19:
 	addi r3, r6, 0
-_ab8a815a3d735ad3_LBB30_20:
+_ab8a815a3d735ad3_LBB32_20:
 	addi r16, r8, gVRSharedMemory@l
 	stw r7, 44(r1)
 	addi r7, r1, 108
 	stw r3, 32(r1)
 	addi r3, r16, 20
-	lfs f30, _ab8a815a3d735ad3_LCPI30_0@l(r9)
+	lfs f30, _ab8a815a3d735ad3_LCPI32_0@l(r9)
 	li r22, 0
 	stw r7, 40(r1)
 	lis r7, _ab8a815a3d735ad3_ZL6s_bufs@ha
@@ -4230,95 +4496,95 @@ _ab8a815a3d735ad3_LBB30_20:
 	addi r31, r16, 124
 	addi r28, r16, 28
 	stw r3, 16(r1)
-_ab8a815a3d735ad3_LBB30_21:
+_ab8a815a3d735ad3_LBB32_21:
 	mulli r3, r22, 68
 	mr	r17, r26
 	lwzux r3, r17, r3
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB30_44
+	beq	cr0, _ab8a815a3d735ad3_LBB32_44
 	mtctr r10
 	lwz r5, 44(r1)
 	addi r4, r17, 32
 	lwz r6, 52(r1)
-_ab8a815a3d735ad3_LBB30_23:
+_ab8a815a3d735ad3_LBB32_23:
 	lwzu r7, 4(r5)
 	stwu r7, 4(r6)
-	bdnz _ab8a815a3d735ad3_LBB30_23
+	bdnz _ab8a815a3d735ad3_LBB32_23
 	mtctr r10
 	lwz r5, 48(r1)
-_ab8a815a3d735ad3_LBB30_25:
+_ab8a815a3d735ad3_LBB32_25:
 	lwzu r6, 4(r4)
 	stwu r6, 4(r5)
-	bdnz _ab8a815a3d735ad3_LBB30_25
+	bdnz _ab8a815a3d735ad3_LBB32_25
 	lwz r4, 32(r1)
 	fcmpu cr0, f31, f30
 	lwz r5, 24(r1)
-	bc 12, lt, _ab8a815a3d735ad3_LBB30_28
+	bc 12, lt, _ab8a815a3d735ad3_LBB32_28
 	ori r6, r23, 0
 	ori r7, r18, 0
-	b _ab8a815a3d735ad3_LBB30_29
-_ab8a815a3d735ad3_LBB30_28:
+	b _ab8a815a3d735ad3_LBB32_29
+_ab8a815a3d735ad3_LBB32_28:
 	addi r6, r24, 0
 	addi r7, r21, 0
-_ab8a815a3d735ad3_LBB30_29:
+_ab8a815a3d735ad3_LBB32_29:
 	lfsx f0, r16, r4
 	lwz r4, 28(r1)
 	lfs f4, 0(r6)
 	addi r6, r16, 156
-	bc 12, lt, _ab8a815a3d735ad3_LBB30_31
+	bc 12, lt, _ab8a815a3d735ad3_LBB32_31
 	ori r4, r5, 0
-	b _ab8a815a3d735ad3_LBB30_31
-_ab8a815a3d735ad3_LBB30_31:
+	b _ab8a815a3d735ad3_LBB32_31
+_ab8a815a3d735ad3_LBB32_31:
 	lwz r5, 16(r1)
 	lfs f1, 0(r4)
 	lwz r4, 20(r1)
 	lfs f5, 0(r7)
 	addi r7, r16, 16
-	bc 12, lt, _ab8a815a3d735ad3_LBB30_33
+	bc 12, lt, _ab8a815a3d735ad3_LBB32_33
 	ori r4, r5, 0
 	ori r5, r25, 0
-	b _ab8a815a3d735ad3_LBB30_34
-_ab8a815a3d735ad3_LBB30_33:
+	b _ab8a815a3d735ad3_LBB32_34
+_ab8a815a3d735ad3_LBB32_33:
 	addi r5, r20, 0
-_ab8a815a3d735ad3_LBB30_34:
+_ab8a815a3d735ad3_LBB32_34:
 	lfs f2, 0(r4)
 	addi r4, r16, 140
 	lfs f3, 0(r5)
 	addi r5, r16, 44
-	bc 12, lt, _ab8a815a3d735ad3_LBB30_36
+	bc 12, lt, _ab8a815a3d735ad3_LBB32_36
 	ori r5, r6, 0
 	ori r6, r31, 0
-	b _ab8a815a3d735ad3_LBB30_37
-_ab8a815a3d735ad3_LBB30_36:
+	b _ab8a815a3d735ad3_LBB32_37
+_ab8a815a3d735ad3_LBB32_36:
 	addi r4, r28, 0
 	addi r6, r14, 0
-_ab8a815a3d735ad3_LBB30_37:
+_ab8a815a3d735ad3_LBB32_37:
 	lfs f7, 0(r4)
 	addi r4, r16, 32
 	lfs f8, 0(r5)
 	addi r5, r16, 144
-	bc 12, lt, _ab8a815a3d735ad3_LBB30_39
+	bc 12, lt, _ab8a815a3d735ad3_LBB32_39
 	ori r4, r5, 0
-	b _ab8a815a3d735ad3_LBB30_39
-_ab8a815a3d735ad3_LBB30_39:
+	b _ab8a815a3d735ad3_LBB32_39
+_ab8a815a3d735ad3_LBB32_39:
 	addi r5, r16, 48
 	lfs f10, 0(r4)
 	addi r4, r16, 160
 	lfs f6, 0(r6)
 	addi r6, r16, 128
-	bc 12, lt, _ab8a815a3d735ad3_LBB30_40
-	b _ab8a815a3d735ad3_LBB30_41
-_ab8a815a3d735ad3_LBB30_40:
+	bc 12, lt, _ab8a815a3d735ad3_LBB32_40
+	b _ab8a815a3d735ad3_LBB32_41
+_ab8a815a3d735ad3_LBB32_40:
 	addi r4, r5, 0
 	addi r6, r7, 0
-_ab8a815a3d735ad3_LBB30_41:
+_ab8a815a3d735ad3_LBB32_41:
 	lfs f11, 0(r4)
 	li r4, 4
 	lfs f9, 0(r6)
 	mtctr r4
 	lwz r4, 40(r1)
 	lwz r5, 36(r1)
-_ab8a815a3d735ad3_LBB30_42:
+_ab8a815a3d735ad3_LBB32_42:
 	lfsu f12, 16(r4)
 	lfs f13, 4(r4)
 	lfs f29, 8(r4)
@@ -4340,7 +4606,7 @@ _ab8a815a3d735ad3_LBB30_42:
 	stfs f27, 4(r5)
 	stfs f28, 8(r5)
 	stfs f12, 12(r5)
-	bdnz _ab8a815a3d735ad3_LBB30_42
+	bdnz _ab8a815a3d735ad3_LBB32_42
 	mr	r4, r30
 	li r5, 12
 	li r6, 1
@@ -4358,16 +4624,16 @@ _ab8a815a3d735ad3_LBB30_42:
 	addi r3, r3, 128
 	bl _ab8a815a3d735ad3_ZL8writeRunjPKjjb
 	li r10, 8
-_ab8a815a3d735ad3_LBB30_44:
+_ab8a815a3d735ad3_LBB32_44:
 	addi r22, r22, 1
 	cmplw	r22, r19
 	addi r15, r15, 68
-	bne	cr0, _ab8a815a3d735ad3_LBB30_21
-_ab8a815a3d735ad3_LBB30_45:
+	bne	cr0, _ab8a815a3d735ad3_LBB32_21
+_ab8a815a3d735ad3_LBB32_45:
 	lis r3, _ab8a815a3d735ad3_ZL11s_starCount@ha
 	lwz r3, _ab8a815a3d735ad3_ZL11s_starCount@l(r3)
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB30_65
+	beq	cr0, _ab8a815a3d735ad3_LBB32_65
 	lis r4, _ab8a815a3d735ad3_ZL7s_stars@ha
 	cmplwi	r3, 4
 	li r28, 4
@@ -4379,18 +4645,18 @@ _ab8a815a3d735ad3_LBB30_45:
 	li r22, 0
 	addi r21, r1, 152
 	addi r20, r1, 188
-	bc 12, lt, _ab8a815a3d735ad3_LBB30_48
+	bc 12, lt, _ab8a815a3d735ad3_LBB32_48
 	ori r19, r28, 0
-	b _ab8a815a3d735ad3_LBB30_49
-_ab8a815a3d735ad3_LBB30_48:
+	b _ab8a815a3d735ad3_LBB32_49
+_ab8a815a3d735ad3_LBB32_48:
 	addi r19, r3, 0
-_ab8a815a3d735ad3_LBB30_49:
+_ab8a815a3d735ad3_LBB32_49:
 	addi r17, r18, 124
 	addi r16, r18, 100
 	addi r15, r18, 84
 	addi r14, r18, 68
 	li r31, 3
-_ab8a815a3d735ad3_LBB30_50:
+_ab8a815a3d735ad3_LBB32_50:
 	mulli r3, r22, 152
 	add r3, r18, r3
 	mr	r6, r20
@@ -4398,7 +4664,7 @@ _ab8a815a3d735ad3_LBB30_50:
 	addi r5, r3, 64
 	addi r7, r3, 104
 	li r8, 0
-_ab8a815a3d735ad3_LBB30_51:
+_ab8a815a3d735ad3_LBB32_51:
 	slwi r9, r8, 4
 	mr	r10, r30
 	lfsux f0, r10, r9
@@ -4409,7 +4675,7 @@ _ab8a815a3d735ad3_LBB30_51:
 	lfs f2, 8(r10)
 	mr	r10, r7
 	mtctr r31
-_ab8a815a3d735ad3_LBB30_52:
+_ab8a815a3d735ad3_LBB32_52:
 	lfsu f3, 12(r10)
 	lfs f4, 4(r10)
 	lfs f5, 8(r10)
@@ -4417,14 +4683,14 @@ _ab8a815a3d735ad3_LBB30_52:
 	fmadds f3, f0, f3, f4
 	fmadds f3, f2, f5, f3
 	stfsu f3, 4(r9)
-	bdnz _ab8a815a3d735ad3_LBB30_52
+	bdnz _ab8a815a3d735ad3_LBB32_52
 	addi r8, r8, 1
 	cmplwi	r8, 3
 	addi r6, r6, 12
-	bne	cr0, _ab8a815a3d735ad3_LBB30_51
+	bne	cr0, _ab8a815a3d735ad3_LBB32_51
 	li r6, 0
 	mr	r7, r29
-_ab8a815a3d735ad3_LBB30_55:
+_ab8a815a3d735ad3_LBB32_55:
 	mulli r9, r6, 12
 	addi r8, r1, 188
 	lfsux f0, r9, r8
@@ -4435,7 +4701,7 @@ _ab8a815a3d735ad3_LBB30_55:
 	lfs f2, 8(r9)
 	mr	r9, r5
 	mtctr r28
-_ab8a815a3d735ad3_LBB30_56:
+_ab8a815a3d735ad3_LBB32_56:
 	lfsu f3, 4(r9)
 	lfs f4, 16(r9)
 	lfs f5, 32(r9)
@@ -4443,11 +4709,11 @@ _ab8a815a3d735ad3_LBB30_56:
 	fmadds f3, f0, f3, f4
 	fmadds f3, f2, f5, f3
 	stfsu f3, 4(r8)
-	bdnz _ab8a815a3d735ad3_LBB30_56
+	bdnz _ab8a815a3d735ad3_LBB32_56
 	addi r6, r6, 1
 	cmplwi	r6, 3
 	addi r7, r7, 16
-	bne	cr0, _ab8a815a3d735ad3_LBB30_55
+	bne	cr0, _ab8a815a3d735ad3_LBB32_55
 	lfs f2, 56(r3)
 	li r7, 0
 	lfs f3, 40(r3)
@@ -4459,7 +4725,7 @@ _ab8a815a3d735ad3_LBB30_56:
 	lfs f5, 44(r3)
 	fmadds f3, f4, f0, f3
 	fmadds f3, f5, f1, f3
-_ab8a815a3d735ad3_LBB30_59:
+_ab8a815a3d735ad3_LBB32_59:
 	slwi r6, r7, 2
 	mr	r7, r27
 	lfsux f4, r7, r6
@@ -4468,7 +4734,7 @@ _ab8a815a3d735ad3_LBB30_59:
 	lfs f5, 4(r7)
 	lfs f6, 8(r7)
 	mtctr r28
-_ab8a815a3d735ad3_LBB30_60:
+_ab8a815a3d735ad3_LBB32_60:
 	lfsu f7, 4(r9)
 	lfs f8, 16(r9)
 	lfs f9, 32(r9)
@@ -4476,7 +4742,7 @@ _ab8a815a3d735ad3_LBB30_60:
 	fmadds f7, f4, f7, f8
 	fmadds f7, f6, f9, f7
 	stfsu f7, 4(r8)
-	bdnz _ab8a815a3d735ad3_LBB30_60
+	bdnz _ab8a815a3d735ad3_LBB32_60
 	lfs f4, 12(r7)
 	clrlwi	r5, r5, 31
 	lfsx f5, r26, r6
@@ -4485,7 +4751,7 @@ _ab8a815a3d735ad3_LBB30_60:
 	li r5, 0
 	fadds f4, f4, f5
 	stfsx f4, r26, r6
-	bne	cr0, _ab8a815a3d735ad3_LBB30_59
+	bne	cr0, _ab8a815a3d735ad3_LBB32_59
 	fmuls f2, f2, f2
 	fmadds f0, f0, f0, f2
 	fneg f3, f3
@@ -4494,7 +4760,7 @@ _ab8a815a3d735ad3_LBB30_60:
 	mr	r5, r23
 	mr	r6, r21
 	mtctr r28
-_ab8a815a3d735ad3_LBB30_63:
+_ab8a815a3d735ad3_LBB32_63:
 	lfsu f1, 4(r4)
 	lfsu f2, 4(r5)
 	lfs f3, 64(r4)
@@ -4503,7 +4769,7 @@ _ab8a815a3d735ad3_LBB30_63:
 	stfsu f1, 4(r6)
 	fneg f1, f2
 	stfs f1, 16(r6)
-	bdnz _ab8a815a3d735ad3_LBB30_63
+	bdnz _ab8a815a3d735ad3_LBB32_63
 	lwz r3, 0(r3)
 	addi r4, r1, 124
 	li r5, 16
@@ -4515,8 +4781,8 @@ _ab8a815a3d735ad3_LBB30_63:
 	addi r16, r16, 152
 	addi r15, r15, 152
 	addi r14, r14, 152
-	bne	cr0, _ab8a815a3d735ad3_LBB30_50
-_ab8a815a3d735ad3_LBB30_65:
+	bne	cr0, _ab8a815a3d735ad3_LBB32_50
+_ab8a815a3d735ad3_LBB32_65:
 	lfd f31, 328(r1)
 	lfd f30, 320(r1)
 	lfd f29, 312(r1)
@@ -4544,11 +4810,11 @@ _ab8a815a3d735ad3_LBB30_65:
 	addi r1, r1, 336
 	mtlr r0
 	blr
-_ab8a815a3d735ad3_Lfunc_end30:
+_ab8a815a3d735ad3_Lfunc_end32:
 
 	.align 4
 hook_captureReflectionPlane:
-_ab8a815a3d735ad3_Lfunc_begin31:
+_ab8a815a3d735ad3_Lfunc_begin33:
 	cmplwi	r3, 0
 	beqlr	cr0
 	cmplwi	r4, 0
@@ -4585,25 +4851,25 @@ _ab8a815a3d735ad3_Ltmp9:
 	lwz r3, 0(r4)
 	stw r3, 4(r6)
 	blr
-_ab8a815a3d735ad3_Lfunc_end31:
+_ab8a815a3d735ad3_Lfunc_end33:
 
 	.align 4
 hook_resetReflectionEntries:
-_ab8a815a3d735ad3_Lfunc_begin32:
+_ab8a815a3d735ad3_Lfunc_begin34:
 	lis r3, _ab8a815a3d735ad3_ZL11s_reflCount@ha
 	li r4, 0
 	stw r4, _ab8a815a3d735ad3_ZL11s_reflCount@l(r3)
 	blr
-_ab8a815a3d735ad3_Lfunc_end32:
+_ab8a815a3d735ad3_Lfunc_end34:
 
 	.align 4
-_ab8a815a3d735ad3_LCPI33_0:
+_ab8a815a3d735ad3_LCPI35_0:
 	.int	0x00000000
-_ab8a815a3d735ad3_LCPI33_1:
+_ab8a815a3d735ad3_LCPI35_1:
 	.int	0x3f000000
 	.align 4
 hook_recalcReflectionUniforms:
-_ab8a815a3d735ad3_Lfunc_begin33:
+_ab8a815a3d735ad3_Lfunc_begin35:
 	mflr r0
 	stwu r1, -48(r1)
 	stw r0, 52(r1)
@@ -4616,41 +4882,41 @@ _ab8a815a3d735ad3_Lfunc_begin33:
 	lwz r3, _ab8a815a3d735ad3_ZL11s_reflCount@l(r3)
 	lwz r5, gVRSharedMemory@l(r4)
 	cmplwi	r5, 1
-	lis r5, _ab8a815a3d735ad3_LCPI33_0@ha
-	bne	cr0, _ab8a815a3d735ad3_LBB33_3
+	lis r5, _ab8a815a3d735ad3_LCPI35_0@ha
+	bne	cr0, _ab8a815a3d735ad3_LBB35_3
 	addi r4, r4, gVRSharedMemory@l
-	lfs f0, _ab8a815a3d735ad3_LCPI33_0@l(r5)
+	lfs f0, _ab8a815a3d735ad3_LCPI35_0@l(r5)
 	lfs f2, 16(r4)
 	lfs f3, 128(r4)
-	lis r4, _ab8a815a3d735ad3_LCPI33_1@ha
-	lfs f4, _ab8a815a3d735ad3_LCPI33_1@l(r4)
+	lis r4, _ab8a815a3d735ad3_LCPI35_1@ha
+	lfs f4, _ab8a815a3d735ad3_LCPI35_1@l(r4)
 	fcmpu cr0, f1, f0
 	fsubs f0, f2, f3
 	fmuls f31, f0, f4
-	blt	cr0, _ab8a815a3d735ad3_LBB33_4
+	blt	cr0, _ab8a815a3d735ad3_LBB35_4
 	fneg f31, f31
-	b _ab8a815a3d735ad3_LBB33_4
-_ab8a815a3d735ad3_LBB33_3:
-	lfs f31, _ab8a815a3d735ad3_LCPI33_0@l(r5)
-_ab8a815a3d735ad3_LBB33_4:
+	b _ab8a815a3d735ad3_LBB35_4
+_ab8a815a3d735ad3_LBB35_3:
+	lfs f31, _ab8a815a3d735ad3_LCPI35_0@l(r5)
+_ab8a815a3d735ad3_LBB35_4:
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB33_12
+	beq	cr0, _ab8a815a3d735ad3_LBB35_12
 	cmplwi	r3, 8
 	li r4, 8
 	lis r5, _ab8a815a3d735ad3_ZL6s_refl@ha
-	bc 12, lt, _ab8a815a3d735ad3_LBB33_7
+	bc 12, lt, _ab8a815a3d735ad3_LBB35_7
 	ori r29, r4, 0
-	b _ab8a815a3d735ad3_LBB33_8
-_ab8a815a3d735ad3_LBB33_7:
+	b _ab8a815a3d735ad3_LBB35_8
+_ab8a815a3d735ad3_LBB35_7:
 	addi r29, r3, 0
-_ab8a815a3d735ad3_LBB33_8:
+_ab8a815a3d735ad3_LBB35_8:
 	addi r3, r5, _ab8a815a3d735ad3_ZL6s_refl@l
 	addi r28, r3, -8
 	addi r30, r1, 20
-_ab8a815a3d735ad3_LBB33_9:
+_ab8a815a3d735ad3_LBB35_9:
 	lwzu r3, 8(r28)
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB33_11
+	beq	cr0, _ab8a815a3d735ad3_LBB35_11
 	lfs f0, 4(r28)
 	mr	r4, r30
 	li r5, 1
@@ -4658,11 +4924,11 @@ _ab8a815a3d735ad3_LBB33_9:
 	fadds f0, f31, f0
 	stfs f0, 20(r1)
 	bl _ab8a815a3d735ad3_ZL8writeRunjPKjjb
-_ab8a815a3d735ad3_LBB33_11:
+_ab8a815a3d735ad3_LBB35_11:
 	addi r29, r29, -1
 	cmplwi	r29, 0
-	bc 12, gt, _ab8a815a3d735ad3_LBB33_9
-_ab8a815a3d735ad3_LBB33_12:
+	bc 12, gt, _ab8a815a3d735ad3_LBB35_9
+_ab8a815a3d735ad3_LBB35_12:
 	lfd f31, 40(r1)
 	lwz r30, 32(r1)
 	lwz r29, 28(r1)
@@ -4671,14 +4937,14 @@ _ab8a815a3d735ad3_LBB33_12:
 	addi r1, r1, 48
 	mtlr r0
 	blr
-_ab8a815a3d735ad3_Lfunc_end33:
+_ab8a815a3d735ad3_Lfunc_end35:
 
 	.align 4
-_ab8a815a3d735ad3_LCPI34_0:
+_ab8a815a3d735ad3_LCPI36_0:
 	.int	0x00000000
 	.align 4
 hook_recalcBakedRegUniforms:
-_ab8a815a3d735ad3_Lfunc_begin34:
+_ab8a815a3d735ad3_Lfunc_begin36:
 	mflr r0
 	stwu r1, -1456(r1)
 	.int 0x7D800026 ; mfcr r12
@@ -4706,12 +4972,12 @@ _ab8a815a3d735ad3_Lfunc_begin34:
 	stfd f30, 1440(r1)
 	cmplwi	r3, 1
 	stfd f31, 1448(r1)
-	bne	cr0, _ab8a815a3d735ad3_LBB34_40
-	lis r3, _ab8a815a3d735ad3_LCPI34_0@ha
-	lfs f30, _ab8a815a3d735ad3_LCPI34_0@l(r3)
+	bne	cr0, _ab8a815a3d735ad3_LBB36_40
+	lis r3, _ab8a815a3d735ad3_LCPI36_0@ha
+	lfs f30, _ab8a815a3d735ad3_LCPI36_0@l(r3)
 	fmr f31, f1
 	fcmpu cr0, f1, f30
-	bge cr0, _ab8a815a3d735ad3_LBB34_39
+	bge cr0, _ab8a815a3d735ad3_LBB36_39
 	lis r3, gVRSharedMemory@ha
 	addi r29, r3, gVRSharedMemory@l
 	addi r30, r1, 20
@@ -4720,13 +4986,13 @@ _ab8a815a3d735ad3_Lfunc_begin34:
 	mr	r5, r30
 	bl _ab8a815a3d735ad3_ZL19bakedBuildEyeValuesPKfS0_PA16_f
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB34_39
+	beq	cr0, _ab8a815a3d735ad3_LBB36_39
 	addi r5, r1, 340
 	addi r3, r29, 116
 	addi r4, r29, 164
 	bl _ab8a815a3d735ad3_ZL19bakedBuildEyeValuesPKfS0_PA16_f
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB34_39
+	beq	cr0, _ab8a815a3d735ad3_LBB36_39
 	lis r4, _ab8a815a3d735ad3_ZL16s_bakedViewSlots@ha
 	lis r5, _ab8a815a3d735ad3_L__ModuleStringPool@ha
 	addi r26, r4, _ab8a815a3d735ad3_ZL16s_bakedViewSlots@l
@@ -4734,14 +5000,14 @@ _ab8a815a3d735ad3_Lfunc_begin34:
 	li r3, 0
 	li r27, 1
 	addi r25, r4, -4
-_ab8a815a3d735ad3_LBB34_5:
+_ab8a815a3d735ad3_LBB36_5:
 	mulli r4, r3, 320
 	slwi r3, r3, 6
 	add r29, r30, r4
 	add r28, r3, r26
 	li r24, 5
 	mr	r23, r25
-_ab8a815a3d735ad3_LBB34_6:
+_ab8a815a3d735ad3_LBB36_6:
 	lwzu r5, 4(r23)
 	mr	r3, r28
 	mr	r4, r29
@@ -4751,26 +5017,26 @@ _ab8a815a3d735ad3_LBB34_6:
 	cmplwi	r24, 0
 	addi r29, r29, 64
 	addi r28, r28, 128
-	bc 12, gt, _ab8a815a3d735ad3_LBB34_6
+	bc 12, gt, _ab8a815a3d735ad3_LBB36_6
 	clrlwi	r3, r27, 31
 	cmplwi	r3, 0
 	li r3, 1
 	li r27, 0
-	bne	cr0, _ab8a815a3d735ad3_LBB34_5
+	bne	cr0, _ab8a815a3d735ad3_LBB36_5
 	lis r3, sModelRenderContextPtr@ha
 	lwz r3, sModelRenderContextPtr@l(r3)
 	addi r28, r1, 724
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB34_30
+	beq	cr0, _ab8a815a3d735ad3_LBB36_30
 	lwz r4, 12(r3)
 	li r3, 0
 	cmplwi	r4, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB34_31
+	beq	cr0, _ab8a815a3d735ad3_LBB36_31
 	lis r5, gVRSharedMemory@ha
 	addi r5, r5, gVRSharedMemory@l
 	lwz r5, 288(r5)
 	cmplwi	r5, 1
-	bne	cr0, _ab8a815a3d735ad3_LBB34_31
+	bne	cr0, _ab8a815a3d735ad3_LBB36_31
 	lis r3, gVRSharedMemory@ha
 	addi r3, r3, gVRSharedMemory@l
 	addi r27, r4, 17700
@@ -4789,67 +5055,67 @@ _ab8a815a3d735ad3_LBB34_6:
 	addi r16, r3, 340
 	addi r15, r3, 292
 	addi r29, r1, 660
-_ab8a815a3d735ad3_LBB34_12:
+_ab8a815a3d735ad3_LBB36_12:
 	mr	r3, r27
 	mr	r6, r26
 	mtctr r25
-_ab8a815a3d735ad3_LBB34_13:
+_ab8a815a3d735ad3_LBB36_13:
 	lwzu r7, 4(r3)
 	stwu r7, 4(r6)
-	bdnz _ab8a815a3d735ad3_LBB34_13
+	bdnz _ab8a815a3d735ad3_LBB36_13
 	clrlwi	r14, r5, 31
 	cmplwi	r14, 0
-	bc 12, eq, _ab8a815a3d735ad3_LBB34_16
+	bc 12, eq, _ab8a815a3d735ad3_LBB36_16
 	ori r3, r24, 0
-	b _ab8a815a3d735ad3_LBB34_17
-_ab8a815a3d735ad3_LBB34_16:
+	b _ab8a815a3d735ad3_LBB36_17
+_ab8a815a3d735ad3_LBB36_16:
 	addi r3, r23, 0
-_ab8a815a3d735ad3_LBB34_17:
+_ab8a815a3d735ad3_LBB36_17:
 	mulli r4, r4, 320
 	lwz r3, 0(r3)
 	add r5, r28, r4
 	mr	r4, r29
 	stw r3, 660(r1)
-	bc 12, eq, _ab8a815a3d735ad3_LBB34_19
+	bc 12, eq, _ab8a815a3d735ad3_LBB36_19
 	ori r3, r22, 0
-	b _ab8a815a3d735ad3_LBB34_20
-_ab8a815a3d735ad3_LBB34_19:
+	b _ab8a815a3d735ad3_LBB36_20
+_ab8a815a3d735ad3_LBB36_19:
 	addi r3, r21, 0
-_ab8a815a3d735ad3_LBB34_20:
+_ab8a815a3d735ad3_LBB36_20:
 	lwz r3, 0(r3)
 	stw r3, 668(r1)
-	bc 12, eq, _ab8a815a3d735ad3_LBB34_22
+	bc 12, eq, _ab8a815a3d735ad3_LBB36_22
 	ori r3, r20, 0
-	b _ab8a815a3d735ad3_LBB34_23
-_ab8a815a3d735ad3_LBB34_22:
+	b _ab8a815a3d735ad3_LBB36_23
+_ab8a815a3d735ad3_LBB36_22:
 	addi r3, r19, 0
-_ab8a815a3d735ad3_LBB34_23:
+_ab8a815a3d735ad3_LBB36_23:
 	lwz r3, 0(r3)
 	stw r3, 680(r1)
-	bc 12, eq, _ab8a815a3d735ad3_LBB34_25
+	bc 12, eq, _ab8a815a3d735ad3_LBB36_25
 	ori r3, r18, 0
-	b _ab8a815a3d735ad3_LBB34_26
-_ab8a815a3d735ad3_LBB34_25:
+	b _ab8a815a3d735ad3_LBB36_26
+_ab8a815a3d735ad3_LBB36_25:
 	addi r3, r17, 0
-_ab8a815a3d735ad3_LBB34_26:
+_ab8a815a3d735ad3_LBB36_26:
 	lwz r3, 0(r3)
 	stw r3, 684(r1)
-	bc 12, eq, _ab8a815a3d735ad3_LBB34_28
+	bc 12, eq, _ab8a815a3d735ad3_LBB36_28
 	ori r3, r15, 0
-	b _ab8a815a3d735ad3_LBB34_29
-_ab8a815a3d735ad3_LBB34_28:
+	b _ab8a815a3d735ad3_LBB36_29
+_ab8a815a3d735ad3_LBB36_28:
 	addi r3, r16, 0
-_ab8a815a3d735ad3_LBB34_29:
+_ab8a815a3d735ad3_LBB36_29:
 	bl _ab8a815a3d735ad3_ZL19bakedBuildEyeValuesPKfS0_PA16_f
 	and r4, r14, r3
 	cmplwi	r4, 0
 	li r4, 1
 	li r5, 0
-	bne	cr0, _ab8a815a3d735ad3_LBB34_12
-	b _ab8a815a3d735ad3_LBB34_31
-_ab8a815a3d735ad3_LBB34_30:
+	bne	cr0, _ab8a815a3d735ad3_LBB36_12
+	b _ab8a815a3d735ad3_LBB36_31
+_ab8a815a3d735ad3_LBB36_30:
 	li r3, 0
-_ab8a815a3d735ad3_LBB34_31:
+_ab8a815a3d735ad3_LBB36_31:
 	lis r5, _ab8a815a3d735ad3_ZL22s_bakedBackgroundSlots@ha
 	lis r6, _ab8a815a3d735ad3_L__ModuleStringPool@ha
 	addi r26, r5, _ab8a815a3d735ad3_ZL22s_bakedBackgroundSlots@l
@@ -4858,7 +5124,7 @@ _ab8a815a3d735ad3_LBB34_31:
 	li r27, 1
 	addi r25, r5, -4
 	cmplwi cr2, r3, 0
-_ab8a815a3d735ad3_LBB34_32:
+_ab8a815a3d735ad3_LBB36_32:
 	mulli r3, r4, 320
 	slwi r4, r4, 6
 	add r24, r30, r3
@@ -4866,14 +5132,14 @@ _ab8a815a3d735ad3_LBB34_32:
 	add r29, r4, r26
 	li r22, 5
 	mr	r21, r25
-_ab8a815a3d735ad3_LBB34_33:
+_ab8a815a3d735ad3_LBB36_33:
 	lwzu r5, 4(r21)
-	bc 12, 4*cr2+eq, _ab8a815a3d735ad3_LBB34_35
+	bc 12, 4*cr2+eq, _ab8a815a3d735ad3_LBB36_35
 	ori r4, r23, 0
-	b _ab8a815a3d735ad3_LBB34_36
-_ab8a815a3d735ad3_LBB34_35:
+	b _ab8a815a3d735ad3_LBB36_36
+_ab8a815a3d735ad3_LBB36_35:
 	addi r4, r24, 0
-_ab8a815a3d735ad3_LBB34_36:
+_ab8a815a3d735ad3_LBB36_36:
 	mr	r3, r29
 	li r6, 0
 	bl _ab8a815a3d735ad3_ZL8writeRunjPKjjb
@@ -4882,21 +5148,21 @@ _ab8a815a3d735ad3_LBB34_36:
 	addi r24, r24, 64
 	addi r23, r23, 64
 	addi r29, r29, 128
-	bc 12, gt, _ab8a815a3d735ad3_LBB34_33
+	bc 12, gt, _ab8a815a3d735ad3_LBB36_33
 	clrlwi	r3, r27, 31
 	cmplwi	r3, 0
 	li r4, 1
 	li r27, 0
-	bne	cr0, _ab8a815a3d735ad3_LBB34_32
+	bne	cr0, _ab8a815a3d735ad3_LBB36_32
 	lis r3, _ab8a815a3d735ad3_ZL22s_bakedViewSlotsFilled@ha
 	stb r4, _ab8a815a3d735ad3_ZL22s_bakedViewSlotsFilled@l(r3)
-_ab8a815a3d735ad3_LBB34_39:
+_ab8a815a3d735ad3_LBB36_39:
 	fcmpu cr7, f31, f30
 	.int 0x7C600026 ; mfcr r3
 	rlwinm r3, r3, 29, 31, 31
 	xori r3, r3, 1
 	bl gpuWriteSetView
-_ab8a815a3d735ad3_LBB34_40:
+_ab8a815a3d735ad3_LBB36_40:
 	lfd f31, 1448(r1)
 	lwz r12, 1364(r1)
 	lfd f30, 1440(r1)
@@ -4922,54 +5188,54 @@ _ab8a815a3d735ad3_LBB34_40:
 	addi r1, r1, 1456
 	mtlr r0
 	blr
-_ab8a815a3d735ad3_Lfunc_end34:
+_ab8a815a3d735ad3_Lfunc_end36:
 
 	.align 4
 hook_resetBakedRegEntries:
-_ab8a815a3d735ad3_Lfunc_begin35:
+_ab8a815a3d735ad3_Lfunc_begin37:
 	lis r3, _ab8a815a3d735ad3_ZL11s_bakedLogN@ha
 	lwz r4, _ab8a815a3d735ad3_ZL11s_bakedLogN@l(r3)
 	addi r4, r4, 1
 	stw r4, _ab8a815a3d735ad3_ZL11s_bakedLogN@l(r3)
 	blr
-_ab8a815a3d735ad3_Lfunc_end35:
+_ab8a815a3d735ad3_Lfunc_end37:
 
 	.align 4
-_ab8a815a3d735ad3_LCPI36_0:
+_ab8a815a3d735ad3_LCPI38_0:
 	.int	0xbf800000
-_ab8a815a3d735ad3_LCPI36_1:
+_ab8a815a3d735ad3_LCPI38_1:
 	.int	0x00000000
-_ab8a815a3d735ad3_LCPI36_2:
+_ab8a815a3d735ad3_LCPI38_2:
 	.int	0x3a83126f
-_ab8a815a3d735ad3_LCPI36_3:
+_ab8a815a3d735ad3_LCPI38_3:
 	.int	0x3ba3d70a
-_ab8a815a3d735ad3_LCPI36_4:
+_ab8a815a3d735ad3_LCPI38_4:
 	.int	0x3d4ccccd
-_ab8a815a3d735ad3_LCPI36_5:
+_ab8a815a3d735ad3_LCPI38_5:
 	.int	0x3f666666
-_ab8a815a3d735ad3_LCPI36_6:
+_ab8a815a3d735ad3_LCPI38_6:
 	.int	0x3f8ccccd
-_ab8a815a3d735ad3_LCPI36_7:
+_ab8a815a3d735ad3_LCPI38_7:
 	.int	0xbf000000
-_ab8a815a3d735ad3_LCPI36_8:
+_ab8a815a3d735ad3_LCPI38_8:
 	.int	0x3fc00000
-_ab8a815a3d735ad3_LCPI36_9:
+_ab8a815a3d735ad3_LCPI38_9:
 	.int	0x3f99999a
-_ab8a815a3d735ad3_LCPI36_10:
+_ab8a815a3d735ad3_LCPI38_10:
 	.int	0x40400000
-_ab8a815a3d735ad3_LCPI36_11:
+_ab8a815a3d735ad3_LCPI38_11:
 	.int	0x3f7ae148
-_ab8a815a3d735ad3_LCPI36_12:
+_ab8a815a3d735ad3_LCPI38_12:
 	.int	0x3f828f5c
-_ab8a815a3d735ad3_LCPI36_13:
+_ab8a815a3d735ad3_LCPI38_13:
 	.int	0x3f7fbe77
-_ab8a815a3d735ad3_LCPI36_14:
+_ab8a815a3d735ad3_LCPI38_14:
 	.int	0x3f800000
-_ab8a815a3d735ad3_LCPI36_15:
+_ab8a815a3d735ad3_LCPI38_15:
 	.int	0x3c23d70a
 	.align 4
 hook_setUniformNVNFull:
-_ab8a815a3d735ad3_Lfunc_begin36:
+_ab8a815a3d735ad3_Lfunc_begin38:
 	mflr r0
 	stwu r1, -272(r1)
 	.int 0x7D800026 ; mfcr r12
@@ -5008,20 +5274,20 @@ _ab8a815a3d735ad3_Lfunc_begin36:
 	stfd f29, 248(r1)
 	stfd f30, 256(r1)
 	stfd f31, 264(r1)
-	beq	cr0, _ab8a815a3d735ad3_LBB36_11
-_ab8a815a3d735ad3_LBB36_1:
+	beq	cr0, _ab8a815a3d735ad3_LBB38_11
+_ab8a815a3d735ad3_LBB38_1:
 	lha r29, 0(r28)
 	cmpwi	r29, -1
-	beq	cr0, _ab8a815a3d735ad3_LBB36_3
+	beq	cr0, _ab8a815a3d735ad3_LBB38_3
 	mtctr r6
 	mr	r3, r29
 	mr	r4, r26
 	mr	r5, r30
 	bctrl
-_ab8a815a3d735ad3_LBB36_3:
+_ab8a815a3d735ad3_LBB38_3:
 	lha r28, 2(r28)
 	cmpwi	r28, -1
-	beq	cr0, _ab8a815a3d735ad3_LBB36_5
+	beq	cr0, _ab8a815a3d735ad3_LBB38_5
 	lis r3, _ab8a815a3d735ad3_ZL23s_gx2SetPixelUniformReg@ha
 	lwz r3, _ab8a815a3d735ad3_ZL23s_gx2SetPixelUniformReg@l(r3)
 	mr	r4, r26
@@ -5029,28 +5295,28 @@ _ab8a815a3d735ad3_LBB36_3:
 	mtctr r3
 	mr	r3, r28
 	bctrl
-_ab8a815a3d735ad3_LBB36_5:
+_ab8a815a3d735ad3_LBB38_5:
 	and r3, r28, r29
 	cmpwi	r3, -1
-	beq	cr0, _ab8a815a3d735ad3_LBB36_128
+	beq	cr0, _ab8a815a3d735ad3_LBB38_128
 	cmplwi	r26, 12
-	blt	cr0, _ab8a815a3d735ad3_LBB36_128
+	blt	cr0, _ab8a815a3d735ad3_LBB38_128
 	cmplwi	r30, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB36_128
+	beq	cr0, _ab8a815a3d735ad3_LBB38_128
 	li r3, 4
 	lis r4, _ab8a815a3d735ad3_ZL16s_bakedCallSites@ha
 	mtctr r3
 	addi r3, r4, _ab8a815a3d735ad3_ZL16s_bakedCallSites@l
 	addi r4, r3, -16
 	li r3, 0
-_ab8a815a3d735ad3_LBB36_9:
+_ab8a815a3d735ad3_LBB38_9:
 	lwzu r5, 16(r4)
 	cmplw	r5, r27
-	beq	cr0, _ab8a815a3d735ad3_LBB36_26
+	beq	cr0, _ab8a815a3d735ad3_LBB38_26
 	addi r3, r3, 1
-	bdnz _ab8a815a3d735ad3_LBB36_9
-	b _ab8a815a3d735ad3_LBB36_44
-_ab8a815a3d735ad3_LBB36_11:
+	bdnz _ab8a815a3d735ad3_LBB38_9
+	b _ab8a815a3d735ad3_LBB38_44
+_ab8a815a3d735ad3_LBB38_11:
 	lis r3, 936
 	lwz r4, -30416(r3)
 	lis r3, 18432
@@ -5061,7 +5327,7 @@ _ab8a815a3d735ad3_LBB36_11:
 	cmplwi	r3, 1
 	lis r3, 935
 	ori r3, r3, 35120
-	bne	cr0, _ab8a815a3d735ad3_LBB36_17
+	bne	cr0, _ab8a815a3d735ad3_LBB38_17
 	rlwinm r6, r4, 0, 6, 6
 	rlwinm r5, r4, 0, 6, 29
 	lis r8, -1024
@@ -5070,23 +5336,23 @@ _ab8a815a3d735ad3_LBB36_11:
 	rlwimi r8, r5, 0, 6, 31
 	cmplwi cr1, r6, 0
 	li r6, 0
-	bc 12, eq, _ab8a815a3d735ad3_LBB36_14
+	bc 12, eq, _ab8a815a3d735ad3_LBB38_14
 	ori r5, r8, 0
-	b _ab8a815a3d735ad3_LBB36_14
-_ab8a815a3d735ad3_LBB36_14:
-	bc 12, 4*cr1+eq, _ab8a815a3d735ad3_LBB36_15
-	b _ab8a815a3d735ad3_LBB36_16
-_ab8a815a3d735ad3_LBB36_15:
+	b _ab8a815a3d735ad3_LBB38_14
+_ab8a815a3d735ad3_LBB38_14:
+	bc 12, 4*cr1+eq, _ab8a815a3d735ad3_LBB38_15
+	b _ab8a815a3d735ad3_LBB38_16
+_ab8a815a3d735ad3_LBB38_15:
 	addi r6, r3, 0
-_ab8a815a3d735ad3_LBB36_16:
+_ab8a815a3d735ad3_LBB38_16:
 	add r6, r5, r6
-_ab8a815a3d735ad3_LBB36_17:
+_ab8a815a3d735ad3_LBB38_17:
 	lis r5, _ab8a815a3d735ad3_ZL24s_gx2SetVertexUniformReg@ha
 	stw r6, _ab8a815a3d735ad3_ZL24s_gx2SetVertexUniformReg@l(r5)
 	lwz r5, 24(r3)
 	rlwinm r8, r5, 0, 31, 5
 	cmplw	r8, r7
-	bne	cr0, _ab8a815a3d735ad3_LBB36_24
+	bne	cr0, _ab8a815a3d735ad3_LBB38_24
 	rlwinm r8, r5, 0, 6, 6
 	rlwinm r7, r5, 0, 6, 29
 	lis r9, -1024
@@ -5096,162 +5362,162 @@ _ab8a815a3d735ad3_LBB36_17:
 	cmplwi cr1, r8, 0
 	li r8, 0
 	rlwimi r9, r7, 0, 6, 31
-	bc 12, eq, _ab8a815a3d735ad3_LBB36_20
+	bc 12, eq, _ab8a815a3d735ad3_LBB38_20
 	ori r7, r9, 0
-	b _ab8a815a3d735ad3_LBB36_20
-_ab8a815a3d735ad3_LBB36_20:
-	bc 12, 4*cr1+eq, _ab8a815a3d735ad3_LBB36_22
+	b _ab8a815a3d735ad3_LBB38_20
+_ab8a815a3d735ad3_LBB38_20:
+	bc 12, 4*cr1+eq, _ab8a815a3d735ad3_LBB38_22
 	ori r3, r8, 0
-	b _ab8a815a3d735ad3_LBB36_22
-_ab8a815a3d735ad3_LBB36_22:
+	b _ab8a815a3d735ad3_LBB38_22
+_ab8a815a3d735ad3_LBB38_22:
 	cmplwi	r6, 0
 	add r3, r7, r3
 	lis r7, _ab8a815a3d735ad3_ZL23s_gx2SetPixelUniformReg@ha
 	stw r3, _ab8a815a3d735ad3_ZL23s_gx2SetPixelUniformReg@l(r7)
-	beq	cr0, _ab8a815a3d735ad3_LBB36_25
+	beq	cr0, _ab8a815a3d735ad3_LBB38_25
 	cmplwi	r3, 0
-	bne	cr0, _ab8a815a3d735ad3_LBB36_1
-	b _ab8a815a3d735ad3_LBB36_25
-_ab8a815a3d735ad3_LBB36_24:
+	bne	cr0, _ab8a815a3d735ad3_LBB38_1
+	b _ab8a815a3d735ad3_LBB38_25
+_ab8a815a3d735ad3_LBB38_24:
 	lis r3, _ab8a815a3d735ad3_ZL23s_gx2SetPixelUniformReg@ha
 	li r6, 0
 	stw r6, _ab8a815a3d735ad3_ZL23s_gx2SetPixelUniformReg@l(r3)
-_ab8a815a3d735ad3_LBB36_25:
+_ab8a815a3d735ad3_LBB38_25:
 	lis r3, _ab8a815a3d735ad3_L__ModuleStringPool@ha
 	addi r3, r3, _ab8a815a3d735ad3_L__ModuleStringPool@l
-	addi r3, r3, 20
+	addi r3, r3, 277
 	crxor 6, 6, 6
 	bl printToLog
-	b _ab8a815a3d735ad3_LBB36_128
-_ab8a815a3d735ad3_LBB36_26:
+	b _ab8a815a3d735ad3_LBB38_128
+_ab8a815a3d735ad3_LBB38_26:
 	lis r5, _ab8a815a3d735ad3_ZL16s_bakedCallSites@ha
 	slwi r4, r3, 4
 	addi r5, r5, _ab8a815a3d735ad3_ZL16s_bakedCallSites@l
 	add r25, r5, r4
 	lwz r4, 8(r25)
 	cmplw	r4, r26
-	bne	cr0, _ab8a815a3d735ad3_LBB36_44
+	bne	cr0, _ab8a815a3d735ad3_LBB38_44
 	lwz r4, 12(r25)
 	li r8, 0
 	cmplwi	r4, 2
-	beq	cr0, _ab8a815a3d735ad3_LBB36_32
+	beq	cr0, _ab8a815a3d735ad3_LBB38_32
 	cmplwi	r4, 1
-	bne	cr0, _ab8a815a3d735ad3_LBB36_37
+	bne	cr0, _ab8a815a3d735ad3_LBB38_37
 	bl import.coreinit.OSGetCoreId
 	cmplwi	r3, 2
-	bgt	cr0, _ab8a815a3d735ad3_LBB36_44
+	bgt	cr0, _ab8a815a3d735ad3_LBB38_44
 	lis r4, s_inVisibleSkyDraw@ha
 	slwi r3, r3, 2
 	addi r4, r4, s_inVisibleSkyDraw@l
 	lwzx r4, r4, r3
 	cmplwi	r4, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB36_44
+	beq	cr0, _ab8a815a3d735ad3_LBB38_44
 	lis r4, s_visibleSkyBackground@ha
 	addi r4, r4, s_visibleSkyBackground@l
 	lwzx r3, r4, r3
 	addic r4, r3, -1
 	subfe r8, r4, r3
-	b _ab8a815a3d735ad3_LBB36_37
-_ab8a815a3d735ad3_LBB36_32:
+	b _ab8a815a3d735ad3_LBB38_37
+_ab8a815a3d735ad3_LBB38_32:
 	lis r4, sModelRenderContextPtr@ha
 	lwz r4, sModelRenderContextPtr@l(r4)
 	cmplwi	r4, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB36_44
+	beq	cr0, _ab8a815a3d735ad3_LBB38_44
 	lwz r4, 12(r4)
 	cmplwi	r4, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB36_44
+	beq	cr0, _ab8a815a3d735ad3_LBB38_44
 	cmplwi	r3, 2
 	li r3, 96
 	li r5, 192
-	bc 12, eq, _ab8a815a3d735ad3_LBB36_35
-	b _ab8a815a3d735ad3_LBB36_36
-_ab8a815a3d735ad3_LBB36_35:
+	bc 12, eq, _ab8a815a3d735ad3_LBB38_35
+	b _ab8a815a3d735ad3_LBB38_36
+_ab8a815a3d735ad3_LBB38_35:
 	addi r3, r5, 0
-_ab8a815a3d735ad3_LBB36_36:
+_ab8a815a3d735ad3_LBB38_36:
 	add r3, r4, r3
 	cmplw	r3, r30
-	bne	cr0, _ab8a815a3d735ad3_LBB36_38
-_ab8a815a3d735ad3_LBB36_37:
+	bne	cr0, _ab8a815a3d735ad3_LBB38_38
+_ab8a815a3d735ad3_LBB38_37:
 	lwz r3, 4(r25)
 	mr	r4, r30
 	mr	r5, r30
 	mr	r6, r29
 	mr	r7, r28
 	bl _ab8a815a3d735ad3_ZL10bakedFoundjjjssb
-	b _ab8a815a3d735ad3_LBB36_128
-_ab8a815a3d735ad3_LBB36_38:
+	b _ab8a815a3d735ad3_LBB38_128
+_ab8a815a3d735ad3_LBB38_38:
 	addi r3, r3, 17512
 	cmplw	r3, r30
-	bne	cr0, _ab8a815a3d735ad3_LBB36_44
+	bne	cr0, _ab8a815a3d735ad3_LBB38_44
 	lis r3, gVRSharedMemory@ha
 	addi r3, r3, gVRSharedMemory@l
 	lwz r3, 288(r3)
 	cmplwi	r3, 1
-	bne	cr0, _ab8a815a3d735ad3_LBB36_44
+	bne	cr0, _ab8a815a3d735ad3_LBB38_44
 	lis r3, 4167
 	lwz r3, -3032(r3)
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB36_44
+	beq	cr0, _ab8a815a3d735ad3_LBB38_44
 	lbz r4, 3098(r3)
 	cmplwi	r4, 7
-	bgt	cr0, _ab8a815a3d735ad3_LBB36_44
+	bgt	cr0, _ab8a815a3d735ad3_LBB38_44
 	li r8, 1
 	slw r4, r8, r4
 	andi. r4, r4, 200
 	cmplwi	r4, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB36_44
+	beq	cr0, _ab8a815a3d735ad3_LBB38_44
 	lbz r3, 9(r3)
 	cmplwi	r3, 22
-	beq	cr0, _ab8a815a3d735ad3_LBB36_37
-_ab8a815a3d735ad3_LBB36_44:
+	beq	cr0, _ab8a815a3d735ad3_LBB38_37
+_ab8a815a3d735ad3_LBB38_44:
 	addi r3, r27, -27144
 	addis r3, r3, -831
 	cmplwi	r3, 4124
-	blt	cr0, _ab8a815a3d735ad3_LBB36_128
+	blt	cr0, _ab8a815a3d735ad3_LBB38_128
 	lis r3, sModelRenderContextPtr@ha
 	lwz r3, sModelRenderContextPtr@l(r3)
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB36_128
+	beq	cr0, _ab8a815a3d735ad3_LBB38_128
 	lwz r27, 12(r3)
 	cmplwi	r27, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB36_128
+	beq	cr0, _ab8a815a3d735ad3_LBB38_128
 	addi r3, r30, -16
 	stw r3, 20(r1)
-	lis r3, _ab8a815a3d735ad3_LCPI36_0@ha
-	lis r4, _ab8a815a3d735ad3_LCPI36_1@ha
-	lis r5, _ab8a815a3d735ad3_LCPI36_2@ha
-	lis r6, _ab8a815a3d735ad3_LCPI36_11@ha
-	lis r7, _ab8a815a3d735ad3_LCPI36_14@ha
-	lis r8, _ab8a815a3d735ad3_LCPI36_15@ha
-	lis r9, _ab8a815a3d735ad3_LCPI36_12@ha
-	lis r10, _ab8a815a3d735ad3_LCPI36_13@ha
-	lfs f31, _ab8a815a3d735ad3_LCPI36_0@l(r3)
+	lis r3, _ab8a815a3d735ad3_LCPI38_0@ha
+	lis r4, _ab8a815a3d735ad3_LCPI38_1@ha
+	lis r5, _ab8a815a3d735ad3_LCPI38_2@ha
+	lis r6, _ab8a815a3d735ad3_LCPI38_11@ha
+	lis r7, _ab8a815a3d735ad3_LCPI38_14@ha
+	lis r8, _ab8a815a3d735ad3_LCPI38_15@ha
+	lis r9, _ab8a815a3d735ad3_LCPI38_12@ha
+	lis r10, _ab8a815a3d735ad3_LCPI38_13@ha
+	lfs f31, _ab8a815a3d735ad3_LCPI38_0@l(r3)
 	lis r3, 24375
-	lfs f30, _ab8a815a3d735ad3_LCPI36_1@l(r4)
+	lfs f30, _ab8a815a3d735ad3_LCPI38_1@l(r4)
 	addi r24, r27, 96
-	lfs f29, _ab8a815a3d735ad3_LCPI36_2@l(r5)
+	lfs f29, _ab8a815a3d735ad3_LCPI38_2@l(r5)
 	addi r23, r27, 192
-	lfs f28, _ab8a815a3d735ad3_LCPI36_11@l(r6)
+	lfs f28, _ab8a815a3d735ad3_LCPI38_11@l(r6)
 	srwi r22, r26, 2
-	lfs f27, _ab8a815a3d735ad3_LCPI36_14@l(r7)
+	lfs f27, _ab8a815a3d735ad3_LCPI38_14@l(r7)
 	li r20, 0
-	lfs f26, _ab8a815a3d735ad3_LCPI36_15@l(r8)
+	lfs f26, _ab8a815a3d735ad3_LCPI38_15@l(r8)
 	addi r19, r1, 20
-	lfs f25, _ab8a815a3d735ad3_LCPI36_12@l(r9)
+	lfs f25, _ab8a815a3d735ad3_LCPI38_12@l(r9)
 	li r18, 10
-	lfs f24, _ab8a815a3d735ad3_LCPI36_13@l(r10)
+	lfs f24, _ab8a815a3d735ad3_LCPI38_13@l(r10)
 	lis r16, gameMTXInverse@ha
 	addi r26, r1, 84
-	lis r15, _ab8a815a3d735ad3_LCPI36_3@ha
-	lis r31, _ab8a815a3d735ad3_LCPI36_9@ha
+	lis r15, _ab8a815a3d735ad3_LCPI38_3@ha
+	lis r31, _ab8a815a3d735ad3_LCPI38_9@ha
 	ori r3, r3, 23007
-	lis r14, _ab8a815a3d735ad3_LCPI36_10@ha
+	lis r14, _ab8a815a3d735ad3_LCPI38_10@ha
 	stw r3, 16(r1)
-_ab8a815a3d735ad3_LBB36_48:
+_ab8a815a3d735ad3_LBB38_48:
 	sub	r3, r22, r20
 	slwi r17, r3, 2
 	cmplwi	r17, 12
-	blt	cr0, _ab8a815a3d735ad3_LBB36_127
+	blt	cr0, _ab8a815a3d735ad3_LBB38_127
 	slwi r21, r20, 4
 	add r25, r30, r21
 	lwz r3, 0(r25)
@@ -5259,68 +5525,68 @@ _ab8a815a3d735ad3_LBB36_48:
 	stw r3, 32(r1)
 	lfs f0, 32(r1)
 	cmplw	r3, r4
-	bne	cr0, _ab8a815a3d735ad3_LBB36_55
+	bne	cr0, _ab8a815a3d735ad3_LBB38_55
 	lwz r4, 4(r25)
 	lwz r5, 100(r27)
 	cmplw	r4, r5
-	bne	cr0, _ab8a815a3d735ad3_LBB36_55
+	bne	cr0, _ab8a815a3d735ad3_LBB38_55
 	add r4, r30, r21
 	addi r4, r4, 4
 	li r5, 8
 	mtctr r18
-_ab8a815a3d735ad3_LBB36_52:
+_ab8a815a3d735ad3_LBB38_52:
 	lwzu r6, 4(r4)
 	lwzx r7, r24, r5
 	cmplw	r6, r7
-	bne	cr0, _ab8a815a3d735ad3_LBB36_55
+	bne	cr0, _ab8a815a3d735ad3_LBB38_55
 	addi r5, r5, 4
-	bdnz _ab8a815a3d735ad3_LBB36_52
+	bdnz _ab8a815a3d735ad3_LBB38_52
 	li r21, 2
 	li r3, 0
-	b _ab8a815a3d735ad3_LBB36_126
-_ab8a815a3d735ad3_LBB36_55:
+	b _ab8a815a3d735ad3_LBB38_126
+_ab8a815a3d735ad3_LBB38_55:
 	cmplwi cr2, r17, 16
-	blt	cr2, _ab8a815a3d735ad3_LBB36_62
+	blt	cr2, _ab8a815a3d735ad3_LBB38_62
 	lwz r4, 192(r27)
 	cmplw	r3, r4
-	bne	cr0, _ab8a815a3d735ad3_LBB36_62
+	bne	cr0, _ab8a815a3d735ad3_LBB38_62
 	lwz r3, 20(r25)
 	lwz r4, 212(r27)
 	cmplw	r3, r4
-	bne	cr0, _ab8a815a3d735ad3_LBB36_62
+	bne	cr0, _ab8a815a3d735ad3_LBB38_62
 	li r3, 15
 	mtctr r3
 	li r3, 4
 	mr	r4, r25
-_ab8a815a3d735ad3_LBB36_59:
+_ab8a815a3d735ad3_LBB38_59:
 	lwzu r5, 4(r4)
 	lwzx r6, r23, r3
 	cmplw	r5, r6
-	bne	cr0, _ab8a815a3d735ad3_LBB36_62
+	bne	cr0, _ab8a815a3d735ad3_LBB38_62
 	addi r3, r3, 4
-	bdnz _ab8a815a3d735ad3_LBB36_59
+	bdnz _ab8a815a3d735ad3_LBB38_59
 	li r21, 3
 	li r3, 1
-	b _ab8a815a3d735ad3_LBB36_126
-_ab8a815a3d735ad3_LBB36_62:
+	b _ab8a815a3d735ad3_LBB38_126
+_ab8a815a3d735ad3_LBB38_62:
 	lfs f1, 20(r25)
 	fadds f1, f1, f31
 	fcmpu cr0, f1, f30
-	bge cr0, _ab8a815a3d735ad3_LBB36_64
+	bge cr0, _ab8a815a3d735ad3_LBB38_64
 	fneg f1, f1
-_ab8a815a3d735ad3_LBB36_64:
+_ab8a815a3d735ad3_LBB38_64:
 	fcmpu cr0, f1, f29
-	ble cr0, _ab8a815a3d735ad3_LBB36_81
-_ab8a815a3d735ad3_LBB36_65:
+	ble cr0, _ab8a815a3d735ad3_LBB38_81
+_ab8a815a3d735ad3_LBB38_65:
 	lfs f1, 4(r25)
 	lfs f2, 8(r25)
 	fmuls f1, f1, f1
 	fmadds f0, f0, f0, f1
 	fmadds f0, f2, f2, f0
 	fcmpu cr0, f0, f28
-	blt	cr0, _ab8a815a3d735ad3_LBB36_68
+	blt	cr0, _ab8a815a3d735ad3_LBB38_68
 	fcmpu cr0, f0, f25
-	bgt	cr0, _ab8a815a3d735ad3_LBB36_68
+	bgt	cr0, _ab8a815a3d735ad3_LBB38_68
 	lwz r3, gameMTXInverse@l(r16)
 	mr	r4, r26
 	mtctr r3
@@ -5336,11 +5602,11 @@ _ab8a815a3d735ad3_LBB36_65:
 	fmadds f0, f0, f1, f2
 	fmadds f0, f4, f5, f0
 	fcmpu cr0, f0, f24
-	bge cr0, _ab8a815a3d735ad3_LBB36_115
-_ab8a815a3d735ad3_LBB36_68:
+	bge cr0, _ab8a815a3d735ad3_LBB38_115
+_ab8a815a3d735ad3_LBB38_68:
 	cmplwi	r17, 15
-	ble cr0, _ab8a815a3d735ad3_LBB36_127
-_ab8a815a3d735ad3_LBB36_69:
+	ble cr0, _ab8a815a3d735ad3_LBB38_127
+_ab8a815a3d735ad3_LBB38_69:
 	lfs f0, 192(r27)
 	fcmpu cr7, f0, f30
 	.int 0x7C600026 ; mfcr r3
@@ -5351,7 +5617,7 @@ _ab8a815a3d735ad3_LBB36_69:
 	xori r4, r4, 1
 	and r3, r4, r3
 	cmplwi	r3, 0
-	bne	cr0, _ab8a815a3d735ad3_LBB36_127
+	bne	cr0, _ab8a815a3d735ad3_LBB38_127
 	lfs f1, 212(r27)
 	fcmpu cr7, f1, f30
 	.int 0x7C600026 ; mfcr r3
@@ -5362,7 +5628,7 @@ _ab8a815a3d735ad3_LBB36_69:
 	xori r4, r4, 1
 	and r3, r4, r3
 	cmplwi	r3, 0
-	bne	cr0, _ab8a815a3d735ad3_LBB36_127
+	bne	cr0, _ab8a815a3d735ad3_LBB38_127
 	lfs f2, 0(r25)
 	fcmpu cr7, f2, f30
 	.int 0x7C600026 ; mfcr r3
@@ -5373,7 +5639,7 @@ _ab8a815a3d735ad3_LBB36_69:
 	xori r4, r4, 1
 	and r3, r4, r3
 	cmplwi	r3, 0
-	bne	cr0, _ab8a815a3d735ad3_LBB36_127
+	bne	cr0, _ab8a815a3d735ad3_LBB38_127
 	lfs f3, 20(r25)
 	fcmpu cr7, f3, f30
 	.int 0x7C600026 ; mfcr r3
@@ -5384,97 +5650,97 @@ _ab8a815a3d735ad3_LBB36_69:
 	xori r4, r4, 1
 	and r3, r4, r3
 	cmplwi	r3, 0
-	bne	cr0, _ab8a815a3d735ad3_LBB36_127
+	bne	cr0, _ab8a815a3d735ad3_LBB38_127
 	lfs f4, 4(r25)
 	fcmpu cr0, f4, f30
-	bne	cr0, _ab8a815a3d735ad3_LBB36_127
+	bne	cr0, _ab8a815a3d735ad3_LBB38_127
 	lfs f4, 16(r25)
 	fcmpu cr0, f4, f30
-	bne	cr0, _ab8a815a3d735ad3_LBB36_127
+	bne	cr0, _ab8a815a3d735ad3_LBB38_127
 	fdivs f0, f27, f0
 	fsubs f2, f2, f0
 	fcmpu cr0, f2, f30
-	bge cr0, _ab8a815a3d735ad3_LBB36_77
+	bge cr0, _ab8a815a3d735ad3_LBB38_77
 	fneg f2, f2
-_ab8a815a3d735ad3_LBB36_77:
+_ab8a815a3d735ad3_LBB38_77:
 	fmuls f0, f0, f26
 	fcmpu cr0, f2, f0
-	bgt	cr0, _ab8a815a3d735ad3_LBB36_127
+	bgt	cr0, _ab8a815a3d735ad3_LBB38_127
 	fdivs f1, f27, f1
 	fsubs f0, f3, f1
 	fcmpu cr0, f0, f30
-	bge cr0, _ab8a815a3d735ad3_LBB36_80
+	bge cr0, _ab8a815a3d735ad3_LBB38_80
 	fneg f0, f0
-_ab8a815a3d735ad3_LBB36_80:
+_ab8a815a3d735ad3_LBB38_80:
 	fmuls f1, f1, f26
 	fcmpu cr0, f0, f1
 	li r3, 3
 	li r21, 3
-	blt	cr0, _ab8a815a3d735ad3_LBB36_126
-	b _ab8a815a3d735ad3_LBB36_127
-_ab8a815a3d735ad3_LBB36_81:
+	blt	cr0, _ab8a815a3d735ad3_LBB38_126
+	b _ab8a815a3d735ad3_LBB38_127
+_ab8a815a3d735ad3_LBB38_81:
 	lfs f1, 4(r25)
 	fcmpu cr0, f1, f30
-	blt	cr0, _ab8a815a3d735ad3_LBB36_83
+	blt	cr0, _ab8a815a3d735ad3_LBB38_83
 	fmr f2, f1
-	b _ab8a815a3d735ad3_LBB36_84
-_ab8a815a3d735ad3_LBB36_83:
+	b _ab8a815a3d735ad3_LBB38_84
+_ab8a815a3d735ad3_LBB38_83:
 	fneg f2, f1
-_ab8a815a3d735ad3_LBB36_84:
+_ab8a815a3d735ad3_LBB38_84:
 	lfs f3, 16(r25)
 	fcmpu cr0, f3, f30
-	bge cr0, _ab8a815a3d735ad3_LBB36_86
+	bge cr0, _ab8a815a3d735ad3_LBB38_86
 	fneg f3, f3
-_ab8a815a3d735ad3_LBB36_86:
+_ab8a815a3d735ad3_LBB38_86:
 	lfs f4, 24(r25)
 	fcmpu cr0, f4, f30
-	bge cr0, _ab8a815a3d735ad3_LBB36_88
+	bge cr0, _ab8a815a3d735ad3_LBB38_88
 	fneg f4, f4
-_ab8a815a3d735ad3_LBB36_88:
+_ab8a815a3d735ad3_LBB38_88:
 	lfs f5, 36(r25)
 	fcmpu cr0, f5, f30
-	bge cr0, _ab8a815a3d735ad3_LBB36_90
+	bge cr0, _ab8a815a3d735ad3_LBB38_90
 	fneg f5, f5
-_ab8a815a3d735ad3_LBB36_90:
+_ab8a815a3d735ad3_LBB38_90:
 	fcmpu cr0, f2, f29
-	bgt	cr0, _ab8a815a3d735ad3_LBB36_65
+	bgt	cr0, _ab8a815a3d735ad3_LBB38_65
 	fcmpu cr0, f3, f29
-	bgt	cr0, _ab8a815a3d735ad3_LBB36_65
+	bgt	cr0, _ab8a815a3d735ad3_LBB38_65
 	fcmpu cr0, f4, f29
-	bgt	cr0, _ab8a815a3d735ad3_LBB36_65
+	bgt	cr0, _ab8a815a3d735ad3_LBB38_65
 	fcmpu cr0, f5, f29
-	bgt	cr0, _ab8a815a3d735ad3_LBB36_65
+	bgt	cr0, _ab8a815a3d735ad3_LBB38_65
 	lfs f2, 40(r25)
 	fsubs f2, f0, f2
 	fcmpu cr0, f2, f30
-	bge cr0, _ab8a815a3d735ad3_LBB36_96
+	bge cr0, _ab8a815a3d735ad3_LBB38_96
 	fneg f2, f2
-_ab8a815a3d735ad3_LBB36_96:
-	lfs f3, _ab8a815a3d735ad3_LCPI36_3@l(r15)
+_ab8a815a3d735ad3_LBB38_96:
+	lfs f3, _ab8a815a3d735ad3_LCPI38_3@l(r15)
 	fcmpu cr0, f2, f3
-	bgt	cr0, _ab8a815a3d735ad3_LBB36_65
+	bgt	cr0, _ab8a815a3d735ad3_LBB38_65
 	lfs f2, 8(r25)
 	lfs f3, 32(r25)
 	fadds f3, f2, f3
 	fcmpu cr0, f3, f30
-	bge cr0, _ab8a815a3d735ad3_LBB36_99
+	bge cr0, _ab8a815a3d735ad3_LBB38_99
 	fneg f3, f3
-_ab8a815a3d735ad3_LBB36_99:
-	lis r3, _ab8a815a3d735ad3_LCPI36_4@ha
-	lfs f4, _ab8a815a3d735ad3_LCPI36_4@l(r3)
+_ab8a815a3d735ad3_LBB38_99:
+	lis r3, _ab8a815a3d735ad3_LCPI38_4@ha
+	lfs f4, _ab8a815a3d735ad3_LCPI38_4@l(r3)
 	fcmpu cr0, f3, f4
-	bgt	cr0, _ab8a815a3d735ad3_LBB36_65
-	lis r3, _ab8a815a3d735ad3_LCPI36_5@ha
-	lfs f3, _ab8a815a3d735ad3_LCPI36_5@l(r3)
+	bgt	cr0, _ab8a815a3d735ad3_LBB38_65
+	lis r3, _ab8a815a3d735ad3_LCPI38_5@ha
+	lfs f3, _ab8a815a3d735ad3_LCPI38_5@l(r3)
 	fmuls f1, f1, f1
 	fmadds f1, f0, f0, f1
 	fmadds f1, f2, f2, f1
 	fcmpu cr0, f1, f3
-	blt	cr0, _ab8a815a3d735ad3_LBB36_65
-	lis r3, _ab8a815a3d735ad3_LCPI36_6@ha
-	lfs f2, _ab8a815a3d735ad3_LCPI36_6@l(r3)
+	blt	cr0, _ab8a815a3d735ad3_LBB38_65
+	lis r3, _ab8a815a3d735ad3_LCPI38_6@ha
+	lfs f2, _ab8a815a3d735ad3_LCPI38_6@l(r3)
 	fcmpu cr0, f1, f2
-	bgt	cr0, _ab8a815a3d735ad3_LBB36_65
+	bgt	cr0, _ab8a815a3d735ad3_LBB38_65
 	lwz r3, gameMTXInverse@l(r16)
 	addi r4, r1, 84
 	mtctr r3
@@ -5494,26 +5760,26 @@ _ab8a815a3d735ad3_LBB36_99:
 	xori r4, r4, 1
 	and r3, r4, r3
 	cmplwi	r3, 0
-	bne	cr0, _ab8a815a3d735ad3_LBB36_104
+	bne	cr0, _ab8a815a3d735ad3_LBB38_104
 	stfs f2, 24(r1)
-	lis r4, _ab8a815a3d735ad3_LCPI36_7@ha
+	lis r4, _ab8a815a3d735ad3_LCPI38_7@ha
 	lwz r3, 24(r1)
-	lfs f3, _ab8a815a3d735ad3_LCPI36_7@l(r4)
+	lfs f3, _ab8a815a3d735ad3_LCPI38_7@l(r4)
 	lwz r4, 16(r1)
 	srwi r3, r3, 1
 	fmuls f2, f2, f3
 	sub	r3, r4, r3
 	stw r3, 28(r1)
-	lis r3, _ab8a815a3d735ad3_LCPI36_8@ha
+	lis r3, _ab8a815a3d735ad3_LCPI38_8@ha
 	lfs f4, 28(r1)
-	lfs f5, _ab8a815a3d735ad3_LCPI36_8@l(r3)
+	lfs f5, _ab8a815a3d735ad3_LCPI38_8@l(r3)
 	fmuls f3, f2, f4
 	fmadds f3, f3, f4, f5
 	fmuls f3, f3, f4
 	fmuls f2, f2, f3
 	fmadds f2, f2, f3, f5
 	fmuls f3, f3, f2
-_ab8a815a3d735ad3_LBB36_104:
+_ab8a815a3d735ad3_LBB38_104:
 	lis r4, 16256
 	stw r4, 56(r1)
 	fmuls f0, f0, f3
@@ -5537,7 +5803,7 @@ _ab8a815a3d735ad3_LBB36_104:
 	stw r3, 72(r1)
 	stfs f1, 76(r1)
 	stfs f0, 68(r1)
-_ab8a815a3d735ad3_LBB36_105:
+_ab8a815a3d735ad3_LBB38_105:
 	lfsu f0, 16(r4)
 	lfsu f2, 16(r5)
 	lfs f1, 8(r4)
@@ -5546,23 +5812,23 @@ _ab8a815a3d735ad3_LBB36_105:
 	fcmpu cr0, f0, f30
 	lfs f2, 12(r4)
 	lfs f3, 12(r5)
-	bge cr0, _ab8a815a3d735ad3_LBB36_107
+	bge cr0, _ab8a815a3d735ad3_LBB38_107
 	fneg f0, f0
-_ab8a815a3d735ad3_LBB36_107:
+_ab8a815a3d735ad3_LBB38_107:
 	fsubs f1, f1, f4
 	fcmpu cr0, f1, f30
-	bge cr0, _ab8a815a3d735ad3_LBB36_109
+	bge cr0, _ab8a815a3d735ad3_LBB38_109
 	fneg f1, f1
-_ab8a815a3d735ad3_LBB36_109:
+_ab8a815a3d735ad3_LBB38_109:
 	fsubs f2, f2, f3
 	fcmpu cr0, f2, f30
-	bge cr0, _ab8a815a3d735ad3_LBB36_111
+	bge cr0, _ab8a815a3d735ad3_LBB38_111
 	fneg f2, f2
-_ab8a815a3d735ad3_LBB36_111:
-	lfs f3, _ab8a815a3d735ad3_LCPI36_9@l(r31)
+_ab8a815a3d735ad3_LBB38_111:
+	lfs f3, _ab8a815a3d735ad3_LCPI38_9@l(r31)
 	cmplwi cr1, r3, 7
 	fcmpu cr7, f0, f3
-	lfs f0, _ab8a815a3d735ad3_LCPI36_10@l(r14)
+	lfs f0, _ab8a815a3d735ad3_LCPI38_10@l(r14)
 	fcmpu cr0, f1, f3
 	.int 0x7CC00026 ; mfcr r6
 	.int 0x4F800000 ; mcrf cr7, cr0
@@ -5575,49 +5841,49 @@ _ab8a815a3d735ad3_LBB36_111:
 	rlwinm r7, r7, 30, 31, 31
 	or r6, r6, r7
 	cmplwi	r6, 0
-	bgt	cr1, _ab8a815a3d735ad3_LBB36_113
+	bgt	cr1, _ab8a815a3d735ad3_LBB38_113
 	addi r3, r3, 4
-	beq	cr0, _ab8a815a3d735ad3_LBB36_105
-_ab8a815a3d735ad3_LBB36_113:
-	beq	cr0, _ab8a815a3d735ad3_LBB36_125
+	beq	cr0, _ab8a815a3d735ad3_LBB38_105
+_ab8a815a3d735ad3_LBB38_113:
+	beq	cr0, _ab8a815a3d735ad3_LBB38_125
 	lfs f0, 0(r25)
-	b _ab8a815a3d735ad3_LBB36_65
-_ab8a815a3d735ad3_LBB36_115:
+	b _ab8a815a3d735ad3_LBB38_65
+_ab8a815a3d735ad3_LBB38_115:
 	lfs f0, 12(r25)
 	lfs f1, 96(r1)
 	fsubs f0, f0, f1
 	fcmpu cr0, f0, f30
-	bge cr0, _ab8a815a3d735ad3_LBB36_117
+	bge cr0, _ab8a815a3d735ad3_LBB38_117
 	fneg f0, f0
-_ab8a815a3d735ad3_LBB36_117:
+_ab8a815a3d735ad3_LBB38_117:
 	lfs f1, 28(r25)
 	lfs f2, 112(r1)
 	fsubs f1, f1, f2
 	fcmpu cr0, f1, f30
-	bge cr0, _ab8a815a3d735ad3_LBB36_119
+	bge cr0, _ab8a815a3d735ad3_LBB38_119
 	fneg f1, f1
-_ab8a815a3d735ad3_LBB36_119:
+_ab8a815a3d735ad3_LBB38_119:
 	fcmpu cr0, f0, f27
-	bge cr0, _ab8a815a3d735ad3_LBB36_68
+	bge cr0, _ab8a815a3d735ad3_LBB38_68
 	fcmpu cr0, f1, f27
-	bge cr0, _ab8a815a3d735ad3_LBB36_68
+	bge cr0, _ab8a815a3d735ad3_LBB38_68
 	lfs f0, 44(r25)
 	lfs f1, 128(r1)
 	fsubs f0, f0, f1
 	fcmpu cr0, f0, f30
-	bge cr0, _ab8a815a3d735ad3_LBB36_123
+	bge cr0, _ab8a815a3d735ad3_LBB38_123
 	fneg f0, f0
-_ab8a815a3d735ad3_LBB36_123:
+_ab8a815a3d735ad3_LBB38_123:
 	fcmpu cr0, f0, f27
 	li r3, 2
 	li r21, 2
-	blt	cr0, _ab8a815a3d735ad3_LBB36_126
-	bge cr2, _ab8a815a3d735ad3_LBB36_69
-	b _ab8a815a3d735ad3_LBB36_127
-_ab8a815a3d735ad3_LBB36_125:
+	blt	cr0, _ab8a815a3d735ad3_LBB38_126
+	bge cr2, _ab8a815a3d735ad3_LBB38_69
+	b _ab8a815a3d735ad3_LBB38_127
+_ab8a815a3d735ad3_LBB38_125:
 	li r21, 2
 	li r3, 4
-_ab8a815a3d735ad3_LBB36_126:
+_ab8a815a3d735ad3_LBB38_126:
 	mr	r4, r25
 	mr	r5, r30
 	mr	r6, r29
@@ -5625,11 +5891,11 @@ _ab8a815a3d735ad3_LBB36_126:
 	li r8, 0
 	bl _ab8a815a3d735ad3_ZL10bakedFoundjjjssb
 	add r20, r21, r20
-_ab8a815a3d735ad3_LBB36_127:
+_ab8a815a3d735ad3_LBB38_127:
 	addi r20, r20, 1
 	cmplw	r20, r22
-	blt	cr0, _ab8a815a3d735ad3_LBB36_48
-_ab8a815a3d735ad3_LBB36_128:
+	blt	cr0, _ab8a815a3d735ad3_LBB38_48
+_ab8a815a3d735ad3_LBB38_128:
 	lfd f31, 264(r1)
 	lfd f30, 256(r1)
 	lfd f29, 248(r1)
@@ -5662,11 +5928,11 @@ _ab8a815a3d735ad3_LBB36_128:
 	addi r1, r1, 272
 	mtlr r0
 	blr
-_ab8a815a3d735ad3_Lfunc_end36:
+_ab8a815a3d735ad3_Lfunc_end38:
 
 	.align 4
 _ab8a815a3d735ad3_ZL10bakedFoundjjjssb:
-_ab8a815a3d735ad3_Lfunc_begin37:
+_ab8a815a3d735ad3_Lfunc_begin39:
 	mflr r0
 	stwu r1, -48(r1)
 	stw r0, 52(r1)
@@ -5683,11 +5949,11 @@ _ab8a815a3d735ad3_Lfunc_begin37:
 	stw r30, 40(r1)
 	stw r3, 16(r1)
 	stw r3, 12(r1)
-	bne	cr0, _ab8a815a3d735ad3_LBB37_17
+	bne	cr0, _ab8a815a3d735ad3_LBB39_17
 	lis r3, gVRSharedMemory@ha
 	lwz r3, gVRSharedMemory@l(r3)
 	cmplwi	r3, 1
-	bne	cr0, _ab8a815a3d735ad3_LBB37_17
+	bne	cr0, _ab8a815a3d735ad3_LBB39_17
 	lis r3, _ab8a815a3d735ad3_ZL26s_gx2GetCurrentDisplayList@ha
 	mr	r26, r5
 	lwz r5, _ab8a815a3d735ad3_ZL26s_gx2GetCurrentDisplayList@l(r3)
@@ -5696,8 +5962,8 @@ _ab8a815a3d735ad3_Lfunc_begin37:
 	mr	r27, r6
 	mr	r25, r4
 	cmplwi	r5, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB37_10
-_ab8a815a3d735ad3_LBB37_3:
+	beq	cr0, _ab8a815a3d735ad3_LBB39_10
+_ab8a815a3d735ad3_LBB39_3:
 	li r3, 0
 	stw r3, 16(r1)
 	addi r4, r1, 12
@@ -5707,42 +5973,42 @@ _ab8a815a3d735ad3_LBB37_3:
 	bctrl
 	lwz r3, 16(r1)
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB37_17
+	beq	cr0, _ab8a815a3d735ad3_LBB39_17
 	lwz r3, 12(r1)
 	lis r4, 255
 	ori r4, r4, 65472
 	addi r3, r3, -64
 	cmplw	r3, r4
-	bgt	cr0, _ab8a815a3d735ad3_LBB37_17
+	bgt	cr0, _ab8a815a3d735ad3_LBB39_17
 	sub	r3, r25, r26
 	cmpwi	r27, -1
 	srwi r26, r3, 2
-	beq	cr0, _ab8a815a3d735ad3_LBB37_7
+	beq	cr0, _ab8a815a3d735ad3_LBB39_7
 	add r3, r27, r26
 	addi r4, r3, 1024
 	mr	r3, r28
 	mr	r5, r30
 	bl _ab8a815a3d735ad3_ZL19bakedEmitViewPacketjjb
-_ab8a815a3d735ad3_LBB37_7:
+_ab8a815a3d735ad3_LBB39_7:
 	cmpwi	r29, -1
-	beq	cr0, _ab8a815a3d735ad3_LBB37_9
+	beq	cr0, _ab8a815a3d735ad3_LBB39_9
 	add r4, r26, r29
 	mr	r3, r28
 	mr	r5, r30
 	bl _ab8a815a3d735ad3_ZL19bakedEmitViewPacketjjb
-_ab8a815a3d735ad3_LBB37_9:
+_ab8a815a3d735ad3_LBB39_9:
 	lis r3, g_bakedCaptured@ha
 	lwz r4, g_bakedCaptured@l(r3)
 	addi r4, r4, 1
 	stw r4, g_bakedCaptured@l(r3)
-	b _ab8a815a3d735ad3_LBB37_17
-_ab8a815a3d735ad3_LBB37_10:
+	b _ab8a815a3d735ad3_LBB39_17
+_ab8a815a3d735ad3_LBB39_10:
 	lis r4, 935
 	lwz r3, 18712(r4)
 	rlwinm r5, r3, 0, 31, 5
 	xoris r5, r5, 18432
 	cmplwi	r5, 1
-	bne	cr0, _ab8a815a3d735ad3_LBB37_16
+	bne	cr0, _ab8a815a3d735ad3_LBB39_16
 	rlwinm r5, r3, 0, 6, 29
 	rlwinm r6, r3, 0, 6, 6
 	lis r7, -1024
@@ -5752,26 +6018,26 @@ _ab8a815a3d735ad3_LBB37_10:
 	cmplwi	r6, 0
 	cmplwi cr1, r3, 0
 	li r3, 0
-	bc 12, eq, _ab8a815a3d735ad3_LBB37_13
+	bc 12, eq, _ab8a815a3d735ad3_LBB39_13
 	ori r5, r7, 0
-	b _ab8a815a3d735ad3_LBB37_13
-_ab8a815a3d735ad3_LBB37_13:
-	bc 12, 4*cr1+eq, _ab8a815a3d735ad3_LBB37_14
-	b _ab8a815a3d735ad3_LBB37_15
-_ab8a815a3d735ad3_LBB37_14:
+	b _ab8a815a3d735ad3_LBB39_13
+_ab8a815a3d735ad3_LBB39_13:
+	bc 12, 4*cr1+eq, _ab8a815a3d735ad3_LBB39_14
+	b _ab8a815a3d735ad3_LBB39_15
+_ab8a815a3d735ad3_LBB39_14:
 	addi r3, r4, 0
-_ab8a815a3d735ad3_LBB37_15:
+_ab8a815a3d735ad3_LBB39_15:
 	add r5, r5, r3
 	cmplwi	r5, 0
 	lis r3, _ab8a815a3d735ad3_ZL26s_gx2GetCurrentDisplayList@ha
 	stw r5, _ab8a815a3d735ad3_ZL26s_gx2GetCurrentDisplayList@l(r3)
-	bne	cr0, _ab8a815a3d735ad3_LBB37_3
-	b _ab8a815a3d735ad3_LBB37_17
-_ab8a815a3d735ad3_LBB37_16:
+	bne	cr0, _ab8a815a3d735ad3_LBB39_3
+	b _ab8a815a3d735ad3_LBB39_17
+_ab8a815a3d735ad3_LBB39_16:
 	lis r3, _ab8a815a3d735ad3_ZL26s_gx2GetCurrentDisplayList@ha
 	li r4, 0
 	stw r4, _ab8a815a3d735ad3_ZL26s_gx2GetCurrentDisplayList@l(r3)
-_ab8a815a3d735ad3_LBB37_17:
+_ab8a815a3d735ad3_LBB39_17:
 	lwz r30, 40(r1)
 	lwz r29, 36(r1)
 	lwz r28, 32(r1)
@@ -5782,23 +6048,23 @@ _ab8a815a3d735ad3_LBB37_17:
 	addi r1, r1, 48
 	mtlr r0
 	blr
-_ab8a815a3d735ad3_Lfunc_end37:
+_ab8a815a3d735ad3_Lfunc_end39:
 
 	.align 4
-_ab8a815a3d735ad3_LCPI38_0:
+_ab8a815a3d735ad3_LCPI40_0:
 	.int	0x00000000
-_ab8a815a3d735ad3_LCPI38_1:
+_ab8a815a3d735ad3_LCPI40_1:
 	.int	0xbf000000
-_ab8a815a3d735ad3_LCPI38_2:
+_ab8a815a3d735ad3_LCPI40_2:
 	.int	0x3fc00000
 	.align 4
 _ab8a815a3d735ad3_ZL18bakedBuildYawFramePKfPf:
-_ab8a815a3d735ad3_Lfunc_begin38:
+_ab8a815a3d735ad3_Lfunc_begin40:
 	stwu r1, -16(r1)
 	lfs f1, 40(r3)
-	lis r5, _ab8a815a3d735ad3_LCPI38_0@ha
+	lis r5, _ab8a815a3d735ad3_LCPI40_0@ha
 	lfs f0, 8(r3)
-	lfs f3, _ab8a815a3d735ad3_LCPI38_0@l(r5)
+	lfs f3, _ab8a815a3d735ad3_LCPI40_0@l(r5)
 	fmuls f2, f1, f1
 	fmadds f2, f0, f0, f2
 	fcmpu cr7, f2, f3
@@ -5810,27 +6076,27 @@ _ab8a815a3d735ad3_Lfunc_begin38:
 	xori r6, r6, 1
 	and r5, r6, r5
 	cmplwi	r5, 0
-	bne	cr0, _ab8a815a3d735ad3_LBB38_2
+	bne	cr0, _ab8a815a3d735ad3_LBB40_2
 	stfs f2, 8(r1)
-	lis r6, _ab8a815a3d735ad3_LCPI38_1@ha
+	lis r6, _ab8a815a3d735ad3_LCPI40_1@ha
 	lwz r5, 8(r1)
-	lfs f3, _ab8a815a3d735ad3_LCPI38_1@l(r6)
+	lfs f3, _ab8a815a3d735ad3_LCPI40_1@l(r6)
 	lis r6, 24375
 	ori r6, r6, 23007
 	srwi r5, r5, 1
 	sub	r5, r6, r5
 	stw r5, 12(r1)
-	lis r5, _ab8a815a3d735ad3_LCPI38_2@ha
+	lis r5, _ab8a815a3d735ad3_LCPI40_2@ha
 	lfs f4, 12(r1)
 	fmuls f2, f2, f3
-	lfs f5, _ab8a815a3d735ad3_LCPI38_2@l(r5)
+	lfs f5, _ab8a815a3d735ad3_LCPI40_2@l(r5)
 	fmuls f3, f2, f4
 	fmadds f3, f3, f4, f5
 	fmuls f3, f3, f4
 	fmuls f2, f2, f3
 	fmadds f2, f2, f3, f5
 	fmuls f3, f3, f2
-_ab8a815a3d735ad3_LBB38_2:
+_ab8a815a3d735ad3_LBB40_2:
 	fmuls f1, f1, f3
 	li r5, 0
 	fmuls f0, f0, f3
@@ -5853,11 +6119,11 @@ _ab8a815a3d735ad3_LBB38_2:
 	stw r3, 44(r4)
 	addi r1, r1, 16
 	blr
-_ab8a815a3d735ad3_Lfunc_end38:
+_ab8a815a3d735ad3_Lfunc_end40:
 
 	.align 4
 _ab8a815a3d735ad3_ZL19bakedEmitViewPacketjjb:
-_ab8a815a3d735ad3_Lfunc_begin39:
+_ab8a815a3d735ad3_Lfunc_begin41:
 	mflr r0
 	stwu r1, -64(r1)
 	.int 0x7D800026 ; mfcr r12
@@ -5881,23 +6147,23 @@ _ab8a815a3d735ad3_Lfunc_begin39:
 	lis r4, _ab8a815a3d735ad3_ZL16s_bakedViewSlots@ha
 	addi r4, r4, _ab8a815a3d735ad3_ZL16s_bakedViewSlots@l
 	add r29, r4, r3
-	bc 12, 4*cr2+eq, _ab8a815a3d735ad3_LBB39_2
+	bc 12, 4*cr2+eq, _ab8a815a3d735ad3_LBB41_2
 	ori r3, r30, 0
-	b _ab8a815a3d735ad3_LBB39_3
-_ab8a815a3d735ad3_LBB39_2:
+	b _ab8a815a3d735ad3_LBB41_3
+_ab8a815a3d735ad3_LBB41_2:
 	addi r3, r29, 0
-_ab8a815a3d735ad3_LBB39_3:
+_ab8a815a3d735ad3_LBB41_3:
 	stw r6, 36(r1)
 	bl import.coreinit.OSEffectiveToPhysical
 	addi r4, r30, 64
 	addi r5, r29, 64
 	stw r3, 40(r1)
-	bc 12, 4*cr2+eq, _ab8a815a3d735ad3_LBB39_5
+	bc 12, 4*cr2+eq, _ab8a815a3d735ad3_LBB41_5
 	ori r3, r4, 0
-	b _ab8a815a3d735ad3_LBB39_6
-_ab8a815a3d735ad3_LBB39_5:
+	b _ab8a815a3d735ad3_LBB41_6
+_ab8a815a3d735ad3_LBB41_5:
 	addi r3, r5, 0
-_ab8a815a3d735ad3_LBB39_6:
+_ab8a815a3d735ad3_LBB41_6:
 	bl import.coreinit.OSEffectiveToPhysical
 	stw r3, 44(r1)
 	addi r3, r1, 28
@@ -5915,59 +6181,59 @@ _ab8a815a3d735ad3_LBB39_6:
 	addi r1, r1, 64
 	mtlr r0
 	blr
-_ab8a815a3d735ad3_Lfunc_end39:
+_ab8a815a3d735ad3_Lfunc_end41:
 
 	.align 4
-_ab8a815a3d735ad3_LCPI40_0:
+_ab8a815a3d735ad3_LCPI42_0:
 	.int	0x00000000
-_ab8a815a3d735ad3_LCPI40_1:
+_ab8a815a3d735ad3_LCPI42_1:
 	.int	0x3f800000
 	.align 4
 _ab8a815a3d735ad3_ZL19bakedBuildEyeValuesPKfS0_PA16_f:
-_ab8a815a3d735ad3_Lfunc_begin40:
+_ab8a815a3d735ad3_Lfunc_begin42:
 	mflr r0
 	stwu r1, -32(r1)
 	stw r0, 36(r1)
 	stw r30, 24(r1)
 	mr	r30, r5
-	lis r5, _ab8a815a3d735ad3_LCPI40_0@ha
+	lis r5, _ab8a815a3d735ad3_LCPI42_0@ha
 	lfs f1, 0(r4)
-	lfs f0, _ab8a815a3d735ad3_LCPI40_0@l(r5)
+	lfs f0, _ab8a815a3d735ad3_LCPI42_0@l(r5)
 	li r5, 0
 	stw r29, 20(r1)
 	fcmpu cr0, f1, f0
-	beq	cr0, _ab8a815a3d735ad3_LBB40_13
+	beq	cr0, _ab8a815a3d735ad3_LBB42_13
 	lfs f1, 0(r3)
 	fcmpu cr0, f1, f0
-	bne	cr0, _ab8a815a3d735ad3_LBB40_4
-	lis r6, _ab8a815a3d735ad3_LCPI40_0@ha
+	bne	cr0, _ab8a815a3d735ad3_LBB42_4
+	lis r6, _ab8a815a3d735ad3_LCPI42_0@ha
 	lfs f1, 20(r3)
-	lfs f0, _ab8a815a3d735ad3_LCPI40_0@l(r6)
+	lfs f0, _ab8a815a3d735ad3_LCPI42_0@l(r6)
 	fcmpu cr0, f1, f0
-	bne	cr0, _ab8a815a3d735ad3_LBB40_4
+	bne	cr0, _ab8a815a3d735ad3_LBB42_4
 	lfs f1, 40(r3)
 	fcmpu cr0, f1, f0
-	beq	cr0, _ab8a815a3d735ad3_LBB40_13
-_ab8a815a3d735ad3_LBB40_4:
-	lis r6, _ab8a815a3d735ad3_LCPI40_0@ha
+	beq	cr0, _ab8a815a3d735ad3_LBB42_13
+_ab8a815a3d735ad3_LBB42_4:
+	lis r6, _ab8a815a3d735ad3_LCPI42_0@ha
 	lfs f1, 20(r4)
-	lfs f0, _ab8a815a3d735ad3_LCPI40_0@l(r6)
+	lfs f0, _ab8a815a3d735ad3_LCPI42_0@l(r6)
 	fcmpu cr0, f1, f0
-	beq	cr0, _ab8a815a3d735ad3_LBB40_13
+	beq	cr0, _ab8a815a3d735ad3_LBB42_13
 	lfs f1, 44(r4)
 	fcmpu cr0, f1, f0
-	beq	cr0, _ab8a815a3d735ad3_LBB40_13
+	beq	cr0, _ab8a815a3d735ad3_LBB42_13
 	li r6, 16
 	addi r5, r30, 188
 	mtctr r6
 	li r6, 0
-_ab8a815a3d735ad3_LBB40_7:
+_ab8a815a3d735ad3_LBB42_7:
 	stwu r6, 4(r5)
-	bdnz _ab8a815a3d735ad3_LBB40_7
-	lis r5, _ab8a815a3d735ad3_LCPI40_1@ha
+	bdnz _ab8a815a3d735ad3_LBB42_7
+	lis r5, _ab8a815a3d735ad3_LCPI42_1@ha
 	lfs f0, 0(r4)
 	addi r6, r30, -4
-	lfs f1, _ab8a815a3d735ad3_LCPI40_1@l(r5)
+	lfs f1, _ab8a815a3d735ad3_LCPI42_1@l(r5)
 	lis r5, -16512
 	li r7, 12
 	fdivs f0, f1, f0
@@ -5993,18 +6259,18 @@ _ab8a815a3d735ad3_LBB40_7:
 	fdivs f0, f0, f1
 	stfs f0, 252(r30)
 	mtctr r7
-_ab8a815a3d735ad3_LBB40_9:
+_ab8a815a3d735ad3_LBB42_9:
 	lwzu r7, 4(r5)
 	stwu r7, 4(r6)
-	bdnz _ab8a815a3d735ad3_LBB40_9
+	bdnz _ab8a815a3d735ad3_LBB42_9
 	addi r4, r4, -4
 	addi r5, r30, 60
 	li r6, 16
 	mtctr r6
-_ab8a815a3d735ad3_LBB40_11:
+_ab8a815a3d735ad3_LBB42_11:
 	lwzu r6, 4(r4)
 	stwu r6, 4(r5)
-	bdnz _ab8a815a3d735ad3_LBB40_11
+	bdnz _ab8a815a3d735ad3_LBB42_11
 	lis r4, gameMTXInverse@ha
 	lwz r4, gameMTXInverse@l(r4)
 	addi r29, r30, 128
@@ -6015,7 +6281,7 @@ _ab8a815a3d735ad3_LBB40_11:
 	mr	r3, r29
 	bl _ab8a815a3d735ad3_ZL18bakedBuildYawFramePKfPf
 	li r5, 1
-_ab8a815a3d735ad3_LBB40_13:
+_ab8a815a3d735ad3_LBB42_13:
 	mr	r3, r5
 	lwz r30, 24(r1)
 	lwz r29, 20(r1)
@@ -6023,38 +6289,38 @@ _ab8a815a3d735ad3_LBB40_13:
 	addi r1, r1, 32
 	mtlr r0
 	blr
-_ab8a815a3d735ad3_Lfunc_end40:
+_ab8a815a3d735ad3_Lfunc_end42:
 
 	.align 4
 hook_captureDepthShadowProj:
-_ab8a815a3d735ad3_Lfunc_begin41:
+_ab8a815a3d735ad3_Lfunc_begin43:
 	mflr r0
 	stwu r1, -16(r1)
 	cmplwi	r4, 3
 	stw r0, 20(r1)
-	bgt	cr0, _ab8a815a3d735ad3_LBB41_5
+	bgt	cr0, _ab8a815a3d735ad3_LBB43_5
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB41_5
+	beq	cr0, _ab8a815a3d735ad3_LBB43_5
 	mr	r6, r5
 	cmplwi	r5, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB41_5
+	beq	cr0, _ab8a815a3d735ad3_LBB43_5
 	lwz r3, 4(r3)
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB41_5
+	beq	cr0, _ab8a815a3d735ad3_LBB43_5
 	addi r3, r3, 4
 	slwi r5, r4, 2
 	li r4, 17
 	bl _ab8a815a3d735ad3_ZL17captureShadowMat4jjjPKf
-_ab8a815a3d735ad3_LBB41_5:
+_ab8a815a3d735ad3_LBB43_5:
 	lwz r0, 20(r1)
 	addi r1, r1, 16
 	mtlr r0
 	blr
-_ab8a815a3d735ad3_Lfunc_end41:
+_ab8a815a3d735ad3_Lfunc_end43:
 
 	.align 4
 hook_capturePrePassShadow:
-_ab8a815a3d735ad3_Lfunc_begin42:
+_ab8a815a3d735ad3_Lfunc_begin44:
 	mflr r0
 	stwu r1, -32(r1)
 	cmplwi	r3, 0
@@ -6063,14 +6329,14 @@ _ab8a815a3d735ad3_Lfunc_begin42:
 	stw r28, 16(r1)
 	stw r29, 20(r1)
 	stw r30, 24(r1)
-	beq	cr0, _ab8a815a3d735ad3_LBB42_4
+	beq	cr0, _ab8a815a3d735ad3_LBB44_4
 	mr	r29, r4
 	cmplwi	r4, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB42_4
+	beq	cr0, _ab8a815a3d735ad3_LBB44_4
 	mr	r30, r3
 	li r27, 3
 	li r28, 0
-_ab8a815a3d735ad3_LBB42_3:
+_ab8a815a3d735ad3_LBB44_3:
 	mr	r3, r30
 	li r4, 0
 	mr	r5, r28
@@ -6080,8 +6346,8 @@ _ab8a815a3d735ad3_LBB42_3:
 	cmplwi	r27, 0
 	addi r28, r28, 4
 	addi r29, r29, 64
-	bc 12, gt, _ab8a815a3d735ad3_LBB42_3
-_ab8a815a3d735ad3_LBB42_4:
+	bc 12, gt, _ab8a815a3d735ad3_LBB44_3
+_ab8a815a3d735ad3_LBB44_4:
 	lwz r30, 24(r1)
 	lwz r29, 20(r1)
 	lwz r28, 16(r1)
@@ -6090,11 +6356,11 @@ _ab8a815a3d735ad3_LBB42_4:
 	addi r1, r1, 32
 	mtlr r0
 	blr
-_ab8a815a3d735ad3_Lfunc_end42:
+_ab8a815a3d735ad3_Lfunc_end44:
 
 	.align 4
 hook_resetShadowEntries:
-_ab8a815a3d735ad3_Lfunc_begin43:
+_ab8a815a3d735ad3_Lfunc_begin45:
 	lis r3, _ab8a815a3d735ad3_ZL18s_shadowProbeFrame@ha
 	lwz r4, _ab8a815a3d735ad3_ZL18s_shadowProbeFrame@l(r3)
 	addi r4, r4, 1
@@ -6103,14 +6369,14 @@ _ab8a815a3d735ad3_Lfunc_begin43:
 	li r4, 0
 	stw r4, _ab8a815a3d735ad3_ZL16s_shadowMatCount@l(r3)
 	blr
-_ab8a815a3d735ad3_Lfunc_end43:
+_ab8a815a3d735ad3_Lfunc_end45:
 
 	.align 4
-_ab8a815a3d735ad3_LCPI44_0:
+_ab8a815a3d735ad3_LCPI46_0:
 	.int	0x00000000
 	.align 4
 recalcShadowUniforms:
-_ab8a815a3d735ad3_Lfunc_begin44:
+_ab8a815a3d735ad3_Lfunc_begin46:
 	mflr r0
 	stwu r1, -352(r1)
 	stw r0, 356(r1)
@@ -6138,52 +6404,52 @@ _ab8a815a3d735ad3_Lfunc_begin44:
 	stfd f30, 336(r1)
 	stfd f31, 344(r1)
 	lwz r5, _ab8a815a3d735ad3_ZL16s_shadowMatCount@l(r5)
-	beq	cr0, _ab8a815a3d735ad3_LBB44_22
+	beq	cr0, _ab8a815a3d735ad3_LBB46_22
 	cmplwi	r5, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB44_22
+	beq	cr0, _ab8a815a3d735ad3_LBB46_22
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB44_22
+	beq	cr0, _ab8a815a3d735ad3_LBB46_22
 	lwz r3, 12(r3)
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB44_22
+	beq	cr0, _ab8a815a3d735ad3_LBB46_22
 	cmplwi	r5, 24
 	li r7, 24
-	bc 12, lt, _ab8a815a3d735ad3_LBB44_6
+	bc 12, lt, _ab8a815a3d735ad3_LBB46_6
 	ori r29, r7, 0
-	b _ab8a815a3d735ad3_LBB44_7
-_ab8a815a3d735ad3_LBB44_6:
+	b _ab8a815a3d735ad3_LBB46_7
+_ab8a815a3d735ad3_LBB46_6:
 	addi r29, r5, 0
-_ab8a815a3d735ad3_LBB44_7:
+_ab8a815a3d735ad3_LBB46_7:
 	li r5, 12
 	addi r6, r1, 164
 	mtctr r5
 	li r5, 0
-_ab8a815a3d735ad3_LBB44_8:
+_ab8a815a3d735ad3_LBB46_8:
 	lwzx r7, r3, r5
 	addi r5, r5, 4
 	stwu r7, 4(r6)
-	bdnz _ab8a815a3d735ad3_LBB44_8
+	bdnz _ab8a815a3d735ad3_LBB46_8
 	addi r3, r4, -4
 	addi r4, r1, 116
 	li r5, 12
 	mtctr r5
-_ab8a815a3d735ad3_LBB44_10:
+_ab8a815a3d735ad3_LBB46_10:
 	lwzu r5, 4(r3)
 	stwu r5, 4(r4)
-	bdnz _ab8a815a3d735ad3_LBB44_10
-	lis r3, _ab8a815a3d735ad3_LCPI44_0@ha
+	bdnz _ab8a815a3d735ad3_LBB46_10
+	lis r3, _ab8a815a3d735ad3_LCPI46_0@ha
 	lfs f1, 120(r1)
-	lfs f0, _ab8a815a3d735ad3_LCPI44_0@l(r3)
+	lfs f0, _ab8a815a3d735ad3_LCPI46_0@l(r3)
 	fcmpu cr0, f1, f0
-	bne	cr0, _ab8a815a3d735ad3_LBB44_14
+	bne	cr0, _ab8a815a3d735ad3_LBB46_14
 	lfs f1, 140(r1)
 	fcmpu cr0, f1, f0
-	bne	cr0, _ab8a815a3d735ad3_LBB44_14
+	bne	cr0, _ab8a815a3d735ad3_LBB46_14
 	lfs f0, 160(r1)
-	lfs f1, _ab8a815a3d735ad3_LCPI44_0@l(r3)
+	lfs f1, _ab8a815a3d735ad3_LCPI46_0@l(r3)
 	fcmpu cr0, f0, f1
-	beq	cr0, _ab8a815a3d735ad3_LBB44_22
-_ab8a815a3d735ad3_LBB44_14:
+	beq	cr0, _ab8a815a3d735ad3_LBB46_22
+_ab8a815a3d735ad3_LBB46_14:
 	lis r3, gameMTXInverse@ha
 	lwz r5, gameMTXInverse@l(r3)
 	addi r3, r1, 120
@@ -6205,7 +6471,7 @@ _ab8a815a3d735ad3_LBB44_14:
 	lfs f9, 84(r1)
 	lfs f10, 100(r1)
 	lfs f11, 116(r1)
-_ab8a815a3d735ad3_LBB44_15:
+_ab8a815a3d735ad3_LBB46_15:
 	lfsu f12, 16(r3)
 	addi r5, r5, -1
 	cmplwi	r5, 0
@@ -6229,7 +6495,7 @@ _ab8a815a3d735ad3_LBB44_15:
 	stfs f30, 8(r4)
 	fadds f12, f13, f12
 	stfs f12, 12(r4)
-	bc 12, gt, _ab8a815a3d735ad3_LBB44_15
+	bc 12, gt, _ab8a815a3d735ad3_LBB46_15
 	lfs f31, 24(r1)
 	lis r3, s_shadowMats@ha
 	lfs f30, 40(r1)
@@ -6248,13 +6514,13 @@ _ab8a815a3d735ad3_LBB44_15:
 	lfs f22, 36(r1)
 	lfs f21, 52(r1)
 	lfs f20, 68(r1)
-_ab8a815a3d735ad3_LBB44_17:
+_ab8a815a3d735ad3_LBB46_17:
 	mulli r3, r28, 80
 	add r3, r3, r27
 	mr	r24, r25
 	addi r23, r3, -4
 	li r22, 4
-_ab8a815a3d735ad3_LBB44_18:
+_ab8a815a3d735ad3_LBB46_18:
 	lfsu f0, 16(r24)
 	lwzu r3, 4(r23)
 	lfs f1, 4(r24)
@@ -6278,21 +6544,21 @@ _ab8a815a3d735ad3_LBB44_18:
 	stfs f4, 12(r1)
 	stfs f3, 16(r1)
 	stfs f0, 20(r1)
-	beq	cr0, _ab8a815a3d735ad3_LBB44_20
+	beq	cr0, _ab8a815a3d735ad3_LBB46_20
 	mr	r4, r30
 	li r5, 4
 	li r6, 1
 	bl _ab8a815a3d735ad3_ZL8writeRunjPKjjb
-_ab8a815a3d735ad3_LBB44_20:
+_ab8a815a3d735ad3_LBB46_20:
 	addi r22, r22, -1
 	cmplwi	r22, 0
-	bc 12, gt, _ab8a815a3d735ad3_LBB44_18
+	bc 12, gt, _ab8a815a3d735ad3_LBB46_18
 	addi r28, r28, 1
 	cmplw	r28, r29
 	addi r25, r25, 80
 	addi r26, r26, 80
-	bne	cr0, _ab8a815a3d735ad3_LBB44_17
-_ab8a815a3d735ad3_LBB44_22:
+	bne	cr0, _ab8a815a3d735ad3_LBB46_17
+_ab8a815a3d735ad3_LBB46_22:
 	lfd f31, 344(r1)
 	lfd f30, 336(r1)
 	lfd f29, 328(r1)
@@ -6318,11 +6584,11 @@ _ab8a815a3d735ad3_LBB44_22:
 	addi r1, r1, 352
 	mtlr r0
 	blr
-_ab8a815a3d735ad3_Lfunc_end44:
+_ab8a815a3d735ad3_Lfunc_end46:
 
 	.align 4
 _ab8a815a3d735ad3_ZL17captureShadowMat4jjjPKf:
-_ab8a815a3d735ad3_Lfunc_begin45:
+_ab8a815a3d735ad3_Lfunc_begin47:
 	mflr r0
 	stwu r1, -32(r1)
 	stw r0, 36(r1)
@@ -6339,7 +6605,7 @@ _ab8a815a3d735ad3_Lfunc_begin45:
 	stw r29, 20(r1)
 	add r6, r27, r28
 	cmplwi	r6, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB45_8
+	beq	cr0, _ab8a815a3d735ad3_LBB47_8
 	lbz r4, 8(r4)
 	mr	r29, r5
 	lis r5, 4150
@@ -6347,14 +6613,14 @@ _ab8a815a3d735ad3_Lfunc_begin45:
 	slwi r6, r4, 2
 	lbzx r5, r6, r5
 	cmplwi	r5, 4
-	bne	cr0, _ab8a815a3d735ad3_LBB45_8
+	bne	cr0, _ab8a815a3d735ad3_LBB47_8
 	lwz r5, 40(r3)
 	lwz r5, 28(r5)
 	mtctr r5
 	bctrl
 	slwi r4, r3, 2
 	cmplwi	r4, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB45_8
+	beq	cr0, _ab8a815a3d735ad3_LBB47_8
 	lis r5, _ab8a815a3d735ad3_ZL16s_shadowMatCount@ha
 	addi r6, r5, _ab8a815a3d735ad3_ZL16s_shadowMatCount@l
 	li r7, 1
@@ -6365,7 +6631,7 @@ _ab8a815a3d735ad3_Ltmp10:
 	bne cr0, _ab8a815a3d735ad3_Ltmp10
 
 	cmplwi	r5, 23
-	bgt	cr0, _ab8a815a3d735ad3_LBB45_8
+	bgt	cr0, _ab8a815a3d735ad3_LBB47_8
 	mullw r6, r3, r29
 	slwi r6, r6, 2
 	add r6, r27, r6
@@ -6377,10 +6643,10 @@ _ab8a815a3d735ad3_Ltmp10:
 	add r8, r3, r5
 	add r5, r6, r28
 	addi r6, r8, -4
-_ab8a815a3d735ad3_LBB45_5:
+_ab8a815a3d735ad3_LBB47_5:
 	stwu r5, 4(r6)
 	add r5, r5, r4
-	bdnz _ab8a815a3d735ad3_LBB45_5
+	bdnz _ab8a815a3d735ad3_LBB47_5
 	lis r5, s_shadowMats@ha
 	addi r5, r5, s_shadowMats@l
 	add r3, r3, r5
@@ -6388,11 +6654,11 @@ _ab8a815a3d735ad3_LBB45_5:
 	li r5, 16
 	addi r3, r3, 12
 	mtctr r5
-_ab8a815a3d735ad3_LBB45_7:
+_ab8a815a3d735ad3_LBB47_7:
 	lwzu r5, 4(r4)
 	stwu r5, 4(r3)
-	bdnz _ab8a815a3d735ad3_LBB45_7
-_ab8a815a3d735ad3_LBB45_8:
+	bdnz _ab8a815a3d735ad3_LBB47_7
+_ab8a815a3d735ad3_LBB47_8:
 	lwz r30, 24(r1)
 	lwz r29, 20(r1)
 	lwz r28, 16(r1)
@@ -6401,27 +6667,27 @@ _ab8a815a3d735ad3_LBB45_8:
 	addi r1, r1, 32
 	mtlr r0
 	blr
-_ab8a815a3d735ad3_Lfunc_end45:
+_ab8a815a3d735ad3_Lfunc_end47:
 
 	.align 4
 hook_signalMonoCapture:
-_ab8a815a3d735ad3_Lfunc_begin46:
+_ab8a815a3d735ad3_Lfunc_begin48:
 	lis r3, sMonoCaptureFrames@ha
 	li r4, 2
 	stw r4, sMonoCaptureFrames@l(r3)
 	blr
-_ab8a815a3d735ad3_Lfunc_end46:
+_ab8a815a3d735ad3_Lfunc_end48:
 
 	.align 4
-_ab8a815a3d735ad3_LCPI47_0:
+_ab8a815a3d735ad3_LCPI49_0:
 	.int	0x00000000
 	.align 4
 hook_updateVRSharedMemory:
-_ab8a815a3d735ad3_Lfunc_begin47:
+_ab8a815a3d735ad3_Lfunc_begin49:
 	mflr r0
 	stwu r1, -32(r1)
-	lis r3, _ab8a815a3d735ad3_LCPI47_0@ha
-	lfs f0, _ab8a815a3d735ad3_LCPI47_0@l(r3)
+	lis r3, _ab8a815a3d735ad3_LCPI49_0@ha
+	lfs f0, _ab8a815a3d735ad3_LCPI49_0@l(r3)
 	lis r3, sFrameCounter@ha
 	stw r0, 36(r1)
 	lwz r4, sFrameCounter@l(r3)
@@ -6432,7 +6698,7 @@ _ab8a815a3d735ad3_Lfunc_begin47:
 	xori r3, r3, 1
 	clrlwi	r4, r4, 31
 	stw r30, 24(r1)
-	bge cr7, _ab8a815a3d735ad3_LBB47_2
+	bge cr7, _ab8a815a3d735ad3_LBB49_2
 	lis r5, gVRSharedMemory@ha
 	addi r5, r5, gVRSharedMemory@l
 	lwz r5, 268(r5)
@@ -6452,7 +6718,7 @@ _ab8a815a3d735ad3_Lfunc_begin47:
 	stw r5, sStereoIssueThisFrame@l(r8)
 	li r5, 0
 	stw r5, sRecordedScene3D@l(r7)
-_ab8a815a3d735ad3_LBB47_2:
+_ab8a815a3d735ad3_LBB49_2:
 	lis r30, sMonoCaptureFrames@ha
 	lwz r5, sMonoCaptureFrames@l(r30)
 	li r6, 0
@@ -6474,21 +6740,21 @@ _ab8a815a3d735ad3_LBB47_2:
 	bl _ab8a815a3d735ad3_ZL8writeRunjPKjjb
 	lwz r3, sMonoCaptureFrames@l(r30)
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB47_4
+	beq	cr0, _ab8a815a3d735ad3_LBB49_4
 	addi r3, r3, -1
 	stw r3, sMonoCaptureFrames@l(r30)
-_ab8a815a3d735ad3_LBB47_4:
+_ab8a815a3d735ad3_LBB49_4:
 	lwz r30, 24(r1)
 	lwz r29, 20(r1)
 	lwz r0, 36(r1)
 	addi r1, r1, 32
 	mtlr r0
 	blr
-_ab8a815a3d735ad3_Lfunc_end47:
+_ab8a815a3d735ad3_Lfunc_end49:
 
 	.align 4
 hook_beginStereoIssue:
-_ab8a815a3d735ad3_Lfunc_begin48:
+_ab8a815a3d735ad3_Lfunc_begin50:
 	mflr r0
 	stwu r1, -32(r1)
 	stw r0, 36(r1)
@@ -6499,7 +6765,7 @@ _ab8a815a3d735ad3_Lfunc_begin48:
 	stw r29, 12(r1)
 	stw r30, 16(r1)
 	stfd f31, 24(r1)
-	beq	cr0, _ab8a815a3d735ad3_LBB48_4
+	beq	cr0, _ab8a815a3d735ad3_LBB50_4
 	mr	r30, r3
 	li r3, 1
 	fmr f31, f1
@@ -6508,11 +6774,11 @@ _ab8a815a3d735ad3_Lfunc_begin48:
 	cmplwi	r30, 0
 	lis r29, _ab8a815a3d735ad3_ZL11s_rightView@ha
 	stw r28, _ab8a815a3d735ad3_ZL11s_rightView@l(r29)
-	beq	cr0, _ab8a815a3d735ad3_LBB48_3
+	beq	cr0, _ab8a815a3d735ad3_LBB50_3
 	mr	r3, r30
 	fmr f1, f31
 	bl hook_recalcGpuView
-_ab8a815a3d735ad3_LBB48_3:
+_ab8a815a3d735ad3_LBB50_3:
 	fmr f1, f31
 	bl hook_recalcReflectionUniforms
 	fmr f1, f31
@@ -6525,7 +6791,7 @@ _ab8a815a3d735ad3_LBB48_3:
 	bl hook_recalcPointLightUniforms
 	li r3, 0
 	stw r3, _ab8a815a3d735ad3_ZL11s_rightView@l(r29)
-_ab8a815a3d735ad3_LBB48_4:
+_ab8a815a3d735ad3_LBB50_4:
 	lfd f31, 24(r1)
 	lwz r30, 16(r1)
 	lwz r29, 12(r1)
@@ -6534,38 +6800,38 @@ _ab8a815a3d735ad3_LBB48_4:
 	addi r1, r1, 32
 	mtlr r0
 	blr
-_ab8a815a3d735ad3_Lfunc_end48:
+_ab8a815a3d735ad3_Lfunc_end50:
 
 	.align 4
 hook_endStereoIssue:
-_ab8a815a3d735ad3_Lfunc_begin49:
+_ab8a815a3d735ad3_Lfunc_begin51:
 	mflr r0
 	stwu r1, -16(r1)
 	stw r0, 20(r1)
 	lis r3, sStereoIssueThisFrame@ha
 	lwz r3, sStereoIssueThisFrame@l(r3)
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB49_2
+	beq	cr0, _ab8a815a3d735ad3_LBB51_2
 	li r3, 0
 	bl gpuWriteViewScope
 	bl gpuWriteFlush
-_ab8a815a3d735ad3_LBB49_2:
+_ab8a815a3d735ad3_LBB51_2:
 	lwz r0, 20(r1)
 	addi r1, r1, 16
 	mtlr r0
 	blr
-_ab8a815a3d735ad3_Lfunc_end49:
+_ab8a815a3d735ad3_Lfunc_end51:
 
 	.align 4
-_ab8a815a3d735ad3_LCPI50_0:
+_ab8a815a3d735ad3_LCPI52_0:
 	.int	0x00000000
-_ab8a815a3d735ad3_LCPI50_1:
+_ab8a815a3d735ad3_LCPI52_1:
 	.int	0xbf000000
-_ab8a815a3d735ad3_LCPI50_2:
+_ab8a815a3d735ad3_LCPI52_2:
 	.int	0x3f000000
 	.align 4
 hook_getStereoProjection:
-_ab8a815a3d735ad3_Lfunc_begin50:
+_ab8a815a3d735ad3_Lfunc_begin52:
 	cmplwi	r3, 0
 	beqlr	cr0
 	lis r4, gVRSharedMemory@ha
@@ -6574,21 +6840,21 @@ _ab8a815a3d735ad3_Lfunc_begin50:
 	bnelr	cr0
 	lis r4, gVRSharedMemory@ha
 	addi r4, r4, gVRSharedMemory@l
-	lis r5, _ab8a815a3d735ad3_LCPI50_0@ha
+	lis r5, _ab8a815a3d735ad3_LCPI52_0@ha
 	lfs f1, 52(r4)
-	lfs f0, _ab8a815a3d735ad3_LCPI50_0@l(r5)
+	lfs f0, _ab8a815a3d735ad3_LCPI52_0@l(r5)
 	fcmpu cr0, f1, f0
 	beqlr	cr0
 	lfs f1, 164(r4)
 	fcmpu cr0, f1, f0
 	beqlr	cr0
-	lis r4, _ab8a815a3d735ad3_LCPI50_1@ha
+	lis r4, _ab8a815a3d735ad3_LCPI52_1@ha
 	lfs f0, 56(r3)
-	lfs f1, _ab8a815a3d735ad3_LCPI50_1@l(r4)
+	lfs f1, _ab8a815a3d735ad3_LCPI52_1@l(r4)
 	fcmpu cr0, f0, f1
 	bgtlr	cr0
-	lis r6, _ab8a815a3d735ad3_LCPI50_2@ha
-	lfs f0, _ab8a815a3d735ad3_LCPI50_2@l(r6)
+	lis r6, _ab8a815a3d735ad3_LCPI52_2@ha
+	lfs f0, _ab8a815a3d735ad3_LCPI52_2@l(r6)
 	li r3, 16
 	lis r4, _ab8a815a3d735ad3_ZL12s_stereoProj@ha
 	lis r5, gVRSharedMemory@ha
@@ -6597,19 +6863,19 @@ _ab8a815a3d735ad3_Lfunc_begin50:
 	addi r5, r5, gVRSharedMemory@l
 	addi r4, r3, -4
 	addi r5, r5, 48
-_ab8a815a3d735ad3_LBB50_6:
+_ab8a815a3d735ad3_LBB52_6:
 	lfsu f1, 4(r5)
 	lfs f2, 112(r5)
 	fadds f1, f1, f2
 	fmuls f1, f1, f0
 	stfsu f1, 4(r4)
-	bdnz _ab8a815a3d735ad3_LBB50_6
+	bdnz _ab8a815a3d735ad3_LBB52_6
 	blr
-_ab8a815a3d735ad3_Lfunc_end50:
+_ab8a815a3d735ad3_Lfunc_end52:
 
 	.align 4
 hook_getVisibleSkyProjection:
-_ab8a815a3d735ad3_Lfunc_begin51:
+_ab8a815a3d735ad3_Lfunc_begin53:
 	mflr r0
 	stwu r1, -16(r1)
 	stw r0, 20(r1)
@@ -6617,7 +6883,7 @@ _ab8a815a3d735ad3_Lfunc_begin51:
 	mr	r30, r3
 	bl import.coreinit.OSGetCoreId
 	cmplwi	r3, 2
-	bgt	cr0, _ab8a815a3d735ad3_LBB51_10
+	bgt	cr0, _ab8a815a3d735ad3_LBB53_10
 	lis r4, sModelRenderContextPtr@ha
 	lwz r5, sModelRenderContextPtr@l(r4)
 	lis r4, s_inVisibleSkyDraw@ha
@@ -6627,39 +6893,39 @@ _ab8a815a3d735ad3_Lfunc_begin51:
 	cmplwi	r5, 0
 	stwx r6, r4, r3
 	li r4, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB51_9
+	beq	cr0, _ab8a815a3d735ad3_LBB53_9
 	lwz r5, 12(r5)
 	cmplwi	r5, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB51_9
+	beq	cr0, _ab8a815a3d735ad3_LBB53_9
 	addi r5, r5, 17704
 	cmplw	r5, r30
-	bne	cr0, _ab8a815a3d735ad3_LBB51_9
+	bne	cr0, _ab8a815a3d735ad3_LBB53_9
 	lis r5, gVRSharedMemory@ha
 	addi r5, r5, gVRSharedMemory@l
 	lwz r5, 288(r5)
 	cmplwi	r5, 1
-	bne	cr0, _ab8a815a3d735ad3_LBB51_9
+	bne	cr0, _ab8a815a3d735ad3_LBB53_9
 	lis r5, 4167
 	lwz r5, -3032(r5)
 	cmplwi	r5, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB51_9
+	beq	cr0, _ab8a815a3d735ad3_LBB53_9
 	lbz r6, 3098(r5)
 	cmplwi	r6, 7
-	bgt	cr0, _ab8a815a3d735ad3_LBB51_9
+	bgt	cr0, _ab8a815a3d735ad3_LBB53_9
 	li r7, 1
 	slw r6, r7, r6
 	andi. r6, r6, 200
 	cmplwi	r6, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB51_9
+	beq	cr0, _ab8a815a3d735ad3_LBB53_9
 	lbz r4, 9(r5)
 	xori r4, r4, 22
 	cntlzw	r4, r4
 	srwi r4, r4, 5
-_ab8a815a3d735ad3_LBB51_9:
+_ab8a815a3d735ad3_LBB53_9:
 	lis r5, s_visibleSkyBackground@ha
 	addi r5, r5, s_visibleSkyBackground@l
 	stwx r4, r5, r3
-_ab8a815a3d735ad3_LBB51_10:
+_ab8a815a3d735ad3_LBB53_10:
 	mr	r3, r30
 	bl hook_getStereoProjection
 	lwz r30, 8(r1)
@@ -6667,17 +6933,17 @@ _ab8a815a3d735ad3_LBB51_10:
 	addi r1, r1, 16
 	mtlr r0
 	blr
-_ab8a815a3d735ad3_Lfunc_end51:
+_ab8a815a3d735ad3_Lfunc_end53:
 
 	.align 4
 hook_endVisibleSkyDraw:
-_ab8a815a3d735ad3_Lfunc_begin52:
+_ab8a815a3d735ad3_Lfunc_begin54:
 	mflr r0
 	stwu r1, -16(r1)
 	stw r0, 20(r1)
 	bl import.coreinit.OSGetCoreId
 	cmplwi	r3, 2
-	bgt	cr0, _ab8a815a3d735ad3_LBB52_2
+	bgt	cr0, _ab8a815a3d735ad3_LBB54_2
 	lis r4, s_inVisibleSkyDraw@ha
 	slwi r3, r3, 2
 	li r5, 0
@@ -6686,23 +6952,23 @@ _ab8a815a3d735ad3_Lfunc_begin52:
 	lis r4, s_visibleSkyBackground@ha
 	addi r4, r4, s_visibleSkyBackground@l
 	stwx r5, r4, r3
-_ab8a815a3d735ad3_LBB52_2:
+_ab8a815a3d735ad3_LBB54_2:
 	lwz r0, 20(r1)
 	addi r1, r1, 16
 	mtlr r0
 	blr
-_ab8a815a3d735ad3_Lfunc_end52:
+_ab8a815a3d735ad3_Lfunc_end54:
 
 	.align 4
-_ab8a815a3d735ad3_LCPI53_0:
+_ab8a815a3d735ad3_LCPI55_0:
 	.int	0x00000000
-_ab8a815a3d735ad3_LCPI53_1:
+_ab8a815a3d735ad3_LCPI55_1:
 	.int	0x3f800000
-_ab8a815a3d735ad3_LCPI53_2:
+_ab8a815a3d735ad3_LCPI55_2:
 	.int	0x3c23d70a
 	.align 4
 hook_captureCloudUniforms:
-_ab8a815a3d735ad3_Lfunc_begin53:
+_ab8a815a3d735ad3_Lfunc_begin55:
 	mflr r0
 	stwu r1, -176(r1)
 	cmplwi	r3, 0
@@ -6731,44 +6997,44 @@ _ab8a815a3d735ad3_Lfunc_begin53:
 	stfd f30, 160(r1)
 	stfd f31, 168(r1)
 	stb r8, _ab8a815a3d735ad3_ZL17s_cloudLayerCount@l(r7)
-	beq	cr0, _ab8a815a3d735ad3_LBB53_48
+	beq	cr0, _ab8a815a3d735ad3_LBB55_48
 	cmplwi	r6, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB53_48
+	beq	cr0, _ab8a815a3d735ad3_LBB55_48
 	lwz r7, 1208(r3)
 	cmplwi	r7, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB53_48
+	beq	cr0, _ab8a815a3d735ad3_LBB55_48
 	lwz r3, 1204(r3)
 	mulli r8, r4, 2168
 	cmplw	r3, r4
 	li r4, 0
-	bc 12, gt, _ab8a815a3d735ad3_LBB53_5
+	bc 12, gt, _ab8a815a3d735ad3_LBB55_5
 	ori r3, r4, 0
-	b _ab8a815a3d735ad3_LBB53_6
-_ab8a815a3d735ad3_LBB53_5:
+	b _ab8a815a3d735ad3_LBB55_6
+_ab8a815a3d735ad3_LBB55_5:
 	addi r3, r8, 0
-_ab8a815a3d735ad3_LBB53_6:
+_ab8a815a3d735ad3_LBB55_6:
 	add r3, r3, r7
 	lbz r7, 2164(r3)
 	cmplwi	r7, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB53_48
+	beq	cr0, _ab8a815a3d735ad3_LBB55_48
 	li r7, 12
 	mtctr r7
 	lis r7, s_cloudMonoView@ha
 	addi r7, r7, s_cloudMonoView@l
 	addi r7, r7, -4
-_ab8a815a3d735ad3_LBB53_8:
+_ab8a815a3d735ad3_LBB55_8:
 	lwzx r8, r6, r4
 	addi r4, r4, 4
 	stwu r8, 4(r7)
-	bdnz _ab8a815a3d735ad3_LBB53_8
-	lis r6, _ab8a815a3d735ad3_LCPI53_0@ha
-	lis r7, _ab8a815a3d735ad3_LCPI53_1@ha
-	lis r8, _ab8a815a3d735ad3_LCPI53_2@ha
-	lfs f31, _ab8a815a3d735ad3_LCPI53_0@l(r6)
+	bdnz _ab8a815a3d735ad3_LBB55_8
+	lis r6, _ab8a815a3d735ad3_LCPI55_0@ha
+	lis r7, _ab8a815a3d735ad3_LCPI55_1@ha
+	lis r8, _ab8a815a3d735ad3_LCPI55_2@ha
+	lfs f31, _ab8a815a3d735ad3_LCPI55_0@l(r6)
 	mulli r4, r5, 44
-	lfs f30, _ab8a815a3d735ad3_LCPI53_1@l(r7)
+	lfs f30, _ab8a815a3d735ad3_LCPI55_1@l(r7)
 	lis r5, s_cloudLayers@ha
-	lfs f29, _ab8a815a3d735ad3_LCPI53_2@l(r8)
+	lfs f29, _ab8a815a3d735ad3_LCPI55_2@l(r8)
 	addi r24, r5, s_cloudLayers@l
 	addi r29, r1, 12
 	li r28, 4
@@ -6779,7 +7045,7 @@ _ab8a815a3d735ad3_LBB53_8:
 	addi r21, r24, 136
 	addi r20, r24, 120
 	li r19, 0
-_ab8a815a3d735ad3_LBB53_10:
+_ab8a815a3d735ad3_LBB55_10:
 	mulli r4, r19, 352
 	mr	r18, r24
 	add r3, r25, r4
@@ -6805,30 +7071,30 @@ _ab8a815a3d735ad3_LBB53_10:
 	cmplwi	r5, 16
 	add r3, r15, r30
 	mr	r4, r23
-	bc 12, gt, _ab8a815a3d735ad3_LBB53_12
+	bc 12, gt, _ab8a815a3d735ad3_LBB55_12
 	ori r5, r27, 0
-	b _ab8a815a3d735ad3_LBB53_12
-_ab8a815a3d735ad3_LBB53_12:
+	b _ab8a815a3d735ad3_LBB55_12
+_ab8a815a3d735ad3_LBB55_12:
 	li r6, 0
-_ab8a815a3d735ad3_LBB53_13:
+_ab8a815a3d735ad3_LBB55_13:
 	slwi r7, r6, 4
 	add r7, r26, r7
 	add r7, r24, r7
 	mr	r8, r3
 	mtctr r28
-_ab8a815a3d735ad3_LBB53_14:
+_ab8a815a3d735ad3_LBB55_14:
 	lwz r9, 0(r8)
 	addi r15, r1, 16
 	stwbrx r9, 0, r15
 	addi r8, r8, 4
 	lwz r9, 16(r1)
 	stwu r9, 4(r7)
-	bdnz _ab8a815a3d735ad3_LBB53_14
+	bdnz _ab8a815a3d735ad3_LBB55_14
 	addi r6, r6, 1
 	cmplwi	r6, 4
 	add r3, r3, r5
 	addi r4, r4, 16
-	bne	cr0, _ab8a815a3d735ad3_LBB53_13
+	bne	cr0, _ab8a815a3d735ad3_LBB55_13
 	lwz r3, 0(r18)
 	lwz r4, 0(r3)
 	lwz r5, 40(r3)
@@ -6842,30 +7108,30 @@ _ab8a815a3d735ad3_LBB53_14:
 	slwi r3, r3, 2
 	cmplwi	r3, 16
 	add r4, r30, r26
-	bc 12, gt, _ab8a815a3d735ad3_LBB53_18
+	bc 12, gt, _ab8a815a3d735ad3_LBB55_18
 	ori r3, r27, 0
-	b _ab8a815a3d735ad3_LBB53_18
-_ab8a815a3d735ad3_LBB53_18:
+	b _ab8a815a3d735ad3_LBB55_18
+_ab8a815a3d735ad3_LBB55_18:
 	li r5, 0
 	mr	r6, r22
-_ab8a815a3d735ad3_LBB53_19:
+_ab8a815a3d735ad3_LBB55_19:
 	slwi r7, r5, 4
 	add r7, r31, r7
 	add r7, r24, r7
 	mr	r8, r4
 	mtctr r28
-_ab8a815a3d735ad3_LBB53_20:
+_ab8a815a3d735ad3_LBB55_20:
 	lwz r9, 0(r8)
 	stwbrx r9, 0, r15
 	addi r8, r8, 4
 	lwz r9, 16(r1)
 	stwu r9, 4(r7)
-	bdnz _ab8a815a3d735ad3_LBB53_20
+	bdnz _ab8a815a3d735ad3_LBB55_20
 	addi r5, r5, 1
 	cmplwi	r5, 4
 	add r4, r4, r3
 	addi r6, r6, 16
-	bne	cr0, _ab8a815a3d735ad3_LBB53_19
+	bne	cr0, _ab8a815a3d735ad3_LBB55_19
 	lwz r3, 0(r18)
 	addi r31, r18, 136
 	lwz r4, 0(r3)
@@ -6880,33 +7146,33 @@ _ab8a815a3d735ad3_LBB53_20:
 	slwi r3, r3, 2
 	cmplwi	r3, 16
 	add r4, r30, r26
-	bc 12, gt, _ab8a815a3d735ad3_LBB53_24
+	bc 12, gt, _ab8a815a3d735ad3_LBB55_24
 	ori r3, r27, 0
-	b _ab8a815a3d735ad3_LBB53_24
-_ab8a815a3d735ad3_LBB53_24:
+	b _ab8a815a3d735ad3_LBB55_24
+_ab8a815a3d735ad3_LBB55_24:
 	li r5, 0
 	mr	r6, r21
-_ab8a815a3d735ad3_LBB53_25:
+_ab8a815a3d735ad3_LBB55_25:
 	slwi r7, r5, 4
 	add r7, r14, r7
 	add r7, r24, r7
 	mr	r8, r4
 	mtctr r28
-_ab8a815a3d735ad3_LBB53_26:
+_ab8a815a3d735ad3_LBB55_26:
 	lwz r9, 0(r8)
 	stwbrx r9, 0, r15
 	addi r8, r8, 4
 	lwz r9, 16(r1)
 	stwu r9, 4(r7)
-	bdnz _ab8a815a3d735ad3_LBB53_26
+	bdnz _ab8a815a3d735ad3_LBB55_26
 	addi r5, r5, 1
 	cmplwi	r5, 4
 	add r4, r4, r3
 	addi r6, r6, 16
-	bne	cr0, _ab8a815a3d735ad3_LBB53_25
+	bne	cr0, _ab8a815a3d735ad3_LBB55_25
 	li r3, 0
 	mr	r4, r15
-_ab8a815a3d735ad3_LBB53_29:
+_ab8a815a3d735ad3_LBB55_29:
 	slwi r5, r3, 4
 	mr	r6, r31
 	lfsux f0, r6, r5
@@ -6917,7 +7183,7 @@ _ab8a815a3d735ad3_LBB53_29:
 	lfs f3, 12(r6)
 	mr	r6, r16
 	mtctr r28
-_ab8a815a3d735ad3_LBB53_30:
+_ab8a815a3d735ad3_LBB55_30:
 	lfsu f4, 4(r6)
 	lfs f5, 16(r6)
 	lfs f6, 32(r6)
@@ -6927,43 +7193,43 @@ _ab8a815a3d735ad3_LBB53_30:
 	fmadds f4, f2, f6, f4
 	fmadds f4, f3, f7, f4
 	stfsu f4, 4(r5)
-	bdnz _ab8a815a3d735ad3_LBB53_30
+	bdnz _ab8a815a3d735ad3_LBB55_30
 	addi r3, r3, 1
 	cmplwi	r3, 4
 	addi r4, r4, 16
-	bne	cr0, _ab8a815a3d735ad3_LBB53_29
+	bne	cr0, _ab8a815a3d735ad3_LBB55_29
 	fmr f0, f31
 	fmr f3, f31
 	mr	r3, r29
 	mtctr r27
-_ab8a815a3d735ad3_LBB53_33:
+_ab8a815a3d735ad3_LBB55_33:
 	lfsu f2, 4(r17)
 	lfsu f1, 4(r3)
 	fsubs f1, f1, f2
 	fcmpu cr0, f1, f31
-	bge cr0, _ab8a815a3d735ad3_LBB53_35
+	bge cr0, _ab8a815a3d735ad3_LBB55_35
 	fneg f1, f1
-_ab8a815a3d735ad3_LBB53_35:
+_ab8a815a3d735ad3_LBB55_35:
 	fcmpu cr0, f1, f3
-	bgt	cr0, _ab8a815a3d735ad3_LBB53_37
+	bgt	cr0, _ab8a815a3d735ad3_LBB55_37
 	fmr f1, f3
-_ab8a815a3d735ad3_LBB53_37:
+_ab8a815a3d735ad3_LBB55_37:
 	fcmpu cr0, f2, f31
-	bge cr0, _ab8a815a3d735ad3_LBB53_39
+	bge cr0, _ab8a815a3d735ad3_LBB55_39
 	fneg f2, f2
-_ab8a815a3d735ad3_LBB53_39:
+_ab8a815a3d735ad3_LBB55_39:
 	fcmpu cr0, f2, f0
-	bgt	cr0, _ab8a815a3d735ad3_LBB53_41
+	bgt	cr0, _ab8a815a3d735ad3_LBB55_41
 	fmr f2, f0
-_ab8a815a3d735ad3_LBB53_41:
+_ab8a815a3d735ad3_LBB55_41:
 	fmr f0, f2
 	fmr f3, f1
-	bdnz _ab8a815a3d735ad3_LBB53_33
+	bdnz _ab8a815a3d735ad3_LBB55_33
 	fcmpu cr0, f2, f30
 	fmr f0, f30
-	blt	cr0, _ab8a815a3d735ad3_LBB53_44
+	blt	cr0, _ab8a815a3d735ad3_LBB55_44
 	fmr f0, f2
-_ab8a815a3d735ad3_LBB53_44:
+_ab8a815a3d735ad3_LBB55_44:
 	fmuls f0, f0, f29
 	fcmpu cr7, f1, f0
 	.int 0x7C600026 ; mfcr r3
@@ -6972,17 +7238,17 @@ _ab8a815a3d735ad3_LBB53_44:
 	rlwinm r4, r4, 30, 31, 31
 	or r3, r4, r3
 	cmplwi	r3, 0
-	bne	cr0, _ab8a815a3d735ad3_LBB53_46
+	bne	cr0, _ab8a815a3d735ad3_LBB55_46
 	li r3, 1
 	stw r3, 4(r18)
-_ab8a815a3d735ad3_LBB53_46:
+_ab8a815a3d735ad3_LBB55_46:
 	addi r19, r19, 1
 	addi r23, r23, 200
 	cmplwi	r19, 3
 	addi r22, r22, 200
 	addi r21, r21, 200
 	addi r20, r20, 200
-	bne	cr0, _ab8a815a3d735ad3_LBB53_10
+	bne	cr0, _ab8a815a3d735ad3_LBB55_10
 	lis r3, _ab8a815a3d735ad3_ZL17s_cloudProbeFrame@ha
 	lwz r4, _ab8a815a3d735ad3_ZL17s_cloudProbeFrame@l(r3)
 	addi r4, r4, 1
@@ -6990,7 +7256,7 @@ _ab8a815a3d735ad3_LBB53_46:
 	lis r3, _ab8a815a3d735ad3_ZL17s_cloudLayerCount@ha
 	li r4, 1
 	stb r4, _ab8a815a3d735ad3_ZL17s_cloudLayerCount@l(r3)
-_ab8a815a3d735ad3_LBB53_48:
+_ab8a815a3d735ad3_LBB55_48:
 	lfd f31, 168(r1)
 	lfd f30, 160(r1)
 	lfd f29, 152(r1)
@@ -7016,14 +7282,14 @@ _ab8a815a3d735ad3_LBB53_48:
 	addi r1, r1, 176
 	mtlr r0
 	blr
-_ab8a815a3d735ad3_Lfunc_end53:
+_ab8a815a3d735ad3_Lfunc_end55:
 
 	.align 4
-_ab8a815a3d735ad3_LCPI54_0:
+_ab8a815a3d735ad3_LCPI56_0:
 	.int	0x00000000
 	.align 4
 hook_recalcCloudUniforms:
-_ab8a815a3d735ad3_Lfunc_begin54:
+_ab8a815a3d735ad3_Lfunc_begin56:
 	mflr r0
 	stwu r1, -544(r1)
 	stw r0, 548(r1)
@@ -7050,37 +7316,37 @@ _ab8a815a3d735ad3_Lfunc_begin54:
 	stw r31, 524(r1)
 	stfd f30, 528(r1)
 	stfd f31, 536(r1)
-	bne	cr0, _ab8a815a3d735ad3_LBB54_62
+	bne	cr0, _ab8a815a3d735ad3_LBB56_62
 	lis r3, gVRSharedMemory@ha
 	lwz r3, gVRSharedMemory@l(r3)
 	cmplwi	r3, 1
-	bne	cr0, _ab8a815a3d735ad3_LBB54_62
-	lis r3, _ab8a815a3d735ad3_LCPI54_0@ha
-	lfs f0, _ab8a815a3d735ad3_LCPI54_0@l(r3)
+	bne	cr0, _ab8a815a3d735ad3_LBB56_62
+	lis r3, _ab8a815a3d735ad3_LCPI56_0@ha
+	lfs f0, _ab8a815a3d735ad3_LCPI56_0@l(r3)
 	li r3, 164
 	li r4, 52
 	fmr f31, f1
 	fcmpu cr0, f1, f0
-	bc 12, lt, _ab8a815a3d735ad3_LBB54_4
+	bc 12, lt, _ab8a815a3d735ad3_LBB56_4
 	ori r27, r3, 0
-	b _ab8a815a3d735ad3_LBB54_5
-_ab8a815a3d735ad3_LBB54_4:
+	b _ab8a815a3d735ad3_LBB56_5
+_ab8a815a3d735ad3_LBB56_4:
 	addi r27, r4, 0
-_ab8a815a3d735ad3_LBB54_5:
+_ab8a815a3d735ad3_LBB56_5:
 	lis r3, gVRSharedMemory@ha
 	addi r3, r3, gVRSharedMemory@l
 	lfsx f1, r3, r27
 	fcmpu cr0, f1, f0
-	beq	cr0, _ab8a815a3d735ad3_LBB54_62
+	beq	cr0, _ab8a815a3d735ad3_LBB56_62
 	fcmpu cr0, f31, f0
 	addi r4, r3, 116
 	addi r3, r3, 4
-	bc 12, lt, _ab8a815a3d735ad3_LBB54_8
+	bc 12, lt, _ab8a815a3d735ad3_LBB56_8
 	ori r30, r4, 0
-	b _ab8a815a3d735ad3_LBB54_9
-_ab8a815a3d735ad3_LBB54_8:
+	b _ab8a815a3d735ad3_LBB56_9
+_ab8a815a3d735ad3_LBB56_8:
 	addi r30, r3, 0
-_ab8a815a3d735ad3_LBB54_9:
+_ab8a815a3d735ad3_LBB56_9:
 	lis r3, gameMTXInverse@ha
 	lwz r5, gameMTXInverse@l(r3)
 	lis r3, s_cloudMonoView@ha
@@ -7091,12 +7357,12 @@ _ab8a815a3d735ad3_LBB54_9:
 	addi r3, r30, -4
 	addi r4, r1, 340
 	li r5, 12
-_ab8a815a3d735ad3_LBB54_10:
+_ab8a815a3d735ad3_LBB56_10:
 	lwzu r6, 4(r3)
 	addi r5, r5, -1
 	cmplwi	r5, 0
 	stwu r6, 4(r4)
-	bc 12, gt, _ab8a815a3d735ad3_LBB54_10
+	bc 12, gt, _ab8a815a3d735ad3_LBB56_10
 	li r4, 0
 	lis r5, 16256
 	stw r4, 392(r1)
@@ -7107,10 +7373,10 @@ _ab8a815a3d735ad3_LBB54_10:
 	stw r5, 404(r1)
 	li r5, 12
 	mtctr r5
-_ab8a815a3d735ad3_LBB54_12:
+_ab8a815a3d735ad3_LBB56_12:
 	lwzu r5, 4(r3)
 	stwu r5, 4(r4)
-	bdnz _ab8a815a3d735ad3_LBB54_12
+	bdnz _ab8a815a3d735ad3_LBB56_12
 	lis r7, 16256
 	addi r4, r1, 216
 	li r3, 0
@@ -7122,7 +7388,7 @@ _ab8a815a3d735ad3_LBB54_12:
 	stw r3, 328(r1)
 	stw r3, 332(r1)
 	stw r3, 336(r1)
-_ab8a815a3d735ad3_LBB54_14:
+_ab8a815a3d735ad3_LBB56_14:
 	slwi r10, r3, 4
 	add r9, r10, r4
 	lfsux f0, r10, r6
@@ -7132,7 +7398,7 @@ _ab8a815a3d735ad3_LBB54_14:
 	lfs f3, 12(r10)
 	mr	r10, r5
 	mtctr r7
-_ab8a815a3d735ad3_LBB54_15:
+_ab8a815a3d735ad3_LBB56_15:
 	lfsu f4, 4(r10)
 	lfs f5, 16(r10)
 	lfs f6, 32(r10)
@@ -7142,22 +7408,22 @@ _ab8a815a3d735ad3_LBB54_15:
 	fmadds f4, f2, f6, f4
 	fmadds f4, f3, f7, f4
 	stfsu f4, 4(r9)
-	bdnz _ab8a815a3d735ad3_LBB54_15
+	bdnz _ab8a815a3d735ad3_LBB56_15
 	addi r3, r3, 1
 	cmplwi	r3, 4
 	addi r8, r8, 16
-	bne	cr0, _ab8a815a3d735ad3_LBB54_14
+	bne	cr0, _ab8a815a3d735ad3_LBB56_14
 	lis r3, _ab8a815a3d735ad3_ZL17s_cloudLayerCount@ha
 	lbz r3, _ab8a815a3d735ad3_ZL17s_cloudLayerCount@l(r3)
 	cmplwi	r3, 1
-	bne	cr0, _ab8a815a3d735ad3_LBB54_62
+	bne	cr0, _ab8a815a3d735ad3_LBB56_62
 	addi r3, r1, 84
 	lis r4, gVRSharedMemory@ha
-	lis r5, _ab8a815a3d735ad3_LCPI54_0@ha
+	lis r5, _ab8a815a3d735ad3_LCPI56_0@ha
 	stw r3, 20(r1)
 	lis r3, s_cloudLayers@ha
 	addi r17, r4, gVRSharedMemory@l
-	lfs f30, _ab8a815a3d735ad3_LCPI54_0@l(r5)
+	lfs f30, _ab8a815a3d735ad3_LCPI56_0@l(r5)
 	addi r18, r3, s_cloudLayers@l
 	addi r3, r17, 60
 	stw r3, 16(r1)
@@ -7174,21 +7440,21 @@ _ab8a815a3d735ad3_LBB54_15:
 	addi r3, r17, 72
 	addi r25, r17, 184
 	stw r3, 8(r1)
-_ab8a815a3d735ad3_LBB54_19:
+_ab8a815a3d735ad3_LBB56_19:
 	mulli r3, r19, 200
 	add r14, r18, r3
 	lwz r3, 4(r14)
 	li r4, 1
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB54_60
+	beq	cr0, _ab8a815a3d735ad3_LBB56_60
 	lwz r3, 0(r14)
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB54_60
+	beq	cr0, _ab8a815a3d735ad3_LBB56_60
 	addi r4, r14, 132
 	addi r5, r14, 68
 	li r6, 0
 	mr	r7, r23
-_ab8a815a3d735ad3_LBB54_22:
+_ab8a815a3d735ad3_LBB56_22:
 	slwi r9, r6, 4
 	add r8, r9, r23
 	lfsux f0, r9, r22
@@ -7198,7 +7464,7 @@ _ab8a815a3d735ad3_LBB54_22:
 	lfs f3, 12(r9)
 	mr	r9, r5
 	mtctr r21
-_ab8a815a3d735ad3_LBB54_23:
+_ab8a815a3d735ad3_LBB56_23:
 	lfsu f4, 4(r9)
 	lfs f5, 16(r9)
 	lfs f6, 32(r9)
@@ -7208,49 +7474,49 @@ _ab8a815a3d735ad3_LBB54_23:
 	fmadds f4, f2, f6, f4
 	fmadds f4, f3, f7, f4
 	stfsu f4, 4(r8)
-	bdnz _ab8a815a3d735ad3_LBB54_23
+	bdnz _ab8a815a3d735ad3_LBB56_23
 	addi r6, r6, 1
 	cmplwi	r6, 4
 	addi r7, r7, 16
-	bne	cr0, _ab8a815a3d735ad3_LBB54_22
+	bne	cr0, _ab8a815a3d735ad3_LBB56_22
 	mtctr r20
 	lwz r5, 20(r1)
-_ab8a815a3d735ad3_LBB54_26:
+_ab8a815a3d735ad3_LBB56_26:
 	lwzu r6, 4(r4)
 	stwu r6, 4(r5)
-	bdnz _ab8a815a3d735ad3_LBB54_26
+	bdnz _ab8a815a3d735ad3_LBB56_26
 	lwzx r4, r17, r27
 	fcmpu cr0, f31, f30
 	lwz r5, 12(r1)
 	addi r6, r17, 188
 	stw r4, 88(r1)
 	lwz r4, 16(r1)
-	bc 12, lt, _ab8a815a3d735ad3_LBB54_29
+	bc 12, lt, _ab8a815a3d735ad3_LBB56_29
 	ori r4, r5, 0
-	b _ab8a815a3d735ad3_LBB54_29
-_ab8a815a3d735ad3_LBB54_29:
+	b _ab8a815a3d735ad3_LBB56_29
+_ab8a815a3d735ad3_LBB56_29:
 	addi r5, r17, 76
 	lwz r4, 0(r4)
 	stw r4, 96(r1)
 	lwz r4, 8(r1)
-	bc 12, lt, _ab8a815a3d735ad3_LBB54_31
+	bc 12, lt, _ab8a815a3d735ad3_LBB56_31
 	ori r4, r25, 0
-	b _ab8a815a3d735ad3_LBB54_31
-_ab8a815a3d735ad3_LBB54_31:
+	b _ab8a815a3d735ad3_LBB56_31
+_ab8a815a3d735ad3_LBB56_31:
 	lwz r4, 0(r4)
 	stw r4, 108(r1)
-	bc 12, lt, _ab8a815a3d735ad3_LBB54_33
+	bc 12, lt, _ab8a815a3d735ad3_LBB56_33
 	ori r4, r6, 0
-	b _ab8a815a3d735ad3_LBB54_34
-_ab8a815a3d735ad3_LBB54_33:
+	b _ab8a815a3d735ad3_LBB56_34
+_ab8a815a3d735ad3_LBB56_33:
 	addi r4, r5, 0
-_ab8a815a3d735ad3_LBB54_34:
+_ab8a815a3d735ad3_LBB56_34:
 	lwz r5, 0(r4)
 	addi r4, r1, 24
 	mr	r6, r4
 	stw r5, 112(r1)
 	li r5, 0
-_ab8a815a3d735ad3_LBB54_35:
+_ab8a815a3d735ad3_LBB56_35:
 	slwi r8, r5, 4
 	addi r30, r1, 88
 	add r7, r8, r4
@@ -7261,7 +7527,7 @@ _ab8a815a3d735ad3_LBB54_35:
 	lfs f3, 12(r8)
 	mr	r8, r24
 	mtctr r21
-_ab8a815a3d735ad3_LBB54_36:
+_ab8a815a3d735ad3_LBB56_36:
 	lfsu f4, 4(r8)
 	lfs f5, 16(r8)
 	lfs f6, 32(r8)
@@ -7271,11 +7537,11 @@ _ab8a815a3d735ad3_LBB54_36:
 	fmadds f4, f2, f6, f4
 	fmadds f4, f3, f7, f4
 	stfsu f4, 4(r7)
-	bdnz _ab8a815a3d735ad3_LBB54_36
+	bdnz _ab8a815a3d735ad3_LBB56_36
 	addi r5, r5, 1
 	cmplwi	r5, 4
 	addi r6, r6, 16
-	bne	cr0, _ab8a815a3d735ad3_LBB54_35
+	bne	cr0, _ab8a815a3d735ad3_LBB56_35
 	lwz r4, 0(r3)
 	lwz r5, 4(r3)
 	lwz r4, 0(r4)
@@ -7288,24 +7554,24 @@ _ab8a815a3d735ad3_LBB54_36:
 	bctrl
 	slwi r3, r3, 2
 	cmplwi	r3, 17
-	bge cr0, _ab8a815a3d735ad3_LBB54_40
+	bge cr0, _ab8a815a3d735ad3_LBB56_40
 	addi r4, r1, 24
 	mr	r3, r29
 	li r5, 16
 	li r6, 1
 	bl _ab8a815a3d735ad3_ZL8writeRunjPKjjb
-	b _ab8a815a3d735ad3_LBB54_45
-_ab8a815a3d735ad3_LBB54_40:
+	b _ab8a815a3d735ad3_LBB56_45
+_ab8a815a3d735ad3_LBB56_40:
 	cmplwi	r3, 16
 	li r31, 4
-	bc 12, gt, _ab8a815a3d735ad3_LBB54_42
+	bc 12, gt, _ab8a815a3d735ad3_LBB56_42
 	ori r26, r20, 0
-	b _ab8a815a3d735ad3_LBB54_43
-_ab8a815a3d735ad3_LBB54_42:
+	b _ab8a815a3d735ad3_LBB56_43
+_ab8a815a3d735ad3_LBB56_42:
 	addi r26, r3, 0
-_ab8a815a3d735ad3_LBB54_43:
+_ab8a815a3d735ad3_LBB56_43:
 	addi r28, r1, 24
-_ab8a815a3d735ad3_LBB54_44:
+_ab8a815a3d735ad3_LBB56_44:
 	mr	r3, r29
 	mr	r4, r28
 	li r5, 4
@@ -7315,8 +7581,8 @@ _ab8a815a3d735ad3_LBB54_44:
 	cmplwi	r31, 0
 	addi r28, r28, 16
 	add r29, r29, r26
-	bc 12, gt, _ab8a815a3d735ad3_LBB54_44
-_ab8a815a3d735ad3_LBB54_45:
+	bc 12, gt, _ab8a815a3d735ad3_LBB56_44
+_ab8a815a3d735ad3_LBB56_45:
 	lwz r3, 0(r14)
 	lwz r4, 0(r3)
 	lwz r5, 4(r3)
@@ -7330,24 +7596,24 @@ _ab8a815a3d735ad3_LBB54_45:
 	bctrl
 	slwi r3, r3, 2
 	cmplwi	r3, 17
-	bge cr0, _ab8a815a3d735ad3_LBB54_47
+	bge cr0, _ab8a815a3d735ad3_LBB56_47
 	addi r4, r1, 152
 	mr	r3, r29
 	li r5, 16
 	li r6, 1
 	bl _ab8a815a3d735ad3_ZL8writeRunjPKjjb
-	b _ab8a815a3d735ad3_LBB54_52
-_ab8a815a3d735ad3_LBB54_47:
+	b _ab8a815a3d735ad3_LBB56_52
+_ab8a815a3d735ad3_LBB56_47:
 	cmplwi	r3, 16
 	li r31, 4
-	bc 12, gt, _ab8a815a3d735ad3_LBB54_49
+	bc 12, gt, _ab8a815a3d735ad3_LBB56_49
 	ori r26, r20, 0
-	b _ab8a815a3d735ad3_LBB54_50
-_ab8a815a3d735ad3_LBB54_49:
+	b _ab8a815a3d735ad3_LBB56_50
+_ab8a815a3d735ad3_LBB56_49:
 	addi r26, r3, 0
-_ab8a815a3d735ad3_LBB54_50:
+_ab8a815a3d735ad3_LBB56_50:
 	addi r28, r1, 152
-_ab8a815a3d735ad3_LBB54_51:
+_ab8a815a3d735ad3_LBB56_51:
 	mr	r3, r29
 	mr	r4, r28
 	li r5, 4
@@ -7357,8 +7623,8 @@ _ab8a815a3d735ad3_LBB54_51:
 	cmplwi	r31, 0
 	addi r28, r28, 16
 	add r29, r29, r26
-	bc 12, gt, _ab8a815a3d735ad3_LBB54_51
-_ab8a815a3d735ad3_LBB54_52:
+	bc 12, gt, _ab8a815a3d735ad3_LBB56_51
+_ab8a815a3d735ad3_LBB56_52:
 	lwz r3, 0(r14)
 	lwz r4, 0(r3)
 	lwz r5, 4(r3)
@@ -7372,23 +7638,23 @@ _ab8a815a3d735ad3_LBB54_52:
 	bctrl
 	slwi r3, r3, 2
 	cmplwi	r3, 17
-	bge cr0, _ab8a815a3d735ad3_LBB54_54
+	bge cr0, _ab8a815a3d735ad3_LBB56_54
 	addi r4, r1, 88
 	mr	r3, r29
 	li r5, 16
 	li r6, 1
 	bl _ab8a815a3d735ad3_ZL8writeRunjPKjjb
-	b _ab8a815a3d735ad3_LBB54_59
-_ab8a815a3d735ad3_LBB54_54:
+	b _ab8a815a3d735ad3_LBB56_59
+_ab8a815a3d735ad3_LBB56_54:
 	cmplwi	r3, 16
-	bc 12, gt, _ab8a815a3d735ad3_LBB54_56
+	bc 12, gt, _ab8a815a3d735ad3_LBB56_56
 	ori r28, r20, 0
-	b _ab8a815a3d735ad3_LBB54_57
-_ab8a815a3d735ad3_LBB54_56:
+	b _ab8a815a3d735ad3_LBB56_57
+_ab8a815a3d735ad3_LBB56_56:
 	addi r28, r3, 0
-_ab8a815a3d735ad3_LBB54_57:
+_ab8a815a3d735ad3_LBB56_57:
 	li r26, 4
-_ab8a815a3d735ad3_LBB54_58:
+_ab8a815a3d735ad3_LBB56_58:
 	mr	r3, r29
 	mr	r4, r30
 	li r5, 4
@@ -7398,19 +7664,19 @@ _ab8a815a3d735ad3_LBB54_58:
 	cmplwi	r26, 0
 	addi r30, r30, 16
 	add r29, r29, r28
-	bc 12, gt, _ab8a815a3d735ad3_LBB54_58
-_ab8a815a3d735ad3_LBB54_59:
+	bc 12, gt, _ab8a815a3d735ad3_LBB56_58
+_ab8a815a3d735ad3_LBB56_59:
 	lis r3, _ab8a815a3d735ad3_ZL17s_cloudLayerCount@ha
 	lbz r4, _ab8a815a3d735ad3_ZL17s_cloudLayerCount@l(r3)
-_ab8a815a3d735ad3_LBB54_60:
+_ab8a815a3d735ad3_LBB56_60:
 	cmplwi	r4, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB54_62
+	beq	cr0, _ab8a815a3d735ad3_LBB56_62
 	cmplwi	r19, 2
 	addi r19, r19, 1
 	addi r16, r16, 200
 	addi r15, r15, 200
-	blt	cr0, _ab8a815a3d735ad3_LBB54_19
-_ab8a815a3d735ad3_LBB54_62:
+	blt	cr0, _ab8a815a3d735ad3_LBB56_19
+_ab8a815a3d735ad3_LBB56_62:
 	lfd f31, 536(r1)
 	lfd f30, 528(r1)
 	lwz r31, 524(r1)
@@ -7435,20 +7701,20 @@ _ab8a815a3d735ad3_LBB54_62:
 	addi r1, r1, 544
 	mtlr r0
 	blr
-_ab8a815a3d735ad3_Lfunc_end54:
+_ab8a815a3d735ad3_Lfunc_end56:
 
 	.align 4
-_ab8a815a3d735ad3_LCPI55_0:
+_ab8a815a3d735ad3_LCPI57_0:
 	.int	0x00000000
-_ab8a815a3d735ad3_LCPI55_1:
+_ab8a815a3d735ad3_LCPI57_1:
 	.int	0x34000000
-_ab8a815a3d735ad3_LCPI55_2:
+_ab8a815a3d735ad3_LCPI57_2:
 	.int	0xb4000000
-_ab8a815a3d735ad3_LCPI55_3:
+_ab8a815a3d735ad3_LCPI57_3:
 	.int	0x3f800000
 	.align 4
 hook_recalcGpuView:
-_ab8a815a3d735ad3_Lfunc_begin55:
+_ab8a815a3d735ad3_Lfunc_begin57:
 	mflr r0
 	stwu r1, -432(r1)
 	stw r0, 436(r1)
@@ -7477,34 +7743,34 @@ _ab8a815a3d735ad3_Lfunc_begin55:
 	stfd f29, 408(r1)
 	stfd f30, 416(r1)
 	stfd f31, 424(r1)
-	beq	cr0, _ab8a815a3d735ad3_LBB55_77
+	beq	cr0, _ab8a815a3d735ad3_LBB57_77
 	lwz r23, 8(r3)
 	mr	r27, r3
 	cmplwi	r23, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB55_77
+	beq	cr0, _ab8a815a3d735ad3_LBB57_77
 	lwz r24, 12(r27)
 	cmplwi	r24, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB55_77
+	beq	cr0, _ab8a815a3d735ad3_LBB57_77
 	lwz r3, 520(r27)
 	fmr f31, f1
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB55_7
+	beq	cr0, _ab8a815a3d735ad3_LBB57_7
 	lis r4, gameGetRenderCamera@ha
 	lwz r4, gameGetRenderCamera@l(r4)
 	mtctr r4
 	bctrl
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB55_7
-	lis r4, _ab8a815a3d735ad3_LCPI55_0@ha
+	beq	cr0, _ab8a815a3d735ad3_LBB57_7
+	lis r4, _ab8a815a3d735ad3_LCPI57_0@ha
 	lfs f0, 52(r3)
-	lfs f1, _ab8a815a3d735ad3_LCPI55_0@l(r4)
+	lfs f1, _ab8a815a3d735ad3_LCPI57_0@l(r4)
 	fcmpu cr0, f0, f1
-	beq	cr0, _ab8a815a3d735ad3_LBB55_77
+	beq	cr0, _ab8a815a3d735ad3_LBB57_77
 	lfs f0, 72(r3)
-	lis r3, _ab8a815a3d735ad3_LCPI55_1@ha
-	lfs f1, _ab8a815a3d735ad3_LCPI55_1@l(r3)
-	lis r3, _ab8a815a3d735ad3_LCPI55_2@ha
-	lfs f2, _ab8a815a3d735ad3_LCPI55_2@l(r3)
+	lis r3, _ab8a815a3d735ad3_LCPI57_1@ha
+	lfs f1, _ab8a815a3d735ad3_LCPI57_1@l(r3)
+	lis r3, _ab8a815a3d735ad3_LCPI57_2@ha
+	lfs f2, _ab8a815a3d735ad3_LCPI57_2@l(r3)
 	fcmpu cr7, f0, f1
 	.int 0x7C600026 ; mfcr r3
 	fcmpu cr0, f0, f2
@@ -7514,25 +7780,25 @@ _ab8a815a3d735ad3_Lfunc_begin55:
 	rlwinm r4, r4, 30, 31, 31
 	and r3, r3, r4
 	cmplwi	r3, 0
-	bne	cr0, _ab8a815a3d735ad3_LBB55_77
-_ab8a815a3d735ad3_LBB55_7:
+	bne	cr0, _ab8a815a3d735ad3_LBB57_77
+_ab8a815a3d735ad3_LBB57_7:
 	lis r3, gVRSharedMemory@ha
 	lwz r3, gVRSharedMemory@l(r3)
 	cmplwi	r3, 1
-	bne	cr0, _ab8a815a3d735ad3_LBB55_77
-	lis r3, _ab8a815a3d735ad3_LCPI55_0@ha
-	lfs f0, _ab8a815a3d735ad3_LCPI55_0@l(r3)
+	bne	cr0, _ab8a815a3d735ad3_LBB57_77
+	lis r3, _ab8a815a3d735ad3_LCPI57_0@ha
+	lfs f0, _ab8a815a3d735ad3_LCPI57_0@l(r3)
 	lis r6, gVRSharedMemory@ha
 	li r9, 72
 	li r30, 184
 	fcmpu cr0, f31, f0
 	addi r6, r6, gVRSharedMemory@l
-	bc 12, lt, _ab8a815a3d735ad3_LBB55_10
+	bc 12, lt, _ab8a815a3d735ad3_LBB57_10
 	ori r22, r30, 0
-	b _ab8a815a3d735ad3_LBB55_11
-_ab8a815a3d735ad3_LBB55_10:
+	b _ab8a815a3d735ad3_LBB57_11
+_ab8a815a3d735ad3_LBB57_10:
 	addi r22, r9, 0
-_ab8a815a3d735ad3_LBB55_11:
+_ab8a815a3d735ad3_LBB57_11:
 	li r4, 4
 	lfsx f1, r6, r22
 	li r5, 116
@@ -7549,7 +7815,7 @@ _ab8a815a3d735ad3_LBB55_11:
 	addi r18, r6, 236
 	addi r17, r6, 256
 	fcmpu cr1, f1, f0
-	bc 12, lt, _ab8a815a3d735ad3_LBB55_13
+	bc 12, lt, _ab8a815a3d735ad3_LBB57_13
 	ori r26, r5, 0
 	ori r30, r10, 0
 	ori r21, r8, 0
@@ -7557,8 +7823,8 @@ _ab8a815a3d735ad3_LBB55_11:
 	ori r4, r9, 0
 	ori r5, r19, 0
 	ori r3, r17, 0
-	b _ab8a815a3d735ad3_LBB55_14
-_ab8a815a3d735ad3_LBB55_13:
+	b _ab8a815a3d735ad3_LBB57_14
+_ab8a815a3d735ad3_LBB57_13:
 	addi r26, r4, 0
 	addi r30, r3, 0
 	addi r21, r7, 0
@@ -7566,41 +7832,41 @@ _ab8a815a3d735ad3_LBB55_13:
 	addi r4, r28, 0
 	addi r5, r20, 0
 	addi r3, r18, 0
-_ab8a815a3d735ad3_LBB55_14:
-	bne	cr1, _ab8a815a3d735ad3_LBB55_20
+_ab8a815a3d735ad3_LBB57_14:
+	bne	cr1, _ab8a815a3d735ad3_LBB57_20
 	addi r7, r6, 244
 	addi r8, r6, 264
 	fcmpu cr0, f31, f0
-	bc 12, lt, _ab8a815a3d735ad3_LBB55_17
+	bc 12, lt, _ab8a815a3d735ad3_LBB57_17
 	ori r7, r8, 0
-	b _ab8a815a3d735ad3_LBB55_17
-_ab8a815a3d735ad3_LBB55_17:
+	b _ab8a815a3d735ad3_LBB57_17
+_ab8a815a3d735ad3_LBB57_17:
 	addi r8, r6, 240
 	addi r6, r6, 260
-	bc 12, lt, _ab8a815a3d735ad3_LBB55_18
-	b _ab8a815a3d735ad3_LBB55_19
-_ab8a815a3d735ad3_LBB55_18:
+	bc 12, lt, _ab8a815a3d735ad3_LBB57_18
+	b _ab8a815a3d735ad3_LBB57_19
+_ab8a815a3d735ad3_LBB57_18:
 	addi r6, r8, 0
-_ab8a815a3d735ad3_LBB55_19:
+_ab8a815a3d735ad3_LBB57_19:
 	lfs f29, 0(r7)
-	b _ab8a815a3d735ad3_LBB55_23
-_ab8a815a3d735ad3_LBB55_20:
-	lis r7, _ab8a815a3d735ad3_LCPI55_3@ha
-	lfs f2, _ab8a815a3d735ad3_LCPI55_3@l(r7)
+	b _ab8a815a3d735ad3_LBB57_23
+_ab8a815a3d735ad3_LBB57_20:
+	lis r7, _ab8a815a3d735ad3_LCPI57_3@ha
+	lfs f2, _ab8a815a3d735ad3_LCPI57_3@l(r7)
 	fcmpu cr0, f31, f0
 	fdivs f29, f2, f1
 	lfsx f2, r6, r21
 	fcmpu cr1, f2, f0
-	bne	cr1, _ab8a815a3d735ad3_LBB55_58
+	bne	cr1, _ab8a815a3d735ad3_LBB57_58
 	addi r7, r6, 240
 	addi r6, r6, 260
-	bc 12, lt, _ab8a815a3d735ad3_LBB55_22
-	b _ab8a815a3d735ad3_LBB55_23
-_ab8a815a3d735ad3_LBB55_22:
+	bc 12, lt, _ab8a815a3d735ad3_LBB57_22
+	b _ab8a815a3d735ad3_LBB57_23
+_ab8a815a3d735ad3_LBB57_22:
 	addi r6, r7, 0
-_ab8a815a3d735ad3_LBB55_23:
+_ab8a815a3d735ad3_LBB57_23:
 	lfs f28, 0(r6)
-_ab8a815a3d735ad3_LBB55_24:
+_ab8a815a3d735ad3_LBB57_24:
 	lfs f27, 0(r4)
 	mr	r4, r30
 	lfs f30, 0(r3)
@@ -7618,8 +7884,8 @@ _ab8a815a3d735ad3_LBB55_24:
 	mtctr r3
 	mr	r3, r30
 	bctrl
-	lis r4, _ab8a815a3d735ad3_LCPI55_0@ha
-	lfs f1, _ab8a815a3d735ad3_LCPI55_0@l(r4)
+	lis r4, _ab8a815a3d735ad3_LCPI57_0@ha
+	lfs f1, _ab8a815a3d735ad3_LCPI57_0@l(r4)
 	lis r3, gVRSharedMemory@ha
 	addi r4, r3, gVRSharedMemory@l
 	addi r3, r4, 20
@@ -7631,30 +7897,30 @@ _ab8a815a3d735ad3_LBB55_24:
 	addi r9, r4, 120
 	addi r10, r4, 24
 	addi r11, r4, 136
-	bc 12, lt, _ab8a815a3d735ad3_LBB55_26
+	bc 12, lt, _ab8a815a3d735ad3_LBB57_26
 	ori r3, r5, 0
-	b _ab8a815a3d735ad3_LBB55_26
-_ab8a815a3d735ad3_LBB55_26:
+	b _ab8a815a3d735ad3_LBB57_26
+_ab8a815a3d735ad3_LBB57_26:
 	addi r5, r4, 28
 	lfs f1, 0(r3)
 	addi r3, r4, 140
-	bc 12, lt, _ab8a815a3d735ad3_LBB55_28
+	bc 12, lt, _ab8a815a3d735ad3_LBB57_28
 	ori r6, r7, 0
 	ori r7, r9, 0
 	ori r8, r11, 0
-	b _ab8a815a3d735ad3_LBB55_29
-_ab8a815a3d735ad3_LBB55_28:
+	b _ab8a815a3d735ad3_LBB57_29
+_ab8a815a3d735ad3_LBB57_28:
 	addi r7, r8, 0
 	addi r8, r10, 0
-_ab8a815a3d735ad3_LBB55_29:
+_ab8a815a3d735ad3_LBB57_29:
 	lfsx f0, r4, r26
 	addi r12, r4, 40
 	addi r26, r4, 152
-	bc 12, lt, _ab8a815a3d735ad3_LBB55_30
-	b _ab8a815a3d735ad3_LBB55_31
-_ab8a815a3d735ad3_LBB55_30:
+	bc 12, lt, _ab8a815a3d735ad3_LBB57_30
+	b _ab8a815a3d735ad3_LBB57_31
+_ab8a815a3d735ad3_LBB57_30:
 	addi r3, r5, 0
-_ab8a815a3d735ad3_LBB55_31:
+_ab8a815a3d735ad3_LBB57_31:
 	lfs f2, 0(r6)
 	addi r5, r4, 44
 	lfs f3, 0(r7)
@@ -7662,15 +7928,15 @@ _ab8a815a3d735ad3_LBB55_31:
 	lfs f4, 0(r8)
 	addi r7, r4, 16
 	addi r8, r4, 128
-	bc 12, lt, _ab8a815a3d735ad3_LBB55_33
+	bc 12, lt, _ab8a815a3d735ad3_LBB57_33
 	ori r9, r26, 0
 	ori r5, r6, 0
 	ori r6, r8, 0
-	b _ab8a815a3d735ad3_LBB55_34
-_ab8a815a3d735ad3_LBB55_33:
+	b _ab8a815a3d735ad3_LBB57_34
+_ab8a815a3d735ad3_LBB57_33:
 	addi r9, r12, 0
 	addi r6, r7, 0
-_ab8a815a3d735ad3_LBB55_34:
+_ab8a815a3d735ad3_LBB57_34:
 	addi r20, r4, 12
 	addi r19, r4, 124
 	lfs f5, 0(r9)
@@ -7681,22 +7947,22 @@ _ab8a815a3d735ad3_LBB55_34:
 	addi r5, r4, 48
 	lfs f9, 0(r6)
 	addi r6, r4, 160
-	bc 12, lt, _ab8a815a3d735ad3_LBB55_36
+	bc 12, lt, _ab8a815a3d735ad3_LBB57_36
 	ori r10, r19, 0
 	ori r7, r3, 0
 	ori r5, r6, 0
-	b _ab8a815a3d735ad3_LBB55_37
-_ab8a815a3d735ad3_LBB55_36:
+	b _ab8a815a3d735ad3_LBB57_37
+_ab8a815a3d735ad3_LBB57_36:
 	addi r10, r20, 0
 	addi r7, r9, 0
-_ab8a815a3d735ad3_LBB55_37:
+_ab8a815a3d735ad3_LBB57_37:
 	addi r3, r29, -16
 	lfs f6, 0(r10)
 	addi r4, r1, -4
 	lfs f10, 0(r7)
 	lfs f11, 0(r5)
 	li r5, 4
-_ab8a815a3d735ad3_LBB55_38:
+_ab8a815a3d735ad3_LBB57_38:
 	lfsu f12, 16(r3)
 	addi r5, r5, -1
 	cmplwi	r5, 0
@@ -7720,9 +7986,9 @@ _ab8a815a3d735ad3_LBB55_38:
 	stfs f23, 4(r4)
 	stfs f24, 8(r4)
 	stfs f12, 12(r4)
-	bc 12, gt, _ab8a815a3d735ad3_LBB55_38
-	lis r3, _ab8a815a3d735ad3_LCPI55_0@ha
-	lfs f0, _ab8a815a3d735ad3_LCPI55_0@l(r3)
+	bc 12, gt, _ab8a815a3d735ad3_LBB57_38
+	lis r3, _ab8a815a3d735ad3_LCPI57_0@ha
+	lfs f0, _ab8a815a3d735ad3_LCPI57_0@l(r3)
 	addi r27, r27, 4
 	addi r26, r1, 76
 	addi r5, r1, 12
@@ -7739,7 +8005,7 @@ _ab8a815a3d735ad3_LBB55_38:
 	fmr f3, f30
 	fmr f4, f28
 	fmr f5, f29
-	bl _ab8a815a3d735ad3_ZL13writeAllSlotsjPKfS0_S0_S0_fffff_69
+	bl _ab8a815a3d735ad3_ZL13writeAllSlotsjPKfS0_S0_S0_fffff_74
 	lis r3, _ab8a815a3d735ad3_ZL19s_previousViewSlots@ha
 	mulli r20, r20, 228
 	addi r3, r3, _ab8a815a3d735ad3_ZL19s_previousViewSlots@l
@@ -7753,63 +8019,63 @@ _ab8a815a3d735ad3_LBB55_38:
 	lis r3, 4167
 	lwz r3, -3032(r3)
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB55_77
+	beq	cr0, _ab8a815a3d735ad3_LBB57_77
 	lwz r4, 2796(r3)
 	cmplwi	r4, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB55_77
+	beq	cr0, _ab8a815a3d735ad3_LBB57_77
 	cmplwi	r23, 23
-	blt	cr0, _ab8a815a3d735ad3_LBB55_77
+	blt	cr0, _ab8a815a3d735ad3_LBB57_77
 	lwz r3, 2800(r3)
 	cmplwi	r3, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB55_77
+	beq	cr0, _ab8a815a3d735ad3_LBB57_77
 	lis r3, gVRSharedMemory@ha
 	addi r3, r3, gVRSharedMemory@l
 	lwz r3, 288(r3)
 	cmplwi	r3, 1
-	bne	cr0, _ab8a815a3d735ad3_LBB55_77
+	bne	cr0, _ab8a815a3d735ad3_LBB57_77
 	lwz r3, 0(r25)
 	cmplwi	r3, 23
-	blt	cr0, _ab8a815a3d735ad3_LBB55_77
-	lis r3, _ab8a815a3d735ad3_LCPI55_0@ha
+	blt	cr0, _ab8a815a3d735ad3_LBB57_77
+	lis r3, _ab8a815a3d735ad3_LCPI57_0@ha
 	lfs f29, 17832(r24)
-	lfs f0, _ab8a815a3d735ad3_LCPI55_0@l(r3)
+	lfs f0, _ab8a815a3d735ad3_LCPI57_0@l(r3)
 	fcmpu cr0, f29, f0
-	ble cr0, _ab8a815a3d735ad3_LBB55_77
+	ble cr0, _ab8a815a3d735ad3_LBB57_77
 	lfs f28, 17836(r24)
 	fcmpu cr0, f28, f29
-	ble cr0, _ab8a815a3d735ad3_LBB55_77
+	ble cr0, _ab8a815a3d735ad3_LBB57_77
 	addi r4, r24, 17512
 	addi r3, r1, 232
 	li r5, 16
 	addi r4, r4, 188
 	mtctr r5
-_ab8a815a3d735ad3_LBB55_48:
+_ab8a815a3d735ad3_LBB57_48:
 	lwzu r5, 4(r4)
 	stwu r5, 4(r3)
-	bdnz _ab8a815a3d735ad3_LBB55_48
-	lis r3, _ab8a815a3d735ad3_LCPI55_0@ha
+	bdnz _ab8a815a3d735ad3_LBB57_48
+	lis r3, _ab8a815a3d735ad3_LCPI57_0@ha
 	lis r4, gVRSharedMemory@ha
-	lfs f0, _ab8a815a3d735ad3_LCPI55_0@l(r3)
+	lfs f0, _ab8a815a3d735ad3_LCPI57_0@l(r3)
 	addi r3, r4, gVRSharedMemory@l
 	lfsx f1, r3, r21
 	addi r4, r3, 172
 	addi r5, r3, 60
 	fcmpu cr0, f31, f0
 	stfs f1, 236(r1)
-	bc 12, lt, _ab8a815a3d735ad3_LBB55_50
-	b _ab8a815a3d735ad3_LBB55_51
-_ab8a815a3d735ad3_LBB55_50:
+	bc 12, lt, _ab8a815a3d735ad3_LBB57_50
+	b _ab8a815a3d735ad3_LBB57_51
+_ab8a815a3d735ad3_LBB57_50:
 	addi r4, r5, 0
-_ab8a815a3d735ad3_LBB55_51:
+_ab8a815a3d735ad3_LBB57_51:
 	addi r6, r3, 188
 	lfsx f2, r3, r22
 	addi r7, r3, 76
 	lwz r4, 0(r4)
-	bc 12, lt, _ab8a815a3d735ad3_LBB55_52
-	b _ab8a815a3d735ad3_LBB55_53
-_ab8a815a3d735ad3_LBB55_52:
+	bc 12, lt, _ab8a815a3d735ad3_LBB57_52
+	b _ab8a815a3d735ad3_LBB57_53
+_ab8a815a3d735ad3_LBB57_52:
 	addi r6, r7, 0
-_ab8a815a3d735ad3_LBB55_53:
+_ab8a815a3d735ad3_LBB57_53:
 	li r5, 292
 	stfs f2, 256(r1)
 	li r7, 340
@@ -7818,38 +8084,38 @@ _ab8a815a3d735ad3_LBB55_53:
 	lwz r6, 0(r6)
 	addi r3, r3, 340
 	fcmpu cr1, f2, f0
-	bc 12, lt, _ab8a815a3d735ad3_LBB55_55
+	bc 12, lt, _ab8a815a3d735ad3_LBB57_55
 	ori r29, r7, 0
 	ori r30, r3, 0
-	b _ab8a815a3d735ad3_LBB55_56
-_ab8a815a3d735ad3_LBB55_55:
+	b _ab8a815a3d735ad3_LBB57_56
+_ab8a815a3d735ad3_LBB57_55:
 	addi r29, r5, 0
 	addi r30, r4, 0
-_ab8a815a3d735ad3_LBB55_56:
+_ab8a815a3d735ad3_LBB57_56:
 	stw r6, 260(r1)
-	bne	cr1, _ab8a815a3d735ad3_LBB55_59
+	bne	cr1, _ab8a815a3d735ad3_LBB57_59
 	lfs f27, 17852(r24)
-	b _ab8a815a3d735ad3_LBB55_60
-_ab8a815a3d735ad3_LBB55_58:
+	b _ab8a815a3d735ad3_LBB57_60
+_ab8a815a3d735ad3_LBB57_58:
 	fdivs f28, f1, f2
-	b _ab8a815a3d735ad3_LBB55_24
-_ab8a815a3d735ad3_LBB55_59:
-	lis r3, _ab8a815a3d735ad3_LCPI55_3@ha
-	lfs f3, _ab8a815a3d735ad3_LCPI55_3@l(r3)
+	b _ab8a815a3d735ad3_LBB57_24
+_ab8a815a3d735ad3_LBB57_59:
+	lis r3, _ab8a815a3d735ad3_LCPI57_3@ha
+	lfs f3, _ab8a815a3d735ad3_LCPI57_3@l(r3)
 	fcmpu cr0, f1, f0
 	fdivs f27, f3, f2
-	bne	cr0, _ab8a815a3d735ad3_LBB55_78
-_ab8a815a3d735ad3_LBB55_60:
+	bne	cr0, _ab8a815a3d735ad3_LBB57_78
+_ab8a815a3d735ad3_LBB57_60:
 	lfs f26, 17844(r24)
-_ab8a815a3d735ad3_LBB55_61:
+_ab8a815a3d735ad3_LBB57_61:
 	lis r3, gameMTXInverse@ha
 	lwz r3, gameMTXInverse@l(r3)
 	addi r4, r1, 188
 	mtctr r3
 	mr	r3, r30
 	bctrl
-	lis r4, _ab8a815a3d735ad3_LCPI55_0@ha
-	lfs f1, _ab8a815a3d735ad3_LCPI55_0@l(r4)
+	lis r4, _ab8a815a3d735ad3_LCPI57_0@ha
+	lfs f1, _ab8a815a3d735ad3_LCPI57_0@l(r4)
 	lis r3, gVRSharedMemory@ha
 	addi r4, r3, gVRSharedMemory@l
 	addi r3, r4, 308
@@ -7861,30 +8127,30 @@ _ab8a815a3d735ad3_LBB55_61:
 	addi r9, r4, 344
 	addi r10, r4, 312
 	addi r11, r4, 360
-	bc 12, lt, _ab8a815a3d735ad3_LBB55_63
+	bc 12, lt, _ab8a815a3d735ad3_LBB57_63
 	ori r3, r5, 0
-	b _ab8a815a3d735ad3_LBB55_63
-_ab8a815a3d735ad3_LBB55_63:
+	b _ab8a815a3d735ad3_LBB57_63
+_ab8a815a3d735ad3_LBB57_63:
 	addi r5, r4, 316
 	lfs f1, 0(r3)
 	addi r3, r4, 364
-	bc 12, lt, _ab8a815a3d735ad3_LBB55_65
+	bc 12, lt, _ab8a815a3d735ad3_LBB57_65
 	ori r6, r7, 0
 	ori r7, r9, 0
 	ori r8, r11, 0
-	b _ab8a815a3d735ad3_LBB55_66
-_ab8a815a3d735ad3_LBB55_65:
+	b _ab8a815a3d735ad3_LBB57_66
+_ab8a815a3d735ad3_LBB57_65:
 	addi r7, r8, 0
 	addi r8, r10, 0
-_ab8a815a3d735ad3_LBB55_66:
+_ab8a815a3d735ad3_LBB57_66:
 	lfsx f0, r4, r29
 	addi r12, r4, 328
 	addi r29, r4, 376
-	bc 12, lt, _ab8a815a3d735ad3_LBB55_67
-	b _ab8a815a3d735ad3_LBB55_68
-_ab8a815a3d735ad3_LBB55_67:
+	bc 12, lt, _ab8a815a3d735ad3_LBB57_67
+	b _ab8a815a3d735ad3_LBB57_68
+_ab8a815a3d735ad3_LBB57_67:
 	addi r3, r5, 0
-_ab8a815a3d735ad3_LBB55_68:
+_ab8a815a3d735ad3_LBB57_68:
 	lfs f2, 0(r6)
 	addi r5, r4, 332
 	lfs f3, 0(r7)
@@ -7892,15 +8158,15 @@ _ab8a815a3d735ad3_LBB55_68:
 	lfs f4, 0(r8)
 	addi r7, r4, 304
 	addi r8, r4, 352
-	bc 12, lt, _ab8a815a3d735ad3_LBB55_70
+	bc 12, lt, _ab8a815a3d735ad3_LBB57_70
 	ori r9, r29, 0
 	ori r5, r6, 0
 	ori r6, r8, 0
-	b _ab8a815a3d735ad3_LBB55_71
-_ab8a815a3d735ad3_LBB55_70:
+	b _ab8a815a3d735ad3_LBB57_71
+_ab8a815a3d735ad3_LBB57_70:
 	addi r9, r12, 0
 	addi r6, r7, 0
-_ab8a815a3d735ad3_LBB55_71:
+_ab8a815a3d735ad3_LBB57_71:
 	addi r28, r4, 300
 	addi r27, r4, 348
 	lfs f5, 0(r9)
@@ -7911,22 +8177,22 @@ _ab8a815a3d735ad3_LBB55_71:
 	addi r5, r4, 336
 	lfs f9, 0(r6)
 	addi r6, r4, 384
-	bc 12, lt, _ab8a815a3d735ad3_LBB55_73
+	bc 12, lt, _ab8a815a3d735ad3_LBB57_73
 	ori r10, r27, 0
 	ori r7, r3, 0
 	ori r5, r6, 0
-	b _ab8a815a3d735ad3_LBB55_74
-_ab8a815a3d735ad3_LBB55_73:
+	b _ab8a815a3d735ad3_LBB57_74
+_ab8a815a3d735ad3_LBB57_73:
 	addi r10, r28, 0
 	addi r7, r9, 0
-_ab8a815a3d735ad3_LBB55_74:
+_ab8a815a3d735ad3_LBB57_74:
 	addi r3, r1, 220
 	lfs f6, 0(r10)
 	addi r4, r1, 108
 	lfs f10, 0(r7)
 	lfs f11, 0(r5)
 	li r5, 4
-_ab8a815a3d735ad3_LBB55_75:
+_ab8a815a3d735ad3_LBB57_75:
 	lfsu f12, 16(r3)
 	addi r5, r5, -1
 	cmplwi	r5, 0
@@ -7950,7 +8216,7 @@ _ab8a815a3d735ad3_LBB55_75:
 	stfs f24, 4(r4)
 	stfs f25, 8(r4)
 	stfs f12, 12(r4)
-	bc 12, gt, _ab8a815a3d735ad3_LBB55_75
+	bc 12, gt, _ab8a815a3d735ad3_LBB57_75
 	lwz r3, 4(r25)
 	addi r28, r1, 124
 	addi r27, r1, 236
@@ -7966,7 +8232,7 @@ _ab8a815a3d735ad3_LBB55_75:
 	fmr f3, f30
 	fmr f4, f26
 	fmr f5, f27
-	bl _ab8a815a3d735ad3_ZL13writeAllSlotsjPKfS0_S0_S0_fffff_69
+	bl _ab8a815a3d735ad3_ZL13writeAllSlotsjPKfS0_S0_S0_fffff_74
 	lis r3, _ab8a815a3d735ad3_ZL29s_previousBackgroundViewSlots@ha
 	addi r3, r3, _ab8a815a3d735ad3_ZL29s_previousBackgroundViewSlots@l
 	add r3, r3, r20
@@ -7976,7 +8242,7 @@ _ab8a815a3d735ad3_LBB55_75:
 	mr	r7, r27
 	mr	r8, r26
 	bl _ab8a815a3d735ad3_ZL22writePreviousViewSlotsP17PreviousViewSlotsjPKfS2_S2_S2_
-_ab8a815a3d735ad3_LBB55_77:
+_ab8a815a3d735ad3_LBB57_77:
 	lfd f31, 424(r1)
 	lfd f30, 416(r1)
 	lfd f29, 408(r1)
@@ -8004,17 +8270,17 @@ _ab8a815a3d735ad3_LBB55_77:
 	addi r1, r1, 432
 	mtlr r0
 	blr
-_ab8a815a3d735ad3_LBB55_78:
+_ab8a815a3d735ad3_LBB57_78:
 	fdivs f26, f2, f1
-	b _ab8a815a3d735ad3_LBB55_61
-_ab8a815a3d735ad3_Lfunc_end55:
+	b _ab8a815a3d735ad3_LBB57_61
+_ab8a815a3d735ad3_Lfunc_end57:
 
 	.align 4
-_ab8a815a3d735ad3_LCPI56_0:
+_ab8a815a3d735ad3_LCPI58_0:
 	.int	0x3f800000
 	.align 4
-_ab8a815a3d735ad3_ZL13writeAllSlotsjPKfS0_S0_S0_fffff_69:
-_ab8a815a3d735ad3_Lfunc_begin56:
+_ab8a815a3d735ad3_ZL13writeAllSlotsjPKfS0_S0_S0_fffff_74:
+_ab8a815a3d735ad3_Lfunc_begin58:
 	mflr r0
 	stwu r1, -160(r1)
 	cmplwi	r3, 0
@@ -8033,7 +8299,7 @@ _ab8a815a3d735ad3_Lfunc_begin56:
 	stfd f29, 136(r1)
 	stfd f30, 144(r1)
 	stfd f31, 152(r1)
-	beq	cr0, _ab8a815a3d735ad3_LBB56_30
+	beq	cr0, _ab8a815a3d735ad3_LBB58_30
 	mr	r30, r3
 	lwz r3, 0(r3)
 	mr	r29, r7
@@ -8057,24 +8323,24 @@ _ab8a815a3d735ad3_Lfunc_begin56:
 	bctrl
 	slwi r3, r3, 2
 	cmplwi	r3, 17
-	bge cr0, _ab8a815a3d735ad3_LBB56_3
+	bge cr0, _ab8a815a3d735ad3_LBB58_3
 	mr	r3, r25
 	mr	r4, r26
 	li r5, 12
 	li r6, 1
 	bl _ab8a815a3d735ad3_ZL8writeRunjPKjjb
-	b _ab8a815a3d735ad3_LBB56_8
-_ab8a815a3d735ad3_LBB56_3:
+	b _ab8a815a3d735ad3_LBB58_8
+_ab8a815a3d735ad3_LBB58_3:
 	cmplwi	r3, 16
 	li r4, 16
-	bc 12, gt, _ab8a815a3d735ad3_LBB56_5
+	bc 12, gt, _ab8a815a3d735ad3_LBB58_5
 	ori r24, r4, 0
-	b _ab8a815a3d735ad3_LBB56_6
-_ab8a815a3d735ad3_LBB56_5:
+	b _ab8a815a3d735ad3_LBB58_6
+_ab8a815a3d735ad3_LBB58_5:
 	addi r24, r3, 0
-_ab8a815a3d735ad3_LBB56_6:
+_ab8a815a3d735ad3_LBB58_6:
 	li r23, 3
-_ab8a815a3d735ad3_LBB56_7:
+_ab8a815a3d735ad3_LBB58_7:
 	mr	r3, r25
 	mr	r4, r26
 	li r5, 4
@@ -8084,8 +8350,8 @@ _ab8a815a3d735ad3_LBB56_7:
 	cmplwi	r23, 0
 	addi r26, r26, 16
 	add r25, r25, r24
-	bc 12, gt, _ab8a815a3d735ad3_LBB56_7
-_ab8a815a3d735ad3_LBB56_8:
+	bc 12, gt, _ab8a815a3d735ad3_LBB58_7
+_ab8a815a3d735ad3_LBB58_8:
 	lwz r3, 0(r30)
 	lwz r7, 40(r30)
 	lwz r3, 0(r3)
@@ -8099,24 +8365,24 @@ _ab8a815a3d735ad3_LBB56_8:
 	bctrl
 	slwi r3, r3, 2
 	cmplwi	r3, 17
-	bge cr0, _ab8a815a3d735ad3_LBB56_10
+	bge cr0, _ab8a815a3d735ad3_LBB58_10
 	mr	r3, r26
 	mr	r4, r27
 	li r5, 16
 	li r6, 1
 	bl _ab8a815a3d735ad3_ZL8writeRunjPKjjb
-	b _ab8a815a3d735ad3_LBB56_15
-_ab8a815a3d735ad3_LBB56_10:
+	b _ab8a815a3d735ad3_LBB58_15
+_ab8a815a3d735ad3_LBB58_10:
 	cmplwi	r3, 16
 	li r4, 16
-	bc 12, gt, _ab8a815a3d735ad3_LBB56_12
+	bc 12, gt, _ab8a815a3d735ad3_LBB58_12
 	ori r25, r4, 0
-	b _ab8a815a3d735ad3_LBB56_13
-_ab8a815a3d735ad3_LBB56_12:
+	b _ab8a815a3d735ad3_LBB58_13
+_ab8a815a3d735ad3_LBB58_12:
 	addi r25, r3, 0
-_ab8a815a3d735ad3_LBB56_13:
+_ab8a815a3d735ad3_LBB58_13:
 	li r24, 4
-_ab8a815a3d735ad3_LBB56_14:
+_ab8a815a3d735ad3_LBB58_14:
 	mr	r3, r26
 	mr	r4, r27
 	li r5, 4
@@ -8126,8 +8392,8 @@ _ab8a815a3d735ad3_LBB56_14:
 	cmplwi	r24, 0
 	addi r27, r27, 16
 	add r26, r26, r25
-	bc 12, gt, _ab8a815a3d735ad3_LBB56_14
-_ab8a815a3d735ad3_LBB56_15:
+	bc 12, gt, _ab8a815a3d735ad3_LBB58_14
+_ab8a815a3d735ad3_LBB58_15:
 	lwz r3, 0(r30)
 	lwz r7, 40(r30)
 	lwz r3, 0(r3)
@@ -8141,24 +8407,24 @@ _ab8a815a3d735ad3_LBB56_15:
 	bctrl
 	slwi r3, r3, 2
 	cmplwi	r3, 17
-	bge cr0, _ab8a815a3d735ad3_LBB56_17
+	bge cr0, _ab8a815a3d735ad3_LBB58_17
 	mr	r3, r27
 	mr	r4, r28
 	li r5, 16
 	li r6, 1
 	bl _ab8a815a3d735ad3_ZL8writeRunjPKjjb
-	b _ab8a815a3d735ad3_LBB56_22
-_ab8a815a3d735ad3_LBB56_17:
+	b _ab8a815a3d735ad3_LBB58_22
+_ab8a815a3d735ad3_LBB58_17:
 	cmplwi	r3, 16
 	li r4, 16
-	bc 12, gt, _ab8a815a3d735ad3_LBB56_19
+	bc 12, gt, _ab8a815a3d735ad3_LBB58_19
 	ori r26, r4, 0
-	b _ab8a815a3d735ad3_LBB56_20
-_ab8a815a3d735ad3_LBB56_19:
+	b _ab8a815a3d735ad3_LBB58_20
+_ab8a815a3d735ad3_LBB58_19:
 	addi r26, r3, 0
-_ab8a815a3d735ad3_LBB56_20:
+_ab8a815a3d735ad3_LBB58_20:
 	li r25, 4
-_ab8a815a3d735ad3_LBB56_21:
+_ab8a815a3d735ad3_LBB58_21:
 	mr	r3, r27
 	mr	r4, r28
 	li r5, 4
@@ -8168,8 +8434,8 @@ _ab8a815a3d735ad3_LBB56_21:
 	cmplwi	r25, 0
 	addi r28, r28, 16
 	add r27, r27, r26
-	bc 12, gt, _ab8a815a3d735ad3_LBB56_21
-_ab8a815a3d735ad3_LBB56_22:
+	bc 12, gt, _ab8a815a3d735ad3_LBB58_21
+_ab8a815a3d735ad3_LBB58_22:
 	lwz r3, 0(r30)
 	lwz r7, 40(r30)
 	lwz r3, 0(r3)
@@ -8183,24 +8449,24 @@ _ab8a815a3d735ad3_LBB56_22:
 	bctrl
 	slwi r3, r3, 2
 	cmplwi	r3, 17
-	bge cr0, _ab8a815a3d735ad3_LBB56_24
+	bge cr0, _ab8a815a3d735ad3_LBB58_24
 	mr	r3, r28
 	mr	r4, r29
 	li r5, 12
 	li r6, 1
 	bl _ab8a815a3d735ad3_ZL8writeRunjPKjjb
-	b _ab8a815a3d735ad3_LBB56_29
-_ab8a815a3d735ad3_LBB56_24:
+	b _ab8a815a3d735ad3_LBB58_29
+_ab8a815a3d735ad3_LBB58_24:
 	cmplwi	r3, 16
 	li r4, 16
-	bc 12, gt, _ab8a815a3d735ad3_LBB56_26
+	bc 12, gt, _ab8a815a3d735ad3_LBB58_26
 	ori r27, r4, 0
-	b _ab8a815a3d735ad3_LBB56_27
-_ab8a815a3d735ad3_LBB56_26:
+	b _ab8a815a3d735ad3_LBB58_27
+_ab8a815a3d735ad3_LBB58_26:
 	addi r27, r3, 0
-_ab8a815a3d735ad3_LBB56_27:
+_ab8a815a3d735ad3_LBB58_27:
 	li r26, 3
-_ab8a815a3d735ad3_LBB56_28:
+_ab8a815a3d735ad3_LBB58_28:
 	mr	r3, r28
 	mr	r4, r29
 	li r5, 4
@@ -8210,14 +8476,14 @@ _ab8a815a3d735ad3_LBB56_28:
 	cmplwi	r26, 0
 	addi r29, r29, 16
 	add r28, r28, r27
-	bc 12, gt, _ab8a815a3d735ad3_LBB56_28
-_ab8a815a3d735ad3_LBB56_29:
+	bc 12, gt, _ab8a815a3d735ad3_LBB58_28
+_ab8a815a3d735ad3_LBB58_29:
 	lwz r3, 0(r30)
-	lis r4, _ab8a815a3d735ad3_LCPI56_0@ha
+	lis r4, _ab8a815a3d735ad3_LCPI58_0@ha
 	lwz r7, 40(r30)
 	fdivs f0, f28, f27
 	lwz r3, 0(r3)
-	lfs f26, _ab8a815a3d735ad3_LCPI56_0@l(r4)
+	lfs f26, _ab8a815a3d735ad3_LCPI58_0@l(r4)
 	lhz r6, 52(r3)
 	lbz r4, 56(r3)
 	lwz r3, 28(r7)
@@ -8302,7 +8568,7 @@ _ab8a815a3d735ad3_LBB56_29:
 	li r5, 4
 	li r6, 1
 	bl _ab8a815a3d735ad3_ZL8writeRunjPKjjb
-_ab8a815a3d735ad3_LBB56_30:
+_ab8a815a3d735ad3_LBB58_30:
 	lfd f31, 152(r1)
 	lfd f30, 144(r1)
 	lfd f29, 136(r1)
@@ -8321,11 +8587,11 @@ _ab8a815a3d735ad3_LBB56_30:
 	addi r1, r1, 160
 	mtlr r0
 	blr
-_ab8a815a3d735ad3_Lfunc_end56:
+_ab8a815a3d735ad3_Lfunc_end58:
 
 	.align 4
 _ab8a815a3d735ad3_ZL22writePreviousViewSlotsP17PreviousViewSlotsjPKfS2_S2_S2_:
-_ab8a815a3d735ad3_Lfunc_begin57:
+_ab8a815a3d735ad3_Lfunc_begin59:
 	mflr r0
 	stwu r1, -64(r1)
 	stw r0, 68(r1)
@@ -8346,7 +8612,7 @@ _ab8a815a3d735ad3_Lfunc_begin57:
 	stw r23, 28(r1)
 	stw r24, 32(r1)
 	stw r25, 36(r1)
-	beq	cr0, _ab8a815a3d735ad3_LBB57_29
+	beq	cr0, _ab8a815a3d735ad3_LBB59_29
 	lwz r3, 0(r4)
 	mr	r25, r4
 	lwz r7, 40(r4)
@@ -8362,24 +8628,24 @@ _ab8a815a3d735ad3_Lfunc_begin57:
 	bctrl
 	slwi r3, r3, 2
 	cmplwi	r3, 17
-	bge cr0, _ab8a815a3d735ad3_LBB57_3
+	bge cr0, _ab8a815a3d735ad3_LBB59_3
 	mr	r3, r24
 	mr	r4, r23
 	li r5, 12
 	li r6, 1
 	bl _ab8a815a3d735ad3_ZL8writeRunjPKjjb
-	b _ab8a815a3d735ad3_LBB57_8
-_ab8a815a3d735ad3_LBB57_3:
+	b _ab8a815a3d735ad3_LBB59_8
+_ab8a815a3d735ad3_LBB59_3:
 	cmplwi	r3, 16
 	li r4, 16
-	bc 12, gt, _ab8a815a3d735ad3_LBB57_5
+	bc 12, gt, _ab8a815a3d735ad3_LBB59_5
 	ori r22, r4, 0
-	b _ab8a815a3d735ad3_LBB57_6
-_ab8a815a3d735ad3_LBB57_5:
+	b _ab8a815a3d735ad3_LBB59_6
+_ab8a815a3d735ad3_LBB59_5:
 	addi r22, r3, 0
-_ab8a815a3d735ad3_LBB57_6:
+_ab8a815a3d735ad3_LBB59_6:
 	li r21, 3
-_ab8a815a3d735ad3_LBB57_7:
+_ab8a815a3d735ad3_LBB59_7:
 	mr	r3, r24
 	mr	r4, r23
 	li r5, 4
@@ -8389,8 +8655,8 @@ _ab8a815a3d735ad3_LBB57_7:
 	cmplwi	r21, 0
 	addi r23, r23, 16
 	add r24, r24, r22
-	bc 12, gt, _ab8a815a3d735ad3_LBB57_7
-_ab8a815a3d735ad3_LBB57_8:
+	bc 12, gt, _ab8a815a3d735ad3_LBB59_7
+_ab8a815a3d735ad3_LBB59_8:
 	lwz r3, 0(r25)
 	addi r23, r30, 52
 	lwz r7, 40(r25)
@@ -8405,24 +8671,24 @@ _ab8a815a3d735ad3_LBB57_8:
 	bctrl
 	slwi r3, r3, 2
 	cmplwi	r3, 17
-	bge cr0, _ab8a815a3d735ad3_LBB57_10
+	bge cr0, _ab8a815a3d735ad3_LBB59_10
 	mr	r3, r24
 	mr	r4, r23
 	li r5, 16
 	li r6, 1
 	bl _ab8a815a3d735ad3_ZL8writeRunjPKjjb
-	b _ab8a815a3d735ad3_LBB57_15
-_ab8a815a3d735ad3_LBB57_10:
+	b _ab8a815a3d735ad3_LBB59_15
+_ab8a815a3d735ad3_LBB59_10:
 	cmplwi	r3, 16
 	li r4, 16
-	bc 12, gt, _ab8a815a3d735ad3_LBB57_12
+	bc 12, gt, _ab8a815a3d735ad3_LBB59_12
 	ori r22, r4, 0
-	b _ab8a815a3d735ad3_LBB57_13
-_ab8a815a3d735ad3_LBB57_12:
+	b _ab8a815a3d735ad3_LBB59_13
+_ab8a815a3d735ad3_LBB59_12:
 	addi r22, r3, 0
-_ab8a815a3d735ad3_LBB57_13:
+_ab8a815a3d735ad3_LBB59_13:
 	li r21, 4
-_ab8a815a3d735ad3_LBB57_14:
+_ab8a815a3d735ad3_LBB59_14:
 	mr	r3, r24
 	mr	r4, r23
 	li r5, 4
@@ -8432,8 +8698,8 @@ _ab8a815a3d735ad3_LBB57_14:
 	cmplwi	r21, 0
 	addi r23, r23, 16
 	add r24, r24, r22
-	bc 12, gt, _ab8a815a3d735ad3_LBB57_14
-_ab8a815a3d735ad3_LBB57_15:
+	bc 12, gt, _ab8a815a3d735ad3_LBB59_14
+_ab8a815a3d735ad3_LBB59_15:
 	lwz r3, 0(r25)
 	addi r23, r30, 116
 	lwz r7, 40(r25)
@@ -8448,24 +8714,24 @@ _ab8a815a3d735ad3_LBB57_15:
 	bctrl
 	slwi r3, r3, 2
 	cmplwi	r3, 17
-	bge cr0, _ab8a815a3d735ad3_LBB57_17
+	bge cr0, _ab8a815a3d735ad3_LBB59_17
 	mr	r3, r24
 	mr	r4, r23
 	li r5, 16
 	li r6, 1
 	bl _ab8a815a3d735ad3_ZL8writeRunjPKjjb
-	b _ab8a815a3d735ad3_LBB57_22
-_ab8a815a3d735ad3_LBB57_17:
+	b _ab8a815a3d735ad3_LBB59_22
+_ab8a815a3d735ad3_LBB59_17:
 	cmplwi	r3, 16
 	li r4, 16
-	bc 12, gt, _ab8a815a3d735ad3_LBB57_19
+	bc 12, gt, _ab8a815a3d735ad3_LBB59_19
 	ori r22, r4, 0
-	b _ab8a815a3d735ad3_LBB57_20
-_ab8a815a3d735ad3_LBB57_19:
+	b _ab8a815a3d735ad3_LBB59_20
+_ab8a815a3d735ad3_LBB59_19:
 	addi r22, r3, 0
-_ab8a815a3d735ad3_LBB57_20:
+_ab8a815a3d735ad3_LBB59_20:
 	li r21, 4
-_ab8a815a3d735ad3_LBB57_21:
+_ab8a815a3d735ad3_LBB59_21:
 	mr	r3, r24
 	mr	r4, r23
 	li r5, 4
@@ -8475,8 +8741,8 @@ _ab8a815a3d735ad3_LBB57_21:
 	cmplwi	r21, 0
 	addi r23, r23, 16
 	add r24, r24, r22
-	bc 12, gt, _ab8a815a3d735ad3_LBB57_21
-_ab8a815a3d735ad3_LBB57_22:
+	bc 12, gt, _ab8a815a3d735ad3_LBB59_21
+_ab8a815a3d735ad3_LBB59_22:
 	lwz r3, 0(r25)
 	addi r23, r30, 180
 	lwz r7, 40(r25)
@@ -8491,24 +8757,24 @@ _ab8a815a3d735ad3_LBB57_22:
 	bctrl
 	slwi r3, r3, 2
 	cmplwi	r3, 17
-	bge cr0, _ab8a815a3d735ad3_LBB57_24
+	bge cr0, _ab8a815a3d735ad3_LBB59_24
 	mr	r3, r24
 	mr	r4, r23
 	li r5, 12
 	li r6, 1
 	bl _ab8a815a3d735ad3_ZL8writeRunjPKjjb
-	b _ab8a815a3d735ad3_LBB57_29
-_ab8a815a3d735ad3_LBB57_24:
+	b _ab8a815a3d735ad3_LBB59_29
+_ab8a815a3d735ad3_LBB59_24:
 	cmplwi	r3, 16
 	li r4, 16
-	bc 12, gt, _ab8a815a3d735ad3_LBB57_26
+	bc 12, gt, _ab8a815a3d735ad3_LBB59_26
 	ori r25, r4, 0
-	b _ab8a815a3d735ad3_LBB57_27
-_ab8a815a3d735ad3_LBB57_26:
+	b _ab8a815a3d735ad3_LBB59_27
+_ab8a815a3d735ad3_LBB59_26:
 	addi r25, r3, 0
-_ab8a815a3d735ad3_LBB57_27:
+_ab8a815a3d735ad3_LBB59_27:
 	li r22, 3
-_ab8a815a3d735ad3_LBB57_28:
+_ab8a815a3d735ad3_LBB59_28:
 	mr	r3, r24
 	mr	r4, r23
 	li r5, 4
@@ -8518,30 +8784,30 @@ _ab8a815a3d735ad3_LBB57_28:
 	cmplwi	r22, 0
 	addi r23, r23, 16
 	add r24, r24, r25
-	bc 12, gt, _ab8a815a3d735ad3_LBB57_28
-_ab8a815a3d735ad3_LBB57_29:
+	bc 12, gt, _ab8a815a3d735ad3_LBB59_28
+_ab8a815a3d735ad3_LBB59_29:
 	li r5, 12
 	addi r3, r26, -4
 	addi r4, r27, -4
 	mtctr r5
 	mr	r5, r30
-_ab8a815a3d735ad3_LBB57_30:
+_ab8a815a3d735ad3_LBB59_30:
 	lwzu r6, 4(r3)
 	stwu r6, 4(r5)
 	lwzu r6, 4(r4)
 	stw r6, 176(r5)
-	bdnz _ab8a815a3d735ad3_LBB57_30
+	bdnz _ab8a815a3d735ad3_LBB59_30
 	addi r3, r28, -4
 	addi r4, r30, 48
 	addi r5, r29, -4
 	li r6, 16
 	mtctr r6
-_ab8a815a3d735ad3_LBB57_32:
+_ab8a815a3d735ad3_LBB59_32:
 	lwzu r6, 4(r3)
 	stwu r6, 4(r4)
 	lwzu r6, 4(r5)
 	stw r6, 64(r4)
-	bdnz _ab8a815a3d735ad3_LBB57_32
+	bdnz _ab8a815a3d735ad3_LBB59_32
 	li r3, 1
 	stw r3, 0(r30)
 	lwz r30, 56(r1)
@@ -8558,20 +8824,20 @@ _ab8a815a3d735ad3_LBB57_32:
 	addi r1, r1, 64
 	mtlr r0
 	blr
-_ab8a815a3d735ad3_Lfunc_end57:
+_ab8a815a3d735ad3_Lfunc_end59:
 
 	.align 4
 _ab8a815a3d735ad3memset:
-_ab8a815a3d735ad3_Lfunc_begin58:
+_ab8a815a3d735ad3_Lfunc_begin60:
 	cmplwi	r5, 0
 	beqlr	cr0
 	addi r3, r3, -1
 	mtctr r5
-_ab8a815a3d735ad3_LBB58_2:
+_ab8a815a3d735ad3_LBB60_2:
 	stbu r4, 1(r3)
-	bdnz _ab8a815a3d735ad3_LBB58_2
+	bdnz _ab8a815a3d735ad3_LBB60_2
 	blr
-_ab8a815a3d735ad3_Lfunc_end58:
+_ab8a815a3d735ad3_Lfunc_end60:
 
 	.align 4
 _ab8a815a3d735ad3_ZL7s_batch:
@@ -8588,6 +8854,23 @@ _ab8a815a3d735ad3_ZL9s_syncEnd:
 	.align 4
 _ab8a815a3d735ad3_ZL11s_rightView:
 	.int 0
+	.align 4
+_ab8a815a3d735ad3_ZL15kGuideIconFiles:
+	.int	_ab8a815a3d735ad3_L__ModuleStringPool+235
+	.int	_ab8a815a3d735ad3_L__ModuleStringPool+157
+	.int	_ab8a815a3d735ad3_L__ModuleStringPool+120
+	.int	_ab8a815a3d735ad3_L__ModuleStringPool+48
+	.int	_ab8a815a3d735ad3_L__ModuleStringPool+84
+	.int	_ab8a815a3d735ad3_L__ModuleStringPool+196
+
+	.align 4
+_ab8a815a3d735ad3_ZL15sGuideIconsSent:
+	.byte 0
+	.align 64
+_ab8a815a3d735ad3_ZL15sItemIconBuffer:
+	.int 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+_ab8a815a3d735ad3_ZL13sItemIconPath:
+	.int 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 	.align 4
 _ab8a815a3d735ad3_ZZ24hook_emitCaptureEvents3DE18sWorldRenderBuffer:
 	.int 0
@@ -8775,6 +9058,18 @@ _ab8a815a3d735ad3_L__ModuleStringPool:
 	.int	12
 	.int	16
 	.int	12
+	.byte 67,111,109,109,111,110,0
+	.byte 76,97,121,111,117,116,47,67,111,109,109,111,110,46,115,98,108,97,114,99,0
+	.byte 85,73,47,83,116,111,99,107,73,116,101,109,47,79,98,106,95,73,99,101,77,97,107,101,114,46,115,98,105,116,101,109,105,99,111,0
+	.byte 85,73,47,83,116,111,99,107,73,116,101,109,47,80,108,97,121,101,114,83,116,111,108,101,50,46,115,98,105,116,101,109,105,99,111,0
+	.byte 85,73,47,83,116,111,99,107,73,116,101,109,47,79,98,106,95,83,116,111,112,84,105,109,101,114,46,115,98,105,116,101,109,105,99,111,0
+	.byte 85,73,47,83,116,111,99,107,73,116,101,109,47,79,98,106,95,77,97,103,110,101,116,103,108,111,118,101,46,115,98,105,116,101,109,105,99,111,0
+	.byte 85,73,47,83,116,111,99,107,73,116,101,109,47,79,98,106,95,68,82,83,116,111,110,101,95,71,101,116,46,115,98,105,116,101,109,105,99,111,0
+	.byte 85,73,47,83,116,111,99,107,73,116,101,109,47,79,98,106,95,82,101,109,111,116,101,66,111,109,98,66,97,108,108,46,115,98,105,116,101,109,105,99,111,0
 	.byte 83,69,84,85,78,73,70,79,82,77,78,86,78,32,100,101,99,111,100,101,66,108,84,97,114,103,101,116,32,70,65,73,76,69,68,32,118,115,61,37,48,56,88,32,112,115,61,37,48,56,88,0
-	.align 4
+	.byte 0,0,0
 
+
+; --- Patch Directives ---
+0x03411714 = bla vrLoadLayoutCommonArchive
+0x02C2D4F4 = bla vrGuideIconsPostCalc

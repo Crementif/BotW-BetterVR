@@ -15,6 +15,9 @@ static constexpr float GlyphPixels = 56.0f;
 static constexpr int GlyphPadding = 7;
 static constexpr uint32_t AtlasWidth = 1024;
 static constexpr uint32_t AtlasHeight = 1024;
+static constexpr uint32_t ImageAtlasSize = 1024;
+static constexpr uint32_t ImageMaxPixels = 128;
+static constexpr uint32_t ImagePadding = 2;
 
 static constexpr float TitleHeight = 0.022f;
 static constexpr float HintHeight = 0.015f;
@@ -22,12 +25,28 @@ static constexpr float IconHeight = 0.026f;
 static constexpr float IconGap = 0.008f;
 static constexpr float LineGap = 0.009f;
 static constexpr float LabelPadding = 0.014f;
+static constexpr float ImageHeight = 0.034f;
+static constexpr float ImageGap = 0.005f;
+static constexpr float PictureHeight = 0.07f;
+static constexpr float CardDistance = 2.0f;
+static constexpr float CardReferenceDistance = 0.56f;
+static constexpr float DockedMinDistance = 0.34f;
 
 static constexpr float KindGlyph = 0.0f;
+static constexpr float KindImage = 1.0f;
 static constexpr float KindRibbon = 2.0f;
 static constexpr float KindGlow = 3.0f;
 static constexpr float KindSoftBox = 4.0f;
 static constexpr float KindGlowBox = 5.0f;
+static constexpr float KindRing = 6.0f;
+
+static uint32_t Rgba(uint8_t r, uint8_t g, uint8_t b, float alpha);
+static uint32_t Gold(float alpha) {
+    return Rgba(240, 196, 92, alpha);
+}
+static uint32_t WarmWhite(float alpha) {
+    return Rgba(255, 244, 225, alpha);
+}
 
 static uint32_t Rgba(uint8_t r, uint8_t g, uint8_t b, float alpha) {
     const uint32_t a = (uint32_t)std::lround(glm::clamp(alpha, 0.0f, 1.0f) * 255.0f);
@@ -75,6 +94,7 @@ WorldGuide::WorldGuide(RND_VkBackend* backend): m_backend(backend) {
 
     BakeGlyphs();
     m_glyphTexture = std::make_unique<VulkanTexture>(AtlasWidth, AtlasHeight, VK_FORMAT_R8_UNORM, VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT);
+    m_imageTexture = std::make_unique<VulkanTexture>(ImageAtlasSize, ImageAtlasSize, VK_FORMAT_R8G8B8A8_UNORM, VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT);
 
     VkSamplerCreateInfo samplerInfo = { VK_STRUCTURE_TYPE_SAMPLER_CREATE_INFO };
     samplerInfo.magFilter = VK_FILTER_LINEAR;
@@ -89,16 +109,13 @@ WorldGuide::WorldGuide(RND_VkBackend* backend): m_backend(backend) {
     m_vertexShader = m_backend->CreateShaderModule(world_guide_vert_spv, sizeof(world_guide_vert_spv));
     m_fragmentShader = m_backend->CreateShaderModule(world_guide_frag_spv, sizeof(world_guide_frag_spv));
 
-    const VkDescriptorSetLayoutBinding glyphBinding = {
-        .binding = 0,
-        .descriptorType = VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER,
-        .descriptorCount = 1,
-        .stageFlags = VK_SHADER_STAGE_FRAGMENT_BIT,
-        .pImmutableSamplers = &m_sampler
+    const std::array<VkDescriptorSetLayoutBinding, 2> bindings = {
+        VkDescriptorSetLayoutBinding{ .binding = 0, .descriptorType = VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, .descriptorCount = 1, .stageFlags = VK_SHADER_STAGE_FRAGMENT_BIT, .pImmutableSamplers = &m_sampler },
+        VkDescriptorSetLayoutBinding{ .binding = 1, .descriptorType = VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, .descriptorCount = 1, .stageFlags = VK_SHADER_STAGE_FRAGMENT_BIT, .pImmutableSamplers = &m_sampler }
     };
     VkDescriptorSetLayoutCreateInfo setLayoutInfo = { VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_CREATE_INFO };
-    setLayoutInfo.bindingCount = 1;
-    setLayoutInfo.pBindings = &glyphBinding;
+    setLayoutInfo.bindingCount = (uint32_t)bindings.size();
+    setLayoutInfo.pBindings = bindings.data();
     checkVkResult(dispatch->CreateDescriptorSetLayout(device, &setLayoutInfo, nullptr, &m_descriptorSetLayout), "Failed to create the world guide descriptor set layout!");
 
     const VkPushConstantRange pushConstantRange = {
@@ -119,18 +136,20 @@ WorldGuide::WorldGuide(RND_VkBackend* backend): m_backend(backend) {
     setAllocateInfo.pSetLayouts = &m_descriptorSetLayout;
     checkVkResult(dispatch->AllocateDescriptorSets(device, &setAllocateInfo, &m_descriptorSet), "Failed to allocate the world guide descriptor set!");
 
-    const VkDescriptorImageInfo glyphInfo = {
-        .sampler = VK_NULL_HANDLE,
-        .imageView = m_glyphTexture->GetImageView(),
-        .imageLayout = VK_IMAGE_LAYOUT_GENERAL
+    const std::array<VkDescriptorImageInfo, 2> imageInfos = {
+        VkDescriptorImageInfo{ .sampler = VK_NULL_HANDLE, .imageView = m_glyphTexture->GetImageView(), .imageLayout = VK_IMAGE_LAYOUT_GENERAL },
+        VkDescriptorImageInfo{ .sampler = VK_NULL_HANDLE, .imageView = m_imageTexture->GetImageView(), .imageLayout = VK_IMAGE_LAYOUT_GENERAL }
     };
-    VkWriteDescriptorSet write = { VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET };
-    write.dstSet = m_descriptorSet;
-    write.dstBinding = 0;
-    write.descriptorCount = 1;
-    write.descriptorType = VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER;
-    write.pImageInfo = &glyphInfo;
-    dispatch->UpdateDescriptorSets(device, 1, &write, 0, nullptr);
+    std::array<VkWriteDescriptorSet, 2> writes = {};
+    for (uint32_t i = 0; i < writes.size(); i++) {
+        writes[i] = { VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET };
+        writes[i].dstSet = m_descriptorSet;
+        writes[i].dstBinding = i;
+        writes[i].descriptorCount = 1;
+        writes[i].descriptorType = VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER;
+        writes[i].pImageInfo = &imageInfos[i];
+    }
+    dispatch->UpdateDescriptorSets(device, (uint32_t)writes.size(), writes.data(), 0, nullptr);
 
     m_vertices.reserve(16384);
     for (RND_VkBackend::HostBuffer& vertexBuffer : m_vertexBuffers)
@@ -145,6 +164,7 @@ WorldGuide::~WorldGuide() {
     for (RND_VkBackend::HostBuffer& vertexBuffer : m_vertexBuffers)
         m_backend->DestroyHostBuffer(vertexBuffer);
     m_glyphTexture.reset();
+    m_imageTexture.reset();
 
     if (m_pipeline != VK_NULL_HANDLE)
         dispatch->DestroyPipeline(device, m_pipeline, nullptr);
@@ -236,6 +256,145 @@ void WorldGuide::InitTextures(VkCommandBuffer cmdBuffer) {
     m_glyphTexture->vkTransitionLayout(cmdBuffer, VK_IMAGE_LAYOUT_GENERAL);
     m_glyphTexture->vkUpload(cmdBuffer, m_glyphPixels.data(), m_glyphPixels.size());
     m_glyphPixels = {};
+    m_imageTexture->vkTransitionLayout(cmdBuffer, VK_IMAGE_LAYOUT_GENERAL);
+}
+
+void WorldGuide::PackImages(const std::vector<Game::GuideImage>& images) {
+    m_imagePixels.assign((size_t)ImageAtlasSize * ImageAtlasSize * 4, 0);
+    m_imageSlots.assign(images.size(), {});
+    uint32_t penX = ImagePadding;
+    uint32_t penY = ImagePadding;
+    uint32_t rowHeight = 0;
+    for (size_t id = 0; id < images.size(); id++) {
+        const Game::GuideImage& image = images[id];
+        if (image.width == 0 || image.height == 0 || (!image.replaceable && image.pixels.size() < (size_t)image.width * image.height * 4))
+            continue;
+        const uint32_t step = (std::max(image.width, image.height) + ImageMaxPixels - 1) / ImageMaxPixels;
+        const uint32_t width = image.width / step;
+        const uint32_t height = image.height / step;
+        if (penX + width + ImagePadding > ImageAtlasSize) {
+            penX = ImagePadding;
+            penY += rowHeight + ImagePadding * 2;
+            rowHeight = 0;
+        }
+        if (penY + height + ImagePadding > ImageAtlasSize) {
+            Log::print<WARNING>("The world guide's image atlas is full, image {} is left out", id);
+            continue;
+        }
+
+        ImageSlot& slot = m_imageSlots[id];
+        slot.fallback = image.fallback;
+        slot.replaceable = image.replaceable;
+        slot.cellOrigin = glm::uvec2(penX, penY);
+        slot.cellSize = glm::uvec2(width, height);
+        if (!image.replaceable) {
+            BlitImage(image, slot.cellOrigin, ImageMaxPixels);
+            slot.uvMin = glm::fvec2((float)penX / ImageAtlasSize, (float)penY / ImageAtlasSize);
+            slot.uvMax = glm::fvec2((float)(penX + width) / ImageAtlasSize, (float)(penY + height) / ImageAtlasSize);
+            slot.aspect = (float)width / (float)height;
+            slot.tinted = image.tinted;
+            slot.picture = image.picture;
+            slot.valid = true;
+        }
+        penX += width + ImagePadding * 2;
+        rowHeight = std::max(rowHeight, height);
+    }
+}
+
+glm::uvec2 WorldGuide::BlitImage(const Game::GuideImage& image, glm::uvec2 origin, uint32_t maxPixels) {
+    const uint32_t step = (std::max(image.width, image.height) + maxPixels - 1) / maxPixels;
+    const uint32_t width = image.width / step;
+    const uint32_t height = image.height / step;
+    for (uint32_t y = 0; y < height; y++) {
+        for (uint32_t x = 0; x < width; x++) {
+            std::array<uint32_t, 4> sum = {};
+            for (uint32_t sy = 0; sy < step; sy++) {
+                for (uint32_t sx = 0; sx < step; sx++) {
+                    const uint8_t* source = &image.pixels[((size_t)(y * step + sy) * image.width + x * step + sx) * 4];
+                    for (size_t c = 0; c < 4; c++)
+                        sum[c] += source[c];
+                }
+            }
+            uint8_t* target = &m_imagePixels[((size_t)(origin.y + y) * ImageAtlasSize + origin.x + x) * 4];
+            for (size_t c = 0; c < 4; c++)
+                target[c] = (uint8_t)(sum[c] / (step * step));
+        }
+    }
+    return glm::uvec2(width, height);
+}
+
+// the atlas only changes again once the last upload is surely done, its staging buffer is freed by the next upload
+void WorldGuide::UpdateEquippedImages(std::chrono::steady_clock::time_point now) {
+    if (!m_imagesPacked || !m_imagesUploaded || m_imagesDirty || now - m_lastImageUpload.load() < std::chrono::milliseconds(500))
+        return;
+    const Game::GuideEquipped equipped = Game::GetGuideEquipped();
+    if (equipped.generation == m_equippedGeneration)
+        return;
+    m_equippedGeneration = equipped.generation;
+
+    for (const Game::GuideEquippedImage& entry : equipped.images) {
+        if (entry.image >= m_imageSlots.size() || !m_imageSlots[entry.image].replaceable)
+            continue;
+        ImageSlot& slot = m_imageSlots[entry.image];
+        for (uint32_t y = 0; y < slot.cellSize.y; y++)
+            std::fill_n(&m_imagePixels[((size_t)(slot.cellOrigin.y + y) * ImageAtlasSize + slot.cellOrigin.x) * 4], (size_t)slot.cellSize.x * 4, (uint8_t)0);
+        const Game::GuideImage* image = entry.pixels.get();
+        slot.valid = image != nullptr && image->width > 0 && image->height > 0 && image->pixels.size() >= (size_t)image->width * image->height * 4;
+        if (!slot.valid)
+            continue;
+        const glm::uvec2 size = BlitImage(*image, slot.cellOrigin, std::max(slot.cellSize.x, slot.cellSize.y));
+        slot.uvMin = glm::fvec2(slot.cellOrigin) / (float)ImageAtlasSize;
+        slot.uvMax = glm::fvec2(slot.cellOrigin + size) / (float)ImageAtlasSize;
+        slot.aspect = (float)size.x / (float)size.y;
+        slot.tinted = false;
+    }
+    m_imagesDirty = true;
+    LayoutCards();
+}
+
+const WorldGuide::ImageSlot* WorldGuide::FindImage(uint8_t image) const {
+    if (!m_layoutUsesImages || image == 0 || image >= m_imageSlots.size())
+        return nullptr;
+    const ImageSlot& slot = m_imageSlots[image];
+    if (!slot.valid)
+        return slot.fallback != image ? FindImage(slot.fallback) : nullptr;
+    return &slot;
+}
+
+float WorldGuide::IconRowWidth(const Game::GuideCard& card) const {
+    float width = 0.0f;
+    for (uint8_t image : card.images) {
+        if (const ImageSlot* slot = FindImage(image))
+            width += (width > 0.0f ? ImageGap : 0.0f) + (slot->picture ? PictureHeight : ImageHeight) * slot->aspect;
+    }
+    if (width > 0.0f)
+        return width + IconGap;
+    return card.icon != nullptr ? IconHeight + IconGap : 0.0f;
+}
+
+float WorldGuide::IconRowHeight(const Game::GuideCard& card) const {
+    for (uint8_t image : card.images) {
+        if (const ImageSlot* slot = FindImage(image))
+            return slot->picture ? PictureHeight : ImageHeight;
+    }
+    return IconHeight;
+}
+
+void WorldGuide::AddIconRow(const Billboard& frame, glm::fvec2 left, const Game::GuideCard& card, float alpha) {
+    bool drewImage = false;
+    for (uint8_t image : card.images) {
+        const ImageSlot* slot = FindImage(image);
+        if (slot == nullptr)
+            continue;
+        const float height = slot->picture ? PictureHeight : ImageHeight;
+        const float width = height * slot->aspect;
+        const uint32_t color = slot->tinted ? Rgba(110, 215, 255, alpha) : Rgba(255, 255, 255, alpha);
+        AddQuad(frame, glm::fvec2(left.x, left.y - height * 0.5f), glm::fvec2(left.x + width, left.y + height * 0.5f), slot->uvMin, slot->uvMax, color, glm::fvec4(0.0f), KindImage);
+        left.x += width + ImageGap;
+        drewImage = true;
+    }
+    if (!drewImage && card.icon != nullptr)
+        AddIcon(frame, glm::fvec2(left.x + IconHeight * 0.5f, left.y), card.icon, IconHeight / GlyphPixels, Gold(alpha));
 }
 
 void WorldGuide::CreatePipeline() {
@@ -357,7 +516,7 @@ float WorldGuide::MeasureText(const char* text, float scale) const {
 
 void WorldGuide::AddQuad(const Billboard& frame, glm::fvec2 min, glm::fvec2 max, glm::fvec2 uvMin, glm::fvec2 uvMax, uint32_t color, const glm::fvec4& shape, float kind) {
     auto corner = [&](float x, float y, float u, float v) {
-        return Vertex{ frame.center + frame.right * x + frame.up * y, glm::fvec2(u, v), color, shape, kind };
+        return Vertex{ frame.center + (frame.right * x + frame.up * y) * frame.scale, glm::fvec2(u, v), color, shape, kind };
     };
     const Vertex topLeft = corner(min.x, max.y, uvMin.x, uvMin.y);
     const Vertex topRight = corner(max.x, max.y, uvMax.x, uvMin.y);
@@ -430,43 +589,55 @@ static WorldGuide::Billboard FacingHead(const glm::fvec3& center, const glm::fve
 void WorldGuide::AddZone(const glm::fvec3& zone, float radius, const glm::fvec3& headPos, float alpha, float proximity) {
     const Billboard frame = FacingHead(zone, headPos);
 
-    const float maxRadius = glm::distance(zone, headPos) * 0.35f;
-    const float glowRadius = std::min(radius * glm::mix(1.5f, 2.0f, proximity), maxRadius);
-    AddQuad(frame, glm::fvec2(-glowRadius), glm::fvec2(glowRadius), glm::fvec2(-1.0f, 1.0f), glm::fvec2(1.0f, -1.0f), Rgba(110, 215, 255, glm::mix(0.3f, 1.0f, proximity) * alpha), glm::fvec4(0.0f), KindGlow);
-    const float coreRadius = std::min(radius * 0.8f, maxRadius * 0.5f);
-    AddQuad(frame, glm::fvec2(-coreRadius), glm::fvec2(coreRadius), glm::fvec2(-1.0f, 1.0f), glm::fvec2(1.0f, -1.0f), Rgba(235, 248, 255, 0.7f * proximity * alpha), glm::fvec4(0.0f), KindGlow);
+    const float ringRadius = std::min(radius * glm::mix(0.9f, 1.05f, proximity), glm::distance(zone, headPos) * 0.2f);
+    AddSoftBox(frame, glm::fvec2(ringRadius), ringRadius, 0.003f, Rgba(6, 10, 16, 0.2f * alpha), KindSoftBox);
+    AddQuad(frame, glm::fvec2(-ringRadius), glm::fvec2(ringRadius), glm::fvec2(-1.0f, 1.0f), glm::fvec2(1.0f, -1.0f), proximity > 0.5f ? Gold(glm::mix(0.35f, 0.95f, proximity) * alpha) : WarmWhite(glm::mix(0.35f, 0.95f, proximity) * alpha), glm::fvec4(1.0f, 0.88f, 0.0f, 0.0f), KindRing);
 }
 
 void WorldGuide::LayoutCards() {
     const float titleScale = TitleHeight / GlyphPixels;
     const float hintScale = HintHeight / GlyphPixels;
+    m_layoutUsesImages = m_imagesUploaded;
     for (size_t i = 0; i < m_guide.count; i++) {
         const Game::GuideCard& card = m_guide.cards[i];
         const bool hasTitle = card.title != nullptr;
         const bool hasHint = card.hint != nullptr;
-        m_titleWidths[i] = hasTitle ? (card.icon != nullptr ? IconHeight + IconGap : 0.0f) + MeasureText(card.title, titleScale) : 0.0f;
+        m_titleWidths[i] = hasTitle ? IconRowWidth(card) + MeasureText(card.title, titleScale) : 0.0f;
         m_hintWidths[i] = hasHint ? MeasureText(card.hint, hintScale) : 0.0f;
         const float width = std::max(m_titleWidths[i], m_hintWidths[i]) + LabelPadding * 2.0f;
-        const float height = (hasTitle ? IconHeight : 0.0f) + (hasTitle && hasHint ? LineGap : 0.0f) + (hasHint ? HintHeight : 0.0f) + LabelPadding * 2.0f;
+        const float height = (hasTitle ? IconRowHeight(card) : 0.0f) + (hasTitle && hasHint ? LineGap : 0.0f) + (hasHint ? HintHeight : 0.0f) + LabelPadding * 2.0f;
         m_halfSizes[i] = glm::fvec2(width, height) * 0.5f;
     }
 }
 
+// the cards stay put until you step or turn away, the zones follow the head like the controls do
 void WorldGuide::FollowHead(const std::array<XrView, 2>& views, float dt, bool snap) {
     constexpr float StartTurning = glm::radians(65.0f);
     constexpr float StopTurning = glm::radians(8.0f);
+    constexpr float StartMoving = 0.3f;
+    constexpr float StopMoving = 0.03f;
 
     const glm::fvec3 headPos = HeadPositionOf(views);
     const glm::fvec3 forward = ToGLM(views[0].pose.orientation) * glm::fvec3(0.0f, 0.0f, -1.0f);
-    const float headYaw = forward.x * forward.x + forward.z * forward.z > 0.01f ? std::atan2(-forward.x, -forward.z) : m_anchorYaw;
+    if (forward.x * forward.x + forward.z * forward.z > 0.0001f)
+        m_liveYaw = std::atan2(-forward.x, -forward.z);
+    m_livePos = headPos;
+    const float headYaw = m_liveYaw;
     if (snap) {
         m_anchorPos = headPos;
         m_anchorYaw = headYaw;
         m_turning = false;
+        m_moving = false;
         return;
     }
 
-    m_anchorPos = glm::mix(m_anchorPos, headPos, 1.0f - std::exp(-dt * 12.0f));
+    const float moved = glm::distance(headPos, m_anchorPos);
+    if (moved > StartMoving)
+        m_moving = true;
+    else if (moved < StopMoving)
+        m_moving = false;
+    if (m_moving)
+        m_anchorPos = glm::mix(m_anchorPos, headPos, 1.0f - std::exp(-dt * 4.0f));
     const float yawDelta = std::remainder(headYaw - m_anchorYaw, glm::two_pi<float>());
     if (std::abs(yawDelta) > StartTurning)
         m_turning = true;
@@ -482,28 +653,88 @@ glm::fvec3 WorldGuide::BodyPoint(const glm::fvec3& offset) const {
     return m_anchorPos + right * offset.x + glm::fvec3(0.0f, offset.y, 0.0f) + forward * offset.z;
 }
 
-void WorldGuide::UpdateProximity(float dt) {
-    const OpenXR::InputState input = VRManager::instance().XR->m_input.load();
-    std::array<std::optional<glm::fvec3>, 2> hands = {};
-    for (size_t side = 0; side < hands.size(); side++) {
-        const XrSpaceLocation& location = input.shared.poseLocation[side];
-        if ((location.locationFlags & XR_SPACE_LOCATION_POSITION_VALID_BIT) != 0)
-            hands[side] = ToGLM(location.pose.position);
-    }
+glm::fvec3 WorldGuide::LivePoint(const glm::fvec3& offset) const {
+    const glm::fvec3 forward(-std::sin(m_liveYaw), 0.0f, -std::cos(m_liveYaw));
+    const glm::fvec3 right(-forward.z, 0.0f, forward.x);
+    return m_livePos + right * offset.x + glm::fvec3(0.0f, offset.y, 0.0f) + forward * offset.z;
+}
 
+glm::fvec3 WorldGuide::ZonePoint(const Game::GuideCard& card) const {
+    if (card.anchorHand < 0)
+        return LivePoint(card.zoneOffset);
+    const XrSpaceLocation& hand = m_hands[card.anchorHand];
+    return ToGLM(hand.pose.position) + ToGLM(hand.pose.orientation) * card.zoneOffset;
+}
+
+bool WorldGuide::IsCardOff(const Game::GuideCard& card) const {
+    if (card.when == Game::GuideWhen::WeaponInHand)
+        return !m_live.weaponInHand;
+    if (card.when == Game::GuideWhen::NoWeaponInHand)
+        return m_live.weaponInHand;
+    if (card.when == Game::GuideWhen::BowDrawn)
+        return !m_live.bowDrawn;
+    if (card.when == Game::GuideWhen::NoBowDrawn)
+        return m_live.bowDrawn;
+    return false;
+}
+
+void WorldGuide::UpdateProximity(float dt) {
     const float blend = 1.0f - std::exp(-dt * 10.0f);
     for (size_t i = 0; i < m_guide.count; i++) {
         const Game::GuideCard& card = m_guide.cards[i];
         float target = 0.0f;
-        if (card.zoneRadius > 0.0f) {
-            const glm::fvec3 zone = BodyPoint(card.zoneOffset);
-            for (const std::optional<glm::fvec3>& hand : hands) {
-                if (hand.has_value())
-                    target = std::max(target, 1.0f - glm::smoothstep(card.zoneRadius, card.zoneRadius * 2.0f, glm::distance(hand.value(), zone)));
+        if (card.zoneRadius > 0.0f && !IsCardOff(card)) {
+            const glm::fvec3 zone = ZonePoint(card);
+            for (size_t side = 0; side < m_hands.size(); side++) {
+                if ((int)side != card.anchorHand && (m_hands[side].locationFlags & XR_SPACE_LOCATION_POSITION_VALID_BIT) != 0)
+                    target = std::max(target, 1.0f - glm::smoothstep(card.zoneRadius, card.zoneRadius * 2.0f, glm::distance(ToGLM(m_hands[side].pose.position), zone)));
             }
         }
         m_proximity[i] += (target - m_proximity[i]) * blend;
     }
+}
+
+void WorldGuide::UpdateGaze(const std::array<XrView, 2>& views, float dt) {
+    const glm::fvec3 headPos = HeadPositionOf(views);
+    const glm::fvec3 forward = ToGLM(views[0].pose.orientation) * glm::fvec3(0.0f, 0.0f, -1.0f);
+    size_t best = m_guide.count;
+    float bestAngle = std::numeric_limits<float>::max();
+    for (size_t i = 0; i < m_guide.count; i++) {
+        const Game::GuideCard& card = m_guide.cards[i];
+        if (card.zoneRadius <= 0.0f || IsCardOff(card))
+            continue;
+        const glm::fvec3 toZone = ZonePoint(card) - headPos;
+        const float distance = glm::length(toZone);
+        if (distance < 1e-4f)
+            continue;
+        const float angle = std::acos(glm::clamp(glm::dot(toZone / distance, forward), -1.0f, 1.0f));
+        const float allowed = std::min(std::atan(card.zoneRadius / distance), glm::radians(10.0f)) + glm::radians(m_gaze[i] > 0.5f ? 16.0f : 4.0f);
+        if (angle < allowed && angle < bestAngle) {
+            best = i;
+            bestAngle = angle;
+        }
+    }
+    for (size_t i = 0; i < m_guide.count; i++) {
+        const float target = i == best ? 1.0f : 0.0f;
+        m_gaze[i] += (target - m_gaze[i]) * (1.0f - std::exp(-dt * (target > m_gaze[i] ? 3.5f : 3.0f)));
+    }
+}
+
+WorldGuide::Billboard WorldGuide::CardFrame(size_t index, const glm::fvec3& headPos) const {
+    const Game::GuideCard& card = m_guide.cards[index];
+    const glm::fvec3 resting = m_anchorPos + (BodyPoint(card.cardOffset) - m_anchorPos) * CardDistance;
+    const float docking = card.zoneRadius > 0.0f ? glm::smoothstep(0.0f, 1.0f, m_gaze[index]) : 0.0f;
+    glm::fvec3 center = resting;
+    if (docking > 0.0f) {
+        const glm::fvec3 zone = ZonePoint(card);
+        glm::fvec3 docked = zone + FacingHead(zone, headPos).up * (card.zoneRadius * 0.8f + m_halfSizes[index].y + 0.01f);
+        if (glm::distance(docked, headPos) < DockedMinDistance)
+            docked = headPos + glm::normalize(docked - headPos) * DockedMinDistance;
+        center = glm::mix(resting, docked, docking);
+    }
+    Billboard frame = FacingHead(center, headPos);
+    frame.scale = glm::distance(center, headPos) / CardReferenceDistance;
+    return frame;
 }
 
 bool WorldGuide::Prepare(const std::array<XrView, 2>& views) {
@@ -573,6 +804,14 @@ void WorldGuide::AddArrowCount(const glm::fvec3& headPos, float dt) {
 
 void WorldGuide::AddGuide(const std::array<XrView, 2>& views, std::chrono::steady_clock::time_point now, float dt) {
     const Game::Guide guide = Game::GetGuide();
+
+    if (!m_imagesPacked) {
+        if (std::optional<std::vector<Game::GuideImage>> images = Game::GetGuideImages()) {
+            PackImages(images.value());
+            m_imagesPacked = true;
+        }
+    }
+
     bool snap = false;
     if (guide.generation != m_generation) {
         m_generation = guide.generation;
@@ -582,6 +821,7 @@ void WorldGuide::AddGuide(const std::array<XrView, 2>& views, std::chrono::stead
             m_visible = true;
             m_fadeStart = now;
             m_proximity = {};
+            m_gaze = {};
             LayoutCards();
         }
         else if (m_visible) {
@@ -592,83 +832,318 @@ void WorldGuide::AddGuide(const std::array<XrView, 2>& views, std::chrono::stead
 
     const float elapsed = std::chrono::duration<float>(now - m_fadeStart).count();
     const float fade = glm::smoothstep(0.0f, 1.0f, m_visible ? elapsed / 0.35f : 1.0f - elapsed / 0.4f);
-    if (fade <= 0.0f || m_guide.count == 0)
-        return;
+    m_hands = VRManager::instance().XR->m_input.load().shared.poseLocation;
+    UpdateEquippedImages(now);
+    UpdateHoldRings(views, dt);
+    const bool drawCards = fade > 0.0f && m_guide.count > 0;
+    if (drawCards)
+        AddCards(views, dt, snap, fade);
+    else {
+        for (HoldRing& ring : m_holdRings)
+            ring.card = Game::MaxGuideCards;
+    }
+    AddHoldRings(views, drawCards ? fade : 0.0f);
 
+}
+
+glm::fvec2 WorldGuide::HeldImageCenter(const Game::GuideCard& card, glm::fvec2 left, uint8_t held) const {
+    std::optional<glm::fvec2> center;
+    float x = left.x;
+    for (uint8_t image : card.images) {
+        const ImageSlot* slot = FindImage(image);
+        if (slot == nullptr)
+            continue;
+        const float width = ImageHeight * slot->aspect;
+        if (!center.has_value() || image == held) {
+            center = glm::fvec2(x + width * 0.5f, left.y);
+            if (image == held)
+                break;
+        }
+        x += width + ImageGap;
+    }
+    return center.value_or(glm::fvec2(left.x + IconHeight * 0.5f, left.y));
+}
+
+// circles the held slot's item in its card's icon row
+void WorldGuide::AddCardHoldRing(const Billboard& frame, glm::fvec2 left, size_t index, float fade) {
+    for (const HoldRing& ring : m_holdRings) {
+        const float alpha = std::max(ring.alpha, ring.flash < 1.0f ? 1.0f - ring.flash : 0.0f) * fade;
+        if (ring.card != index || alpha <= 0.01f)
+            continue;
+        AddProgressRing(frame, HeldImageCenter(m_guide.cards[index], left, ring.image), ImageHeight * 0.64f, ring.progress, alpha, ring.flash);
+    }
+}
+
+void WorldGuide::AddCardHoldStack(const Billboard& frame, glm::fvec2 left, size_t index, float fade) {
+    for (const HoldRing& ring : m_holdRings) {
+        const float alpha = std::max(ring.alpha, ring.flash < 1.0f ? 1.0f - ring.flash : 0.0f) * fade;
+        if (ring.card != index || alpha <= 0.01f)
+            continue;
+        const Game::GuideCard& card = m_guide.cards[index];
+        AddStackedImages(frame, HeldImageCenter(card, left, ring.image), ImageHeight * 0.64f, card.cardOffset.x < 0.0f ? -1.0f : 1.0f, ring, alpha);
+    }
+}
+
+// more of what the menu holds slides out from behind the held item as the hold fills
+void WorldGuide::AddStackedImages(const Billboard& frame, glm::fvec2 center, float radius, float side, const HoldRing& ring, float alpha) {
+    const float spread = glm::smoothstep(0.03f, 0.4f, ring.flash < 1.0f ? 1.0f : ring.progress);
+    if (spread <= 0.0f)
+        return;
+    for (size_t k = ring.stack.size(); k-- > 0;) {
+        const ImageSlot* slot = FindImage(ring.stack[k]);
+        if (slot == nullptr)
+            continue;
+        const glm::fvec2 offset = center + glm::fvec2(side * (0.7f + 0.55f * (float)k), 0.5f + 0.4f * (float)k) * radius * spread;
+        const Billboard shifted = { frame.center + (frame.right * offset.x + frame.up * offset.y) * frame.scale, frame.right, frame.up, frame.scale };
+        const float discRadius = radius * (0.78f - 0.1f * (float)k);
+        const float stackAlpha = alpha * spread * (1.0f - 0.3f * (float)k);
+        AddSoftBox(shifted, glm::fvec2(discRadius), discRadius, 0.003f, Rgba(6, 10, 16, 0.6f * stackAlpha), KindSoftBox);
+        const float half = discRadius * 0.75f;
+        const glm::fvec2 extent = slot->aspect >= 1.0f ? glm::fvec2(half, half / slot->aspect) : glm::fvec2(half * slot->aspect, half);
+        AddQuad(shifted, -extent, extent, slot->uvMin, slot->uvMax, slot->tinted ? Rgba(110, 215, 255, 0.9f * stackAlpha) : Rgba(255, 255, 255, 0.9f * stackAlpha), glm::fvec4(0.0f), KindImage);
+    }
+}
+
+// a hook off the card's top that curls over its outer edge, for slots behind your shoulder
+void WorldGuide::AddBehindArrow(const Billboard& frame, glm::fvec2 half, float side, float alpha, const glm::fvec3& headPos) {
+    constexpr size_t SegmentCount = 16;
+    const glm::fvec2 start(side * half.x * 0.35f, half.y + 0.008f);
+    const glm::fvec2 control(side * (half.x + 0.022f), half.y + 0.042f);
+    const glm::fvec2 end(side * (half.x + 0.03f), half.y * 0.15f);
+    auto world = [&](glm::fvec2 p) { return frame.center + (frame.right * p.x + frame.up * p.y) * frame.scale; };
+
+    const glm::fvec2 along = glm::normalize(end - control);
+    const glm::fvec2 across(-along.y, along.x);
+    // a dark stroke under the light one keeps it readable against the sky
+    for (int pass = 0; pass < 2; pass++) {
+        const float width = (pass == 0 ? 0.0032f : 0.0014f) * frame.scale;
+        std::array<glm::fvec3, SegmentCount + 1> points = {};
+        std::array<float, SegmentCount + 1> widths = {};
+        std::array<uint32_t, SegmentCount + 1> colors = {};
+        for (size_t s = 0; s <= SegmentCount; s++) {
+            const float t = (float)s / (float)SegmentCount;
+            const float strength = alpha * glm::mix(0.1f, 1.0f, t);
+            points[s] = world((1.0f - t) * (1.0f - t) * start + 2.0f * (1.0f - t) * t * control + t * t * end);
+            widths[s] = width;
+            colors[s] = pass == 0 ? Rgba(6, 10, 16, 0.35f * strength) : WarmWhite(strength);
+        }
+        AddRibbon(points, widths, colors, headPos);
+
+        for (float wing : { -1.0f, 1.0f }) {
+            const std::array<glm::fvec3, 2> head = { world(end - along * 0.009f + across * (wing * 0.007f)), world(end) };
+            const std::array<float, 2> headWidths = { width, width };
+            const uint32_t color = pass == 0 ? Rgba(6, 10, 16, 0.35f * alpha) : WarmWhite(alpha);
+            const std::array<uint32_t, 2> headColors = { color, color };
+            AddRibbon(head, headWidths, headColors, headPos);
+        }
+    }
+}
+
+void WorldGuide::AddCards(const std::array<XrView, 2>& views, float dt, bool snap, float fade) {
     FollowHead(views, dt, snap);
     UpdateProximity(dt);
+    UpdateGaze(views, dt);
+    MatchHoldRingsToCards();
+
+    if (m_layoutUsesImages != m_imagesUploaded)
+        LayoutCards();
 
     const glm::fvec3 headPos = HeadPositionOf(views);
     const float titleScale = TitleHeight / GlyphPixels;
     const float hintScale = HintHeight / GlyphPixels;
-    const float iconScale = IconHeight / GlyphPixels;
 
     const std::array<glm::fvec2, Game::MaxGuideCards>& halfSizes = m_halfSizes;
 
-    const float focus = glm::smoothstep(0.6f, 1.0f, *std::max_element(m_proximity.begin(), m_proximity.begin() + m_guide.count));
+    std::array<float, Game::MaxGuideCards> highlights = {};
+    for (size_t i = 0; i < m_guide.count; i++)
+        highlights[i] = std::max(m_proximity[i], m_gaze[i]);
+    for (const HoldRing& ring : m_holdRings) {
+        if (ring.card < m_guide.count)
+            highlights[ring.card] = std::max(highlights[ring.card], std::max(ring.alpha, ring.flash < 1.0f ? 1.0f - ring.flash : 0.0f));
+    }
+    const float focus = glm::smoothstep(0.6f, 1.0f, *std::max_element(highlights.begin(), highlights.begin() + m_guide.count));
     std::array<float, Game::MaxGuideCards> cardAlphas = {};
     for (size_t i = 0; i < m_guide.count; i++)
-        cardAlphas[i] = fade * glm::mix(1.0f, glm::mix(0.6f, 1.0f, m_proximity[i]), focus);
+        cardAlphas[i] = fade * glm::mix(1.0f, glm::mix(0.6f, 1.0f, highlights[i]), focus) * (IsCardOff(m_guide.cards[i]) ? 0.35f : 1.0f);
 
     for (size_t i = 0; i < m_guide.count; i++) {
         const Game::GuideCard& card = m_guide.cards[i];
-        if (card.zoneRadius <= 0.0f)
+        if (card.zoneRadius <= 0.0f || IsCardOff(card) || card.behindHead)
             continue;
-        const glm::fvec3 zone = BodyPoint(card.zoneOffset);
-        AddZone(zone, card.zoneRadius, headPos, cardAlphas[i], m_proximity[i]);
+        const glm::fvec3 zone = ZonePoint(card);
+        if (card.showZone)
+            AddZone(zone, card.zoneRadius, headPos, cardAlphas[i], highlights[i]);
+        for (const HoldRing& ring : m_holdRings) {
+            const float ringAlpha = std::max(ring.alpha, ring.flash < 1.0f ? 1.0f - ring.flash : 0.0f) * fade;
+            if (ring.card == i && ringAlpha > 0.01f)
+                AddProgressRing(FacingHead(zone, headPos), glm::fvec2(0.0f), std::min(card.zoneRadius * 0.9f, glm::distance(zone, headPos) * 0.2f), ring.progress, ringAlpha, ring.flash);
+        }
 
-        const Billboard frame = FacingHead(BodyPoint(card.cardOffset), headPos);
+        const Billboard frame = CardFrame(i, headPos);
         const glm::fvec3 toZone = zone - frame.center;
         const glm::fvec2 planar(glm::dot(toZone, frame.right), glm::dot(toZone, frame.up));
-        const float reach = std::min(std::abs(planar.x) > 1e-5f ? halfSizes[i].x / std::abs(planar.x) : std::numeric_limits<float>::max(), std::abs(planar.y) > 1e-5f ? halfSizes[i].y / std::abs(planar.y) : std::numeric_limits<float>::max());
+        const glm::fvec2 half = halfSizes[i] * frame.scale;
+        const float reach = std::min(std::abs(planar.x) > 1e-5f ? half.x / std::abs(planar.x) : std::numeric_limits<float>::max(), std::abs(planar.y) > 1e-5f ? half.y / std::abs(planar.y) : std::numeric_limits<float>::max());
         if (reach >= 1.0f || reach == std::numeric_limits<float>::max())
             continue;
 
         const glm::fvec3 start = frame.center + (frame.right * planar.x + frame.up * planar.y) * reach;
         const glm::fvec3 end = zone - glm::normalize(zone - start) * card.zoneRadius * 0.5f;
-        const glm::fvec3 middle = (start + end) * 0.5f;
-        const glm::fvec3 bulge = glm::normalize(middle - headPos) * glm::length(end - start) * 0.22f;
-        const glm::fvec3 control = middle + bulge;
+        const glm::fvec3 control = (start + end) * 0.5f;
 
         constexpr size_t SegmentCount = 24;
         std::array<glm::fvec3, SegmentCount + 1> points = {};
         std::array<float, SegmentCount + 1> widths = {};
         std::array<uint32_t, SegmentCount + 1> colors = {};
-        const float lineAlpha = glm::mix(0.3f, 0.85f, m_proximity[i]) * cardAlphas[i];
+        const float lineAlpha = glm::mix(0.25f, 0.7f, highlights[i]) * cardAlphas[i];
         for (size_t s = 0; s <= SegmentCount; s++) {
             const float t = (float)s / (float)SegmentCount;
             points[s] = (1.0f - t) * (1.0f - t) * start + 2.0f * (1.0f - t) * t * control + t * t * end;
-            widths[s] = 0.0035f;
-            colors[s] = Rgba(110, 215, 255, glm::smoothstep(0.0f, 1.0f, t) * (1.0f - glm::smoothstep(0.85f, 1.0f, t) * 0.6f) * lineAlpha);
+            widths[s] = 0.0012f * frame.scale;
+            colors[s] = WarmWhite(lineAlpha);
         }
         AddRibbon(points, widths, colors, headPos);
     }
 
     for (size_t i = 0; i < m_guide.count; i++) {
         const Game::GuideCard& card = m_guide.cards[i];
-        const Billboard frame = FacingHead(BodyPoint(card.cardOffset), headPos);
+        const Billboard frame = CardFrame(i, headPos);
         const glm::fvec2 half = halfSizes[i];
         const float radius = std::min(half.x, half.y);
         const float cardAlpha = cardAlphas[i];
 
-        if (m_proximity[i] > 0.01f)
-            AddSoftBox(frame, half, radius, 0.02f, Rgba(110, 215, 255, 0.35f * m_proximity[i] * cardAlpha), KindGlowBox);
-        AddSoftBox(frame, half, radius, 0.012f, Rgba(6, 10, 16, 0.5f * cardAlpha), KindSoftBox);
+        AddSoftBox(frame, half, radius, 0.006f, Rgba(6, 10, 16, 0.62f * cardAlpha), KindSoftBox);
+        if (highlights[i] > 0.01f)
+            AddSoftBox(frame, half, radius, 0.0012f, Gold(0.9f * highlights[i] * cardAlpha), KindGlowBox);
 
         float top = half.y - LabelPadding;
         if (card.title != nullptr) {
-            const float rowY = top - IconHeight * 0.5f;
-            float penX = -m_titleWidths[i] * 0.5f;
-            if (card.icon != nullptr) {
-                AddIcon(frame, glm::fvec2(penX + IconHeight * 0.5f, rowY), card.icon, iconScale, Rgba(110, 215, 255, cardAlpha));
-                penX += IconHeight + IconGap;
-            }
-            AddText(frame, glm::fvec2(penX, rowY - m_capHeight * titleScale * 0.5f), card.title, titleScale, Rgba(255, 255, 255, cardAlpha), 0.05f);
-            top -= IconHeight + LineGap;
+            const float rowHeight = IconRowHeight(card);
+            const float rowY = top - rowHeight * 0.5f;
+            const float penX = -m_titleWidths[i] * 0.5f;
+            AddCardHoldStack(frame, glm::fvec2(penX, rowY), i, fade);
+            AddIconRow(frame, glm::fvec2(penX, rowY), card, cardAlpha);
+            AddCardHoldRing(frame, glm::fvec2(penX, rowY), i, fade);
+            AddText(frame, glm::fvec2(penX + IconRowWidth(card), rowY - m_capHeight * titleScale * 0.5f), card.title, titleScale, Rgba(255, 255, 255, cardAlpha), 0.05f);
+            top -= rowHeight + LineGap;
         }
         if (card.hint != nullptr) {
             const float rowY = top - HintHeight * 0.5f;
             AddText(frame, glm::fvec2(-m_hintWidths[i] * 0.5f, rowY - m_capHeight * hintScale * 0.5f), card.hint, hintScale, Rgba(196, 210, 224, 0.85f * cardAlpha), 0.0f);
+        }
+        if (card.behindHead && !IsCardOff(card))
+            AddBehindArrow(frame, half, card.cardOffset.x < 0.0f ? -1.0f : 1.0f, glm::mix(0.45f, 0.95f, highlights[i]) * cardAlpha, headPos);
+    }
+}
+
+static constexpr float HoldFlashSeconds = 0.35f;
+
+void WorldGuide::UpdateHoldRings(const std::array<XrView, 2>& views, float dt) {
+    m_live = Game::GetGuideLive();
+    const std::array<Game::GuideHold, 2>& holds = m_live.holds;
+    const OpenXR::InputState input = VRManager::instance().XR->m_input.load();
+    const glm::fvec3 headPos = HeadPositionOf(views);
+    const glm::fvec3 right = ToGLM(views[0].pose.orientation) * glm::fvec3(1.0f, 0.0f, 0.0f);
+
+    for (size_t side = 0; side < m_holdRings.size(); side++) {
+        HoldRing& ring = m_holdRings[side];
+        const Game::GuideHold& hold = holds[side];
+        if (hold.completions != ring.completions) {
+            ring.flash = ring.alpha > 0.01f ? 0.0f : 1.0f;
+            ring.completions = hold.completions;
+            ring.progress = 1.0f;
+        }
+        else if (ring.flash < 1.0f)
+            ring.flash = std::min(1.0f, ring.flash + dt / HoldFlashSeconds);
+
+        const XrSpaceLocation& hand = input.shared.poseLocation[side];
+        const bool handValid = (hand.locationFlags & XR_SPACE_LOCATION_POSITION_VALID_BIT) != 0;
+        const bool showing = hold.active && hold.progress > 0.0f;
+        if (showing) {
+            if (!ring.held && ring.alpha <= 0.01f && ring.flash >= 1.0f)
+                ring.side = handValid ? (glm::dot(ToGLM(hand.pose.position) - headPos, right) < 0.0f ? -1.0f : 1.0f) : (side == 0 ? -1.0f : 1.0f);
+            ring.alpha = std::min(1.0f, ring.alpha + dt * 12.0f);
+            ring.progress = hold.progress;
+            ring.image = hold.image;
+            ring.skipped = hold.skipped;
+            ring.stack = hold.stack;
+            ring.hasHand = handValid;
+            if (handValid)
+                ring.hand = ToGLM(hand.pose.position);
+        }
+        else {
+            // a hold let go early drains back out instead of vanishing
+            if (ring.flash >= 1.0f)
+                ring.progress = std::max(0.0f, ring.progress - dt * 4.0f);
+            ring.alpha = std::max(0.0f, ring.alpha - dt * 8.0f);
+        }
+        ring.held = showing;
+    }
+}
+
+void WorldGuide::MatchHoldRingsToCards() {
+    for (HoldRing& ring : m_holdRings) {
+        if (!ring.held)
+            continue;
+        ring.card = Game::MaxGuideCards;
+        if (!ring.hasHand)
+            continue;
+        float best = std::numeric_limits<float>::max();
+        for (size_t i = 0; i < m_guide.count; i++) {
+            const Game::GuideCard& card = m_guide.cards[i];
+            if (card.zoneRadius <= 0.0f || IsCardOff(card))
+                continue;
+            const float distance = glm::distance(ring.hand, ZonePoint(card));
+            if (distance < card.zoneRadius * 2.5f && distance < best) {
+                best = distance;
+                ring.card = i;
+            }
+        }
+    }
+}
+
+void WorldGuide::AddProgressRing(const Billboard& frame, glm::fvec2 center, float radius, float progress, float alpha, float flash) {
+    AddQuad(frame, center - glm::fvec2(radius), center + glm::fvec2(radius), glm::fvec2(-1.0f, 1.0f), glm::fvec2(1.0f, -1.0f), Gold(alpha), glm::fvec4(flash < 1.0f ? 1.0f : progress, 0.8f, 0.25f, 0.0f), KindRing);
+    if (flash < 1.0f) {
+        const float flashRadius = radius * (1.0f + 0.4f * flash);
+        AddQuad(frame, center - glm::fvec2(flashRadius), center + glm::fvec2(flashRadius), glm::fvec2(-1.0f, 1.0f), glm::fvec2(1.0f, -1.0f), WarmWhite((1.0f - flash) * (1.0f - flash)), glm::fvec4(1.0f, 0.86f, 0.0f, 0.5f), KindRing);
+    }
+}
+
+// off to the side of the reaching hand, the shoulder slots are behind the head; the guide shows it on its card instead
+void WorldGuide::AddHoldRings(const std::array<XrView, 2>& views, float fade) {
+    constexpr float RingRadius = 0.022f;
+    const glm::fvec3 headPos = HeadPositionOf(views);
+    const glm::fquat headRotation = ToGLM(views[0].pose.orientation);
+    const glm::fvec3 forward = headRotation * glm::fvec3(0.0f, 0.0f, -1.0f);
+    const glm::fvec3 right = headRotation * glm::fvec3(1.0f, 0.0f, 0.0f);
+    const glm::fvec3 up = headRotation * glm::fvec3(0.0f, 1.0f, 0.0f);
+
+    for (const HoldRing& ring : m_holdRings) {
+        const float flashing = ring.flash < 1.0f ? 1.0f - ring.flash : 0.0f;
+        const float shownInGuide = ring.card < m_guide.count ? fade : 0.0f;
+        const float alpha = std::max(ring.alpha, flashing) * (1.0f - shownInGuide);
+        if (alpha <= 0.01f)
+            continue;
+
+        const Billboard frame = FacingHead(headPos + forward * 0.55f + right * (ring.side * 0.15f) - up * 0.11f, headPos);
+        AddStackedImages(frame, glm::fvec2(0.0f), RingRadius, ring.side, ring, alpha);
+        AddSoftBox(frame, glm::fvec2(RingRadius), RingRadius, 0.005f, Rgba(6, 10, 16, 0.45f * alpha), KindSoftBox);
+        AddProgressRing(frame, glm::fvec2(0.0f), RingRadius, ring.progress, alpha, ring.flash);
+        if (const ImageSlot* slot = FindImage(ring.image)) {
+            const float half = RingRadius * 0.58f;
+            const glm::fvec2 extent = slot->aspect >= 1.0f ? glm::fvec2(half, half / slot->aspect) : glm::fvec2(half * slot->aspect, half);
+            AddQuad(frame, -extent, extent, slot->uvMin, slot->uvMax, slot->tinted ? Rgba(110, 215, 255, 0.85f * alpha) : Rgba(255, 255, 255, 0.85f * alpha), glm::fvec4(0.0f), KindImage);
+        }
+        // the item this slot opens in the other case, small and faded on the outer side
+        if (const ImageSlot* slot = FindImage(ring.skipped)) {
+            const float discRadius = RingRadius * 0.6f;
+            const glm::fvec2 center(ring.side * RingRadius * 1.8f, -RingRadius * 0.35f);
+            const Billboard skippedFrame = { frame.center + (frame.right * center.x + frame.up * center.y) * frame.scale, frame.right, frame.up, frame.scale };
+            AddSoftBox(skippedFrame, glm::fvec2(discRadius), discRadius, 0.003f, Rgba(6, 10, 16, 0.45f * alpha), KindSoftBox);
+            const float half = discRadius * 0.75f;
+            const glm::fvec2 extent = slot->aspect >= 1.0f ? glm::fvec2(half, half / slot->aspect) : glm::fvec2(half * slot->aspect, half);
+            AddQuad(skippedFrame, -extent, extent, slot->uvMin, slot->uvMax, slot->tinted ? Rgba(110, 215, 255, 0.4f * alpha) : Rgba(255, 255, 255, 0.4f * alpha), glm::fvec4(0.0f), KindImage);
         }
     }
 }
@@ -700,6 +1175,13 @@ void WorldGuide::Render(VkCommandBuffer commandBuffer, const RND_VkBackend::Rend
         .viewProjection = ProjectionOf(view.fov) * viewMatrix,
         .srgbEncode = target.srgbEncodeInShader ? 1.0f : 0.0f,
     };
+
+    if (m_imagesPacked && (!m_imagesUploaded || m_imagesDirty)) {
+        m_imageTexture->vkUpload(commandBuffer, m_imagePixels.data(), m_imagePixels.size());
+        m_lastImageUpload = std::chrono::steady_clock::now();
+        m_imagesUploaded = true;
+        m_imagesDirty = false;
+    }
 
     VkRenderPassBeginInfo beginInfo = { VK_STRUCTURE_TYPE_RENDER_PASS_BEGIN_INFO };
     beginInfo.renderPass = m_renderPass;

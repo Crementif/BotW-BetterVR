@@ -8,6 +8,7 @@
 #include "game/botw/debug/debug_hooks.h"
 #include "game/botw/debug/weapon_attack_debugger.h"
 #include "game/botw/input/controls.h"
+#include "game/botw/interface/guide_images.h"
 #include "game/botw/interface/interface_hooks.h"
 #include "game/botw/player/bow.h"
 #include "game/botw/player/magnesis.h"
@@ -92,6 +93,18 @@ bool Game::UsesBlackBars() {
 
 Game::Guide Game::GetGuide() {
     return Controls::GetGuide();
+}
+
+std::optional<std::vector<Game::GuideImage>> Game::GetGuideImages() {
+    return GuideImages::GetDecoded();
+}
+
+Game::GuideEquipped Game::GetGuideEquipped() {
+    return GuideImages::GetEquipped();
+}
+
+Game::GuideLive Game::GetGuideLive() {
+    return Controls::GetGuideLive();
 }
 
 uint32_t Game::GetSharedMemoryAddress() {

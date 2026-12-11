@@ -2,6 +2,7 @@
 #include "interface_hooks.h"
 #include "cemu/cemu_host.h"
 #include "game/botw/game_state.h"
+#include "guide_images.h"
 #include "game/botw/camera/stereo_view.h"
 #include "game/botw/player/hand_aim.h"
 #include "game/botw/player/roomscale.h"
@@ -158,4 +159,5 @@ void Interface::RegisterHooks() {
     CemuHost::RegisterHook("hook_CreateNewScreen", &hook_CreateNewScreen);
     CemuHost::RegisterHook("hook_PlaceScreenMarker", &hook_PlaceScreenMarker);
     CemuHost::RegisterHook("hook_FixUIBlending", &hook_FixUIBlending);
+    GuideImages::RegisterHooks();
 }

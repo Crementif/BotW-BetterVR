@@ -74,6 +74,7 @@
 // Xlib's macros clash with enum values like EquipType::None
 #undef None
 #undef Status
+#undef Always
 
 // ImGui includes
 #define IMGUI_DEFINE_MATH_OPERATORS
