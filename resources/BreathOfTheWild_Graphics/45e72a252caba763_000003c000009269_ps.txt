@@ -58,6 +58,7 @@ return floatBitsToInt(clamp(intBitsToFloat(v), 0.0, 1.0));
 }
 float mul_nonIEEE(float a, float b){ if( a == 0.0 || b == 0.0 ) return 0.0; return a*b; }
 const float resScale = $shadowRes;
+const float shadowDistanceScale = $shadowFarEnd;
 
 // The cascades are fitted to the headset's wide view by depth, so a pixel near the edge of the view can lie outside the
 // cascade its depth picks. Such a pixel moves to the next cascade that holds it, and past the last one to the world shadow.
@@ -76,6 +77,26 @@ float vrCascadeCoverage(int cascade, vec3 viewPos)
     vec2 uv = vrCascadeUV(cascade, viewPos);
     vec2 edge = min(uv, 1.0 - uv);
     return clamp(min(edge.x, edge.y) / VR_CASCADE_EDGE, 0.0, 1.0);
+}
+
+const float VR_CASCADE_BLEND = 0.25;
+float vrBlendT = 0.0;
+float vrNextShadow = 1.0;
+
+float vrCascadeShadow(int cascade, vec3 viewPos, float bias)
+{
+    int row = 42 + cascade * 4;
+    vec4 pos = vec4(viewPos, 1.0);
+    float w = dot(uf_blockPS1[row + 3], pos);
+    vec2 uv = vec2(dot(uf_blockPS1[row], pos), dot(uf_blockPS1[row + 1], pos)) / w;
+    float ref = clamp(max(dot(uf_blockPS1[row + 2], pos) / w - bias, 1e-5), 0.0, 1.0);
+    vec2 h = uf_blockPS6[53].xy / resScale * 0.5;
+    float layer = float(cascade);
+    float s = texture(textureUnitPS7, vec4(uv + vec2(h.x, h.y), layer, ref));
+    s += texture(textureUnitPS7, vec4(uv + vec2(-h.x, h.y), layer, ref));
+    s += texture(textureUnitPS7, vec4(uv + vec2(h.x, -h.y), layer, ref));
+    s += texture(textureUnitPS7, vec4(uv + vec2(-h.x, -h.y), layer, ref));
+    return s * 0.25;
 }
 
 void main()
@@ -186,7 +207,7 @@ R123i.w = floatBitsToInt(mul_nonIEEE(intBitsToFloat(R7i.y),uf_blockPS6[45].y) + 
 R0i.x = floatBitsToInt(mul_nonIEEE(-(intBitsToFloat(R127i.y)),intBitsToFloat(R126i.w)) + intBitsToFloat(PV1iw));
 // 9
 R127i.x = floatBitsToInt(mul_nonIEEE(intBitsToFloat(R9i.z),uf_blockPS6[43].z) + intBitsToFloat(R124i.z));
-R127i.y = floatBitsToInt(-(intBitsToFloat(R9i.z)) * intBitsToFloat(0x3d4ccccd));
+R127i.y = floatBitsToInt(length(vec3(intBitsToFloat(R6i.x), intBitsToFloat(R7i.y), intBitsToFloat(R9i.z))) * intBitsToFloat(0x3d4ccccd));
 R127i.z = R127i.w & 0x2;
 R127i.w = floatBitsToInt(mul_nonIEEE(intBitsToFloat(R9i.z),uf_blockPS6[45].z) + intBitsToFloat(R123i.w));
 R9i.w = 0x3f800000;
@@ -195,7 +216,7 @@ R124i.x = floatBitsToInt(dot(vec4(-(intBitsToFloat(R0i.x)),-(intBitsToFloat(R0i.
 PV0iy = R124i.x;
 PV0iz = R124i.x;
 PV0iw = R124i.x;
-R1i.x = floatBitsToInt(-(uf_blockPS6[53].w) * intBitsToFloat(0x3d4ccccd) + intBitsToFloat(R127i.y));
+R1i.x = floatBitsToInt(-(uf_blockPS6[53].w * shadowDistanceScale) * intBitsToFloat(0x3d4ccccd) + intBitsToFloat(R127i.y));
 R1i.x = clampFI32(R1i.x);
 // 11
 R9i.x = floatBitsToInt(uf_blockPS6[43].w + intBitsToFloat(R127i.x));
@@ -205,7 +226,7 @@ PS1i = floatBitsToInt(1.0 / intBitsToFloat(R125i.x));
 R2i.x = floatBitsToInt(mul_nonIEEE(intBitsToFloat(R124i.y), intBitsToFloat(PS1i)));
 R1i.y = floatBitsToInt(mul_nonIEEE(intBitsToFloat(R4i.z), intBitsToFloat(PS1i)));
 R1i.z = floatBitsToInt(mul_nonIEEE(intBitsToFloat(R3i.z), intBitsToFloat(PS1i)));
-R10i.w = floatBitsToInt(-(uf_blockPS6[53].z) * intBitsToFloat(0x3d4ccccd) + intBitsToFloat(R127i.y));
+R10i.w = floatBitsToInt(-(uf_blockPS6[53].z * shadowDistanceScale) * intBitsToFloat(0x3d4ccccd) + intBitsToFloat(R127i.y));
 R10i.w = clampFI32(R10i.w);
 PS0i = floatBitsToInt(1.0 / intBitsToFloat(R125i.w));
 // 13
@@ -362,6 +383,15 @@ if (vrCascade != vrDepthCascade) {
     R8i.z = R6i.z;
 }
 R12i.w = floatBitsToInt(min(intBitsToFloat(R12i.w), vrCascadeCoverage(vrCascade, vrViewPos)));
+if (vrCascade < VR_LAST_CASCADE) {
+    float vrSplit = vrCascade == 0 ? uf_blockPS1[58].x : uf_blockPS1[58].y;
+    vrBlendT = smoothstep(vrSplit * (1.0 - VR_CASCADE_BLEND), vrSplit, -vrViewPos.z);
+    if (vrBlendT > 0.0 && vrCascadeCoverage(vrCascade + 1, vrViewPos) >= 1.0) {
+        vrNextShadow = vrCascadeShadow(vrCascade + 1, vrViewPos, intBitsToFloat(R2i.w));
+    } else {
+        vrBlendT = 0.0;
+    }
+}
 // 7
 PV1ix = floatBitsToInt(mul_nonIEEE(intBitsToFloat(R127i.z), intBitsToFloat(R4i.x)));
 R127i.y = floatBitsToInt(mul_nonIEEE(intBitsToFloat(R127i.z), intBitsToFloat(R5i.x)));
@@ -428,6 +458,7 @@ PV0iz = floatBitsToInt(intBitsToFloat(PV0iz) / 2.0);
 R123i.z = floatBitsToInt(intBitsToFloat(R1i.w) * 0.5 + intBitsToFloat(PV0iz));
 // 2
 R126i.y = floatBitsToInt((intBitsToFloat(R8i.z) * 0.5 + intBitsToFloat(R123i.z))/2.0);
+R126i.y = floatBitsToInt(mix(intBitsToFloat(R126i.y), vrNextShadow, vrBlendT));
 // 3
 PV1ix = floatBitsToInt(-(intBitsToFloat(R126i.y)) + 1.0);
 // 4

@@ -21,6 +21,7 @@
 // Shadow 2x2 box blur fix
 // shader dumped from BotW v1.4.0, using Cemu 1.11.1
 const float resScale = $shadowRes;
+const float shadowDistanceScale = $shadowFarEnd;
 
 UNIFORM_BUFFER_LAYOUT(33, 1, 7) uniform uniformBlockPS1
 {
@@ -82,6 +83,26 @@ float vrCascadeCoverage(int cascade, vec3 viewPos)
     vec2 uv = vrCascadeUV(cascade, viewPos);
     vec2 edge = min(uv, 1.0 - uv);
     return clamp(min(edge.x, edge.y) / VR_CASCADE_EDGE, 0.0, 1.0);
+}
+
+const float VR_CASCADE_BLEND = 0.25;
+float vrBlendT = 0.0;
+float vrNextShadow = 1.0;
+
+float vrCascadeShadow(int cascade, vec3 viewPos)
+{
+    int row = 42 + cascade * 4;
+    vec4 pos = vec4(viewPos, 1.0);
+    float w = dot(uf_blockPS1[row + 3], pos);
+    vec2 uv = vec2(dot(uf_blockPS1[row], pos), dot(uf_blockPS1[row + 1], pos)) / w;
+    float ref = clamp(dot(uf_blockPS1[row + 2], pos) / w - 0.002 - float(cascade) * 0.0005, 0.0, 1.0);
+    vec2 h = uf_blockPS6[53].xy / resScale * 0.5;
+    float layer = float(cascade);
+    float s = texture(textureUnitPS8, vec4(uv + vec2(h.x, h.y), layer, ref));
+    s += texture(textureUnitPS8, vec4(uv + vec2(-h.x, h.y), layer, ref));
+    s += texture(textureUnitPS8, vec4(uv + vec2(h.x, -h.y), layer, ref));
+    s += texture(textureUnitPS8, vec4(uv + vec2(-h.x, -h.y), layer, ref));
+    return s * 0.25;
 }
 
 void main()
@@ -211,7 +232,7 @@ R4i.x = floatBitsToInt(mul_nonIEEE(intBitsToFloat(R127i.x), intBitsToFloat(PS1i)
 R4i.y = floatBitsToInt(mul_nonIEEE(intBitsToFloat(R127i.w), intBitsToFloat(PS1i)));
 R125i.z = floatBitsToInt(mul_nonIEEE(uf_blockPS1[18].y, uf_blockPS1[18].z));
 PV0i.z = R125i.z;
-R127i.w = floatBitsToInt(-(intBitsToFloat(R12i.z)) * intBitsToFloat(0x3d4ccccd));
+R127i.w = floatBitsToInt(length(vec3(intBitsToFloat(R3i.x), intBitsToFloat(R8i.y), intBitsToFloat(R12i.z))) * intBitsToFloat(0x3d4ccccd));
 R2i.z = floatBitsToInt(mul_nonIEEE(intBitsToFloat(backupReg0i), intBitsToFloat(PS1i)));
 PS0i = R2i.z;
 // 9
@@ -239,7 +260,7 @@ PV1i.x = R124i.x;
 PV1i.y = R124i.x;
 PV1i.z = R124i.x;
 PV1i.w = R124i.x;
-R2i.x = floatBitsToInt((-(uf_blockPS6[53].w) * intBitsToFloat(0x3d4ccccd) + intBitsToFloat(R127i.w)));
+R2i.x = floatBitsToInt((-(uf_blockPS6[53].w * shadowDistanceScale) * intBitsToFloat(0x3d4ccccd) + intBitsToFloat(R127i.w)));
 R2i.x = clampFI32(R2i.x);
 PS1i = R2i.x;
 // 12
@@ -261,7 +282,7 @@ PS1i = R6i.x;
 R5i.x = floatBitsToInt((intBitsToFloat(R125i.x) * intBitsToFloat(0x3d156fb9) + intBitsToFloat(R126i.z)));
 R5i.y = floatBitsToInt((intBitsToFloat(R127i.z) * intBitsToFloat(0x3d156fb9) + intBitsToFloat(R127i.y)));
 R13i.z = floatBitsToInt(uf_blockPS6[45].w + intBitsToFloat(R126i.x));
-R12i.w = floatBitsToInt((-(uf_blockPS6[53].z) * intBitsToFloat(0x3d4ccccd) + intBitsToFloat(R127i.w)));
+R12i.w = floatBitsToInt((-(uf_blockPS6[53].z * shadowDistanceScale) * intBitsToFloat(0x3d4ccccd) + intBitsToFloat(R127i.w)));
 R12i.w = clampFI32(R12i.w);
 PS0i = floatBitsToInt(1.0 / intBitsToFloat(R125i.y));
 // 15
@@ -456,6 +477,15 @@ if (vrCascade != R3i.w) {
     R11i.z = R1i.y;
 }
 R14i.w = floatBitsToInt(min(intBitsToFloat(R14i.w), vrCascadeCoverage(vrCascade, vrViewPos)));
+if (vrCascade < VR_LAST_CASCADE) {
+    float vrSplit = vrCascade == 0 ? uf_blockPS1[58].x : uf_blockPS1[58].y;
+    vrBlendT = smoothstep(vrSplit * (1.0 - VR_CASCADE_BLEND), vrSplit, -vrViewPos.z);
+    if (vrBlendT > 0.0 && vrCascadeCoverage(vrCascade + 1, vrViewPos) >= 1.0) {
+        vrNextShadow = vrCascadeShadow(vrCascade + 1, vrViewPos);
+    } else {
+        vrBlendT = 0.0;
+    }
+}
 // 6
 PV0i.x = floatBitsToInt(mul_nonIEEE(intBitsToFloat(PV1i.x), intBitsToFloat(R5i.x)));
 R127i.y = floatBitsToInt(mul_nonIEEE(intBitsToFloat(PV1i.x), intBitsToFloat(R6i.x)));
@@ -621,6 +651,9 @@ backupReg0i = R4i.z;
 R4i.z = floatBitsToInt(mul_nonIEEE(intBitsToFloat(backupReg0i), intBitsToFloat(R5i.z)));
 }
 activeMaskStackC[2] = activeMaskStack[1] == true && activeMaskStackC[1] == true;
+if (activeMaskStackC[2] == true && vrBlendT > 0.0) {
+    R4i.z = floatBitsToInt(mix(intBitsToFloat(R4i.z), vrNextShadow, vrBlendT));
+}
 if( activeMaskStackC[2] == true ) {
 R0i.x = floatBitsToInt(texture(textureUnitPS6, intBitsToFloat(R15i.xy)).x);
 R0i.y = floatBitsToInt(texture(textureUnitPS6, intBitsToFloat(R16i.xy)).x);

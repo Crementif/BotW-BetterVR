@@ -40,3 +40,37 @@ clrlwi r3, r9, 24
 blr
 
 0x039DDFC4 = ba stub_skipDepthShadow
+
+
+; Shadow draw distance
+; Scales how far the last shadow cascade reaches, the shaders push the shadow fade out by the same amount.
+
+shadowDistanceScale:
+.float $shadowFarEnd
+
+custom_scaleLastCascadeFar:
+lis r12, shadowDistanceScale@ha
+lfs f2, shadowDistanceScale@l(r12)
+fmuls f2, f0, f2
+blr
+
+0x03B0AA44 = bla custom_scaleLastCascadeFar
+
+; end the first shadow cascade at 5 m instead of 2.1 m, scaled by the draw distance preset
+
+shadowFirstSplit:
+.float (5.0 * $shadowNearbyEnd)
+
+custom_setFirstShadowSplit:
+lwz r11, 0x1C8(r29)
+cmpwi r11, 3
+blt firstShadowSplit_ret
+lwz r11, 0x238(r29)
+lis r12, shadowFirstSplit@ha
+lwz r12, shadowFirstSplit@l(r12)
+stw r12, 4(r11)
+firstShadowSplit_ret:
+li r9, 3
+blr
+
+0x039E1254 = bla custom_setFirstShadowSplit

@@ -59,3 +59,6 @@ blr
 
 ; pick each model's mesh by its distance from the head instead of its view depth
 0x039F5E70 = ba import.coreinit.hook_MeshDetailDepth
+
+; fit the shadow cascades without the view-warped (LiSPSM) matrix, whose sharpness follows the head pitch
+0x03B0FE48 = li r5, 1
