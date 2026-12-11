@@ -15,6 +15,7 @@ public:
     // AMD GPU FIX: srcLayout parameter to specify the actual source image layout
     // If srcLayout is TRANSFER_SRC_OPTIMAL, assume caller has already transitioned and skip internal transitions
     void vkCopyFromImage(VkCommandBuffer cmdBuffer, VkImage srcImage, uint32_t srcLayer = 0);
+    void vkBlitFromImage(VkCommandBuffer cmdBuffer, VkImage srcImage, VkExtent2D srcExtent, uint32_t srcLayer = 0);
 
     // the staging buffer lives until vkReleaseStaging, which the caller may only call once the copy has executed
     void vkUpload(VkCommandBuffer cmdBuffer, const void* data, size_t size);

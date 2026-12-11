@@ -202,7 +202,8 @@ public:
 
         void InitTextures(VkCommandBuffer cmdBuffer);
         FrameSync* CopyColorToLayer(OpenXR::EyeSide side, VkCommandBuffer copyCmdBuffer, VkImage image, long frameIdx, uint32_t layer = 0);
-        FrameSync* CopyDepthToLayer(OpenXR::EyeSide side, VkCommandBuffer copyCmdBuffer, VkImage image, long frameIdx, uint32_t layer = 0);
+        FrameSync* CopyDepthToLayer(OpenXR::EyeSide side, VkCommandBuffer copyCmdBuffer, VkImage image, VkExtent2D extent, long frameIdx, uint32_t layer = 0);
+        FrameSync* ClearDepthLayer(OpenXR::EyeSide side, VkCommandBuffer cmdBuffer, long frameIdx);
         void PrepareRendering(OpenXR::EyeSide side);
         void StartRendering();
         void PrepareDebugDraw(const DebugDrawRenderData& debugDrawData);

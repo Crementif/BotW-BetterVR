@@ -17,6 +17,8 @@
 #define AGL_RENDER_BUFFER_COLOR 0x1C
 #define AGL_RENDER_BUFFER_DEPTH 0x3C
 #define AGL_RENDER_TARGET_GX2_BUFFER 0xBC
+// gsys::RenderBufferContext's scene depth target, relative to its final render buffer
+#define GSYS_SCENE_DEPTH_TARGET 0x804
 
 static void emitHostEvent(uint32 eventId, uint32 surfaceKind, uint32 gx2Buffer) {
     uint32 packet[14];
@@ -32,6 +34,10 @@ static void emitHostEvent(uint32 eventId, uint32 surfaceKind, uint32 gx2Buffer) 
     packet[9] = readU32((void*)gx2Buffer, GX2_SURFACE_TILE_MODE);
     packet[10] = readU32((void*)gx2Buffer, GX2_SURFACE_WIDTH);
     packet[11] = readU32((void*)gx2Buffer, GX2_SURFACE_HEIGHT);
+    // cemu keeps depth textures at the depth buffer's 8 row alignment
+    if (surfaceKind == HOST_EVENT_SURFACE_DEPTH) {
+        packet[11] = (packet[11] + 7) & ~7u;
+    }
     packet[12] = readU32((void*)gx2Buffer, GX2_SURFACE_PITCH);
     packet[13] = readU32((void*)gx2Buffer, GX2_BUFFER_VIEW_FIRST_SLICE);
     _IMPORT_GX2_GX2CopyDisplayList(packet, sizeof(packet));
@@ -43,7 +49,18 @@ extern "C" ATTR_KEEP void hook_emitCaptureEvents3D(uint32 renderBuffer) {
     if (renderBuffer == 0) return;
     uint32 colorTarget = readU32((void*)renderBuffer, AGL_RENDER_BUFFER_COLOR);
     uint32 depthTarget = readU32((void*)renderBuffer, AGL_RENDER_BUFFER_DEPTH);
-    if (colorTarget == 0 || depthTarget == 0) return;
+    static uint32 sWorldRenderBuffer = 0;
+    if (depthTarget != 0) {
+        sWorldRenderBuffer = renderBuffer;
+    }
+    else if (renderBuffer != sWorldRenderBuffer) {
+        return;
+    }
+    if (colorTarget == 0) return;
+    // shops render the world below the final resolution, so only the scene buffer keeps the depth
+    if (depthTarget == 0) {
+        depthTarget = renderBuffer + GSYS_SCENE_DEPTH_TARGET;
+    }
     sRecordedScene3D = 1;
     emitHostEvent(HOST_EVENT_CAPTURE_3D_COLOR, HOST_EVENT_SURFACE_COLOR, colorTarget + AGL_RENDER_TARGET_GX2_BUFFER);
     emitHostEvent(HOST_EVENT_CAPTURE_3D_DEPTH, HOST_EVENT_SURFACE_DEPTH, depthTarget + AGL_RENDER_TARGET_GX2_BUFFER);

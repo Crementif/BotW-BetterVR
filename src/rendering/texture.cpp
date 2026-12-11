@@ -135,6 +135,22 @@ void BaseVulkanTexture::vkCopyFromImage(VkCommandBuffer cmdBuffer, VkImage srcIm
     VulkanUtils::DebugPipelineBarrier(cmdBuffer);
 }
 
+void BaseVulkanTexture::vkBlitFromImage(VkCommandBuffer cmdBuffer, VkImage srcImage, VkExtent2D srcExtent, uint32_t srcLayer) {
+    auto* dispatch = VRManager::instance().VK->GetDeviceDispatch();
+
+    VkImageAspectFlags aspectMask = GetAspectMask();
+    const VkImageBlit region = {
+        .srcSubresource = { aspectMask, 0, srcLayer, 1 },
+        .srcOffsets = { { 0, 0, 0 }, { (int32_t)srcExtent.width, (int32_t)srcExtent.height, 1 } },
+        .dstSubresource = { aspectMask, 0, 0, 1 },
+        .dstOffsets = { { 0, 0, 0 }, { (int32_t)m_width, (int32_t)m_height, 1 } }
+    };
+
+    VulkanUtils::DebugPipelineBarrier(cmdBuffer);
+    dispatch->CmdBlitImage(cmdBuffer, srcImage, VK_IMAGE_LAYOUT_GENERAL, m_vkImage, VK_IMAGE_LAYOUT_GENERAL, 1, &region, VK_FILTER_NEAREST);
+    VulkanUtils::DebugPipelineBarrier(cmdBuffer);
+}
+
 void BaseVulkanTexture::vkUpload(VkCommandBuffer cmdBuffer, const void* data, size_t size) {
     vkReleaseStaging();
 

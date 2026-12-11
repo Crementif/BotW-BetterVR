@@ -442,19 +442,35 @@ _ab8a815a3d735ad3_Lfunc_begin9:
 	cmplwi	r3, 0
 	stw r0, 36(r1)
 	stw r30, 24(r1)
-	beq	cr0, _ab8a815a3d735ad3_LBB9_4
+	beq	cr0, _ab8a815a3d735ad3_LBB9_9
+	lwz r5, 60(r3)
 	lwz r4, 28(r3)
-	cmplwi	r4, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB9_4
-	lwz r30, 60(r3)
-	cmplwi	r30, 0
-	beq	cr0, _ab8a815a3d735ad3_LBB9_4
-	lis r3, sRecordedScene3D@ha
-	li r5, 1
-	stw r5, sRecordedScene3D@l(r3)
-	addi r5, r4, 188
+	cmplwi	r5, 0
+	cmplwi cr1, r4, 0
+	beq	cr0, _ab8a815a3d735ad3_LBB9_3
+	lis r6, _ab8a815a3d735ad3_ZZ24hook_emitCaptureEvents3DE18sWorldRenderBuffer@ha
+	stw r3, _ab8a815a3d735ad3_ZZ24hook_emitCaptureEvents3DE18sWorldRenderBuffer@l(r6)
+	bne	cr1, _ab8a815a3d735ad3_LBB9_5
+	b _ab8a815a3d735ad3_LBB9_9
+_ab8a815a3d735ad3_LBB9_3:
+	beq	cr1, _ab8a815a3d735ad3_LBB9_9
+	lis r6, _ab8a815a3d735ad3_ZZ24hook_emitCaptureEvents3DE18sWorldRenderBuffer@ha
+	lwz r6, _ab8a815a3d735ad3_ZZ24hook_emitCaptureEvents3DE18sWorldRenderBuffer@l(r6)
+	cmplw cr1, r6, r3
+	bne	cr1, _ab8a815a3d735ad3_LBB9_9
+_ab8a815a3d735ad3_LBB9_5:
+	addi r3, r3, 2052
+	lis r6, sRecordedScene3D@ha
+	bc 12, eq, _ab8a815a3d735ad3_LBB9_7
+	ori r30, r5, 0
+	b _ab8a815a3d735ad3_LBB9_8
+_ab8a815a3d735ad3_LBB9_7:
+	addi r30, r3, 0
+_ab8a815a3d735ad3_LBB9_8:
 	li r3, 1
+	addi r5, r4, 188
 	li r4, 1
+	stw r3, sRecordedScene3D@l(r6)
 	bl _ab8a815a3d735ad3_ZL13emitHostEventjjj
 	addi r5, r30, 188
 	li r3, 2
@@ -468,7 +484,7 @@ _ab8a815a3d735ad3_Lfunc_begin9:
 	li r4, 8
 	stw r30, 20(r1)
 	bl import.gx2.GX2CopyDisplayList
-_ab8a815a3d735ad3_LBB9_4:
+_ab8a815a3d735ad3_LBB9_9:
 	lwz r30, 24(r1)
 	lwz r0, 36(r1)
 	addi r1, r1, 32
@@ -504,37 +520,48 @@ _ab8a815a3d735ad3_Lfunc_begin11:
 	mflr r0
 	stwu r1, -80(r1)
 	stw r0, 84(r1)
-	stw r3, 20(r1)
+	stw r3, 16(r1)
 	lis r3, -16372
+	ori r3, r3, 57344
+	stw r3, 12(r1)
+	lwz r3, 36(r5)
+	stw r29, 68(r1)
+	mr	r29, r4
+	li r4, 0
 	stw r30, 72(r1)
 	mr	r30, r5
-	ori r3, r3, 57344
-	stw r3, 16(r1)
-	li r5, 0
-	lwz r3, 36(r30)
-	stw r5, 24(r1)
-	stw r5, 28(r1)
-	stw r5, 32(r1)
-	stw r5, 36(r1)
-	stw r4, 40(r1)
+	stw r4, 20(r1)
+	stw r4, 24(r1)
+	stw r4, 28(r1)
+	stw r4, 32(r1)
+	stw r29, 36(r1)
 	bl import.coreinit.OSEffectiveToPhysical
-	stw r3, 44(r1)
+	stw r3, 40(r1)
+	cmplwi	r29, 2
 	lwz r4, 48(r30)
 	lwz r3, 20(r30)
-	stw r4, 52(r1)
-	stw r3, 48(r1)
+	stw r4, 48(r1)
+	stw r3, 44(r1)
 	lwz r3, 4(r30)
 	lwz r4, 60(r30)
-	stw r3, 56(r1)
+	stw r3, 52(r1)
 	lwz r3, 8(r30)
-	stw r4, 64(r1)
-	lwz r4, 120(r30)
-	stw r3, 60(r1)
-	addi r3, r1, 16
-	stw r4, 68(r1)
+	lwz r5, 120(r30)
+	stw r4, 60(r1)
+	addi r4, r3, 7
+	rlwinm r4, r4, 0, 0, 28
+	bc 12, eq, _ab8a815a3d735ad3_LBB11_1
+	b _ab8a815a3d735ad3_LBB11_2
+_ab8a815a3d735ad3_LBB11_1:
+	addi r3, r4, 0
+_ab8a815a3d735ad3_LBB11_2:
 	li r4, 56
+	stw r3, 56(r1)
+	addi r3, r1, 12
+	stw r5, 64(r1)
 	bl import.gx2.GX2CopyDisplayList
 	lwz r30, 72(r1)
+	lwz r29, 68(r1)
 	lwz r0, 84(r1)
 	addi r1, r1, 80
 	mtlr r0
@@ -8560,6 +8587,9 @@ _ab8a815a3d735ad3_ZL9s_syncEnd:
 	.int 0
 	.align 4
 _ab8a815a3d735ad3_ZL11s_rightView:
+	.int 0
+	.align 4
+_ab8a815a3d735ad3_ZZ24hook_emitCaptureEvents3DE18sWorldRenderBuffer:
 	.int 0
 	.align 4
 s_envViewBlocks:

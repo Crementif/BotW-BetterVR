@@ -357,13 +357,20 @@ public:
     }
 
     void OnHostEvent(const HostModule::HostEvent& event, VkCommandBuffer commandBuffer) override {
-        if (!m_active || event.surface == nullptr) {
+        if (!m_active) {
             return;
         }
 
         // the mod records into Cemu's command buffers through vkroots, which only knows the ones it allocated
         if (vkroots::LookupDispatch(commandBuffer) == nullptr) {
             vkroots::tables::AssignDispatchTable(commandBuffer, VRManager::instance().VK->GetDeviceDispatch());
+        }
+
+        if (event.surface == nullptr) {
+            if ((PackHostEvent)event.id == PackHostEvent::Capture3DDepth && VRManager::instance().XR->GetRenderer() != nullptr) {
+                Capture::On3DDepthMissing(Capture::ReadFrameState().value_or(Capture::FrameState{}), commandBuffer);
+            }
+            return;
         }
 
         const HostModule::EventSurface& eventSurface = *event.surface;

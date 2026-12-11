@@ -197,15 +197,38 @@ void Capture::On3DDepth(const FrameState& state, VkCommandBuffer commandBuffer, 
     frame.lastActivityOrdinal = renderer->NextCaptureActivityOrdinal();
 
     auto& layer3D = renderer->m_layer3D;
-    FrameSync* sync = layer3D->CopyDepthToLayer(side, commandBuffer, surface.image, frameIdx, surface.sliceIndex);
+    FrameSync* sync = layer3D->CopyDepthToLayer(side, commandBuffer, surface.image, surface.extent, frameIdx, surface.sliceIndex);
     Log::print<RENDERING>("[Capture] Depth 3D side={}, frameIdx={}, sync={}, counter={}", side == EyeSide::LEFT ? "left" : "right", frameIdx, (void*)sync, sync ? sync->GetWaitValue() : 0);
     renderer->LatchCaptureViews(frameIdx);
     AttachSync(sync);
     const Surface& right = rightSurface ? *rightSurface : surface;
     if (side == EyeSide::LEFT && frame.TryAcceptCapture(RND_Renderer::CaptureMask_DepthRight, right.image, frame.acceptedDepthImages[EyeSide::RIGHT], frameIdx, rightSurface ? "right-eye 3D depth" : "right-eye 3D depth (left stand-in)")) {
-        AttachSync(layer3D->CopyDepthToLayer(EyeSide::RIGHT, commandBuffer, right.image, frameIdx, right.sliceIndex));
+        AttachSync(layer3D->CopyDepthToLayer(EyeSide::RIGHT, commandBuffer, right.image, right.extent, frameIdx, right.sliceIndex));
     }
     Release(commandBuffer, surface, std::nullopt);
+}
+
+void Capture::On3DDepthMissing(const FrameState& state, VkCommandBuffer commandBuffer) {
+    auto* renderer = VRManager::instance().XR->GetRenderer();
+    if (!renderer->IsInitialized() || state.side != EyeSide::LEFT) {
+        return;
+    }
+
+    const long frameIdx = state.frameIdx;
+    RND_Renderer::RenderFrame& frame = renderer->GetFrame(frameIdx);
+    if (!frame.IsStereoRecord() || frame.activeStereoGeneration == 0 || frame.isCorrupted) {
+        return;
+    }
+
+    auto& layer3D = renderer->m_layer3D;
+    for (EyeSide side : { EyeSide::LEFT, EyeSide::RIGHT }) {
+        const uint32_t depthMask = side == EyeSide::LEFT ? RND_Renderer::CaptureMask_DepthLeft : RND_Renderer::CaptureMask_DepthRight;
+        if (frame.TryAcceptCapture(depthMask, VK_NULL_HANDLE, frame.acceptedDepthImages[side], frameIdx, "missing 3D depth")) {
+            AttachSync(layer3D->ClearDepthLayer(side, commandBuffer, frameIdx));
+        }
+    }
+    frame.lastActivityOrdinal = renderer->NextCaptureActivityOrdinal();
+    renderer->LatchCaptureViews(frameIdx);
 }
 
 void Capture::OnHud(const FrameState& state, VkCommandBuffer commandBuffer, const Surface& surface) {

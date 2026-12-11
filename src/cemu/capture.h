@@ -23,6 +23,7 @@ namespace Capture {
     // rightSurface is null when Cemu didn't draw the right eye in the same replay
     void On3DColor(const FrameState& state, VkCommandBuffer commandBuffer, const Surface& surface, const Surface* rightSurface);
     void On3DDepth(const FrameState& state, VkCommandBuffer commandBuffer, const Surface& surface, const Surface* rightSurface);
+    void On3DDepthMissing(const FrameState& state, VkCommandBuffer commandBuffer);
     void OnHud(const FrameState& state, VkCommandBuffer commandBuffer, const Surface& surface);
 
     void OnFrameSubmitted();

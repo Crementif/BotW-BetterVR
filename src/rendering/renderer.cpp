@@ -656,9 +656,36 @@ FrameSync* RND_Renderer::Layer3D::CopyColorToLayer(OpenXR::EyeSide side, VkComma
     return target.sync.get();
 }
 
-FrameSync* RND_Renderer::Layer3D::CopyDepthToLayer(OpenXR::EyeSide side, VkCommandBuffer copyCmdBuffer, VkImage image, long frameIdx, uint32_t layer) {
+static bool SupportsDepthBlit() {
+    static const bool s_supported = [] {
+        VkFormatProperties properties = {};
+        VRManager::instance().VK->GetInstanceDispatch()->GetPhysicalDeviceFormatProperties(VRManager::instance().VK->GetPhysicalDevice(), VK_FORMAT_D32_SFLOAT, &properties);
+        constexpr VkFormatFeatureFlags blitFeatures = VK_FORMAT_FEATURE_BLIT_SRC_BIT | VK_FORMAT_FEATURE_BLIT_DST_BIT;
+        return (properties.optimalTilingFeatures & blitFeatures) == blitFeatures;
+    }();
+    return s_supported;
+}
+
+FrameSync* RND_Renderer::Layer3D::CopyDepthToLayer(OpenXR::EyeSide side, VkCommandBuffer copyCmdBuffer, VkImage image, VkExtent2D extent, long frameIdx, uint32_t layer) {
     LayerTarget& target = m_depthTargets[side][frameIdx];
-    target.texture->vkCopyFromImage(copyCmdBuffer, image, layer);
+    VulkanTexture& texture = *target.texture;
+    if (extent.width >= texture.GetWidth()) {
+        texture.vkCopyFromImage(copyCmdBuffer, image, layer);
+    }
+    // shops render the world below the final resolution
+    else if (SupportsDepthBlit()) {
+        const uint32_t sceneHeight = std::min(extent.height, extent.width * texture.GetHeight() / texture.GetWidth());
+        texture.vkBlitFromImage(copyCmdBuffer, image, { extent.width, sceneHeight }, layer);
+    }
+    else {
+        texture.vkClearDepth(copyCmdBuffer, 1.0f);
+    }
+    return target.sync.get();
+}
+
+FrameSync* RND_Renderer::Layer3D::ClearDepthLayer(OpenXR::EyeSide side, VkCommandBuffer cmdBuffer, long frameIdx) {
+    LayerTarget& target = m_depthTargets[side][frameIdx];
+    target.texture->vkClearDepth(cmdBuffer, 1.0f);
     return target.sync.get();
 }
 
