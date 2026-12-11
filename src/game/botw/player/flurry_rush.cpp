@@ -31,6 +31,7 @@ static constexpr float RUSH_VIGNETTE_AMOUNT = 0.7f;
 static constexpr float DASH_VIGNETTE_BOOST = 0.25f;
 static constexpr float DASH_SPEED = 2.5f;
 static constexpr float URGENT_FRACTION = 0.45f;
+static constexpr float FIRST_PERSON_HIT_FLASH_ALPHA = 0.25f;
 
 enum class FlurryPhase {
     NONE,
@@ -70,8 +71,16 @@ static void hook_FlurryRushSwingInput(PPCInterpreter_t* hCPU) {
     }
 }
 
+// f11 = alpha of a Hit_* emitter set during the rush, which goes off right at the head in first person
+static void hook_FlurryRushHitFlashAlpha(PPCInterpreter_t* hCPU) {
+    hCPU->instructionPointer = hCPU->sprNew.LR;
+    if (GameState::IsFirstPerson())
+        hCPU->fpr[11].fp0 *= FIRST_PERSON_HIT_FLASH_ALPHA;
+}
+
 void FlurryRush::RegisterHooks() {
     CemuHost::RegisterHook("hook_FlurryRushSwingInput", &hook_FlurryRushSwingInput);
+    CemuHost::RegisterHook("hook_FlurryRushHitFlashAlpha", &hook_FlurryRushHitFlashAlpha);
 }
 
 Game::Vignette FlurryRush::GetVignette() {
