@@ -184,6 +184,14 @@ static void hook_ReplaceParticleShader(PPCInterpreter_t* hCPU) {
 
     const uint8_t* original = Guest::HostPointer<const uint8_t>(programAddress);
     const uint64_t hash = HashProgram(original, programSize);
+    // Enemy_Appear_Soil and Stalnox's Giant_GroundEscape share this debris mesh shader.
+    // Its VR replacement stretches triangles across the view. Snow and sand use a separate program.
+    constexpr uint64_t GroundDebrisVertexShader = 0xD23314256535195CULL;
+    if (hash == GroundDebrisVertexShader) {
+        s_skippedInputs++;
+        return;
+    }
+
     const std::scoped_lock lock(s_mutex);
     if (!s_resourceLoaded) {
         LoadEmbeddedPatches();
