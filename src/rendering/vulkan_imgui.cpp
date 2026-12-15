@@ -524,7 +524,20 @@ void RND_Renderer::ImGuiOverlay::Render(long frameIdx, bool renderBackground, bo
     auto renderHUDBackground = [&](bool withAlpha, bool centerTo16x9) {
         const ImVec2 hudPos = centerTo16x9 ? windowViewPos : ImVec2(0, 0);
         const ImVec2 hudEnd = centerTo16x9 ? windowViewEnd : windowSize;
+        if (withAlpha && game.quickMenuOpen) {
+            // Keep the white item name legible against bright scenery without dimming the entire view.
+            constexpr int HaloSteps = 8;
+            for (int i = 0; i < HaloSteps; ++i) {
+                const float angle = (float)i * (6.2831853f / (float)HaloSteps);
+                const ImVec2 offset(3.0f * std::cos(angle), 3.0f * std::sin(angle));
+                backgroundDrawList->AddImage((ImTextureID)frame.hudFramebufferDS, ImVec2(hudPos.x + offset.x, hudPos.y + offset.y), ImVec2(hudEnd.x + offset.x, hudEnd.y + offset.y), ImVec2(0, 0), ImVec2(1, 1), IM_COL32(0, 0, 0, 90));
+            }
+            // The game has already multiplied the captured letters by their alpha.
+            backgroundDrawList->AddCallback(ImDrawCallback_PremultipliedAlpha, nullptr);
+        }
         backgroundDrawList->AddImage((ImTextureID)(withAlpha ? frame.hudFramebufferDS : frame.hudWithoutAlphaFramebufferDS), hudPos, hudEnd);
+        if (withAlpha && game.quickMenuOpen)
+            backgroundDrawList->AddCallback(ImDrawCallback_ResetRenderState, nullptr);
     };
 
     const bool useBlackBars = game.blackBars;
