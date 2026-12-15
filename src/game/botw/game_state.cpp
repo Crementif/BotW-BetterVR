@@ -380,14 +380,16 @@ static void PublishPresentation() {
     Game::Presentation presentation = {};
     presentation.inGame = GameState::IsInGame();
     presentation.pauseMenuOpen = Screens::HasInstance(ScreenId::PauseMenuInfo_00);
-    presentation.quickMenuOpen = Screens::HasInstance(ScreenId::MainShortCut_00);
+    // MainShortCut_00 stays allocated after the first use.
+    presentation.quickMenuOpen = GetOpenUiMenu() == 3;
     presentation.mapOpen = IsSlateAppOpen();
     presentation.fadeVisible = Screens::IsAnyFadeVisible();
     presentation.flatCamera = GameState::UseFlatCameraPresentation();
     presentation.blackBars = GameState::UseBlackBarsDuringEvents();
     presentation.moviePlaying = IsMoviePlaying();
-    presentation.loadingScreenVisible = Screens::IsLoadingVisible();
-    presentation.loadingBackdropVisible = Screens::IsLoadingVisible() || Screens::IsVisible(ScreenId::FadeStatus_00);
+    // LoadingWeapon_00 is just a spinner, also shown when equipping items while paused.
+    presentation.loadingBackdropVisible = Screens::IsVisible(ScreenId::FadeStatus_00);
+    presentation.loadingScreenVisible = presentation.loadingBackdropVisible || (presentation.fadeVisible && Screens::IsLoadingVisible());
     presentation.aimingItemHeld = Weapons::IsAimingItemHeld();
     presentation.cutsceneActive = Events::IsActive();
     presentation.cutsceneCameraSwitchable = Events::IsActive() && !GameState::IsShowingMenu();

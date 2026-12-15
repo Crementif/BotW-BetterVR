@@ -3,6 +3,7 @@
 #include "stereo_view.h"
 #include "cemu/cemu_host.h"
 #include "game/botw/game_state.h"
+#include "game/game.h"
 #include "game/botw/player/player.h"
 #include "game/botw/player/roomscale.h"
 #include "utils/debug_draw.h"
@@ -400,7 +401,9 @@ glm::mat4 Camera::GetFreshReferenceMtx() {
 }
 
 std::pair<glm::fvec3, glm::fquat> Camera::ResolveGameplayBasePose(const BESeadLookAtCamera& camera) {
-    if (s_hasGameplayCameraTarget && GetFramesSinceLastUpdate() <= 4) {
+    // The paused matrix already includes head rotation. Keep the untracked base through the first
+    // unpaused frame too, when IsInGame() is true but the gameplay camera hasn't updated yet.
+    if (s_hasGameplayCameraTarget && (GetFramesSinceLastUpdate() <= 4 || Game::GetPresentation().quickMenuOpen || GameState::IsInGame())) {
         return { s_wsCameraPosition, s_wsCameraRotation };
     }
 
